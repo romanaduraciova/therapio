@@ -6,13 +6,13 @@ import {
 	CardHeader,
 	CardTitle
 } from '@/components/ui/card';
-import { APP_TIME_ZONE } from '@/lib/datetime';
-import { getLatestPosts } from '@/server/blog/queries';
+import { formatDate } from '@/lib/datetime';
+import { getPublishedPosts } from '@/server/blog/queries';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export const BlogSection = async () => {
-	const posts = await getLatestPosts(3);
+	const posts = await getPublishedPosts({ limit: 3 });
 
 	if (posts.length === 0) return null;
 
@@ -43,12 +43,7 @@ export const BlogSection = async () => {
 									)}
 									{post.publishedAt && (
 										<Badge variant="secondary">
-											{post.publishedAt.toLocaleDateString('en-US', {
-												year: 'numeric',
-												month: 'short',
-												day: 'numeric',
-												timeZone: APP_TIME_ZONE
-											})}
+											{formatDate(post.publishedAt)}
 										</Badge>
 									)}
 								</div>
