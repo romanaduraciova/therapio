@@ -1,3 +1,4 @@
 export const blogTags = {
-	posts: 'posts'
+	posts: 'posts',
+	categories: 'categories'
 };
