@@ -50,7 +50,8 @@ export const blogActionErrors = [
 	'POST_NOT_FOUND',
 	'CATEGORY_NOT_FOUND',
 	'TITLE_TAKEN',
-	'NAME_TAKEN'
+	'NAME_TAKEN',
+	'SLUG_TAKEN'
 ] as const;
 export type BlogActionErrorCode = (typeof blogActionErrors)[number];
 
