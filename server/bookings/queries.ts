@@ -36,7 +36,7 @@ export const getAvailabilityWindows = async (
 		with: {
 			bookings: {
 				where: (booking, { ne }) => ne(booking.status, 'cancelled'),
-				columns: { startsAt: true, endsAt: true }
+				columns: { id: true, startsAt: true, endsAt: true }
 			}
 		},
 		orderBy: (block, { asc }) => [asc(block.startsAt)]
