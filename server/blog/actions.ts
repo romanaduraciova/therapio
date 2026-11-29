@@ -37,30 +37,38 @@ const authorizeTherapist = async () => {
 	return user.role === 'therapist' ? null : ('FORBIDDEN' as const);
 };
 
-const isUniqueViolation = (error: unknown): boolean => {
+const findUniqueViolation = (error: unknown): string | null => {
 	if (!(error instanceof Error)) {
-		return false;
+		return null;
 	}
 
-	const extendedCode =
-		'extendedCode' in error ? String(error.extendedCode) : '';
+	const match = /UNIQUE constraint failed: (\S+)/.exec(error.message);
 
-	return (
-		extendedCode === 'SQLITE_CONSTRAINT_UNIQUE' ||
-		error.message.includes('UNIQUE constraint failed') ||
-		isUniqueViolation(error.cause)
-	);
+	return match ? match[1] : findUniqueViolation(error.cause);
 };
 
 const onUniqueViolation =
-	<T>(result: T) =>
+	<T>(resultsByColumn: Record<string, T>) =>
 	(error: unknown): T => {
-		if (isUniqueViolation(error)) {
+		const column = findUniqueViolation(error);
+		const result = column ? resultsByColumn[column] : undefined;
+
+		if (result) {
 			return result;
 		}
 
 		throw error;
 	};
+
+const postConflicts: Record<string, SavePostResult> = {
+	'post.title': { ok: false, error: 'TITLE_TAKEN' },
+	'post.slug': { ok: false, error: 'SLUG_TAKEN' }
+};
+
+const categoryConflicts = {
+	'category.name': { ok: false, error: 'NAME_TAKEN' },
+	'category.slug': { ok: false, error: 'SLUG_TAKEN' }
+} as const;
 
 const categoryExists = async (categoryId: string) =>
 	Boolean(
@@ -102,9 +110,7 @@ export const createPostAction = async (
 			postId: created.id,
 			slug
 		}))
-		.catch(
-			onUniqueViolation<SavePostResult>({ ok: false, error: 'TITLE_TAKEN' })
-		);
+		.catch(onUniqueViolation(postConflicts));
 
 	if (result.ok) {
 		updateTag(blogTags.posts);
@@ -134,21 +140,24 @@ export const updatePostAction = async (
 		return { ok: false, error: 'CATEGORY_NOT_FOUND' };
 	}
 
-	const slug = slugify(title);
+	const draftSlug = slugify(title);
 
 	const result = await db
 		.update(post)
-		.set({ title, slug, content, categoryId })
+		.set({
+			title,
+			slug: sql`case when ${post.publishedAt} is null then ${draftSlug} else ${post.slug} end`,
+			content,
+			categoryId
+		})
 		.where(eq(post.id, postId))
-		.returning({ id: post.id })
+		.returning({ id: post.id, slug: post.slug })
 		.then(([updated]): SavePostResult =>
 			updated
-				? { ok: true, postId: updated.id, slug }
+				? { ok: true, postId: updated.id, slug: updated.slug }
 				: { ok: false, error: 'POST_NOT_FOUND' }
 		)
-		.catch(
-			onUniqueViolation<SavePostResult>({ ok: false, error: 'TITLE_TAKEN' })
-		);
+		.catch(onUniqueViolation(postConflicts));
 
 	if (result.ok) {
 		updateTag(blogTags.posts);
@@ -248,12 +257,7 @@ export const createCategoryAction = async (
 			ok: true,
 			categoryId: created.id
 		}))
-		.catch(
-			onUniqueViolation<CreateCategoryResult>({
-				ok: false,
-				error: 'NAME_TAKEN'
-			})
-		);
+		.catch(onUniqueViolation<CreateCategoryResult>(categoryConflicts));
 
 	if (result.ok) {
 		updateTag(blogTags.categories);
@@ -287,9 +291,7 @@ export const renameCategoryAction = async (
 		.then(([updated]): BlogActionResult =>
 			updated ? { ok: true } : { ok: false, error: 'CATEGORY_NOT_FOUND' }
 		)
-		.catch(
-			onUniqueViolation<BlogActionResult>({ ok: false, error: 'NAME_TAKEN' })
-		);
+		.catch(onUniqueViolation<BlogActionResult>(categoryConflicts));
 
 	if (result.ok) {
 		updateTag(blogTags.categories);
