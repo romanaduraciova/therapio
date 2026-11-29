@@ -43,6 +43,9 @@ export const createBookingSchema = z.object({
 });
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 
+export const bookingIdSchema = z.object({ bookingId: z.uuid() });
+export type BookingIdInput = z.infer<typeof bookingIdSchema>;
+
 export const bookingActionErrors = [
 	'UNAUTHORIZED',
 	'FORBIDDEN',
@@ -50,6 +53,9 @@ export const bookingActionErrors = [
 	'SESSION_TYPE_NOT_FOUND',
 	'SLOT_UNAVAILABLE',
 	'TRY_AGAIN',
+	'BOOKING_NOT_FOUND',
+	'INVALID_STATUS',
+	'TOO_LATE_TO_CANCEL',
 	'BLOCK_NOT_FOUND',
 	'BLOCK_OVERLAP',
 	'BLOCK_HAS_BOOKINGS',
