@@ -1,19 +1,71 @@
 import 'server-only';
 import { db } from '@/db';
+import { category, post } from '@/db/schema';
 import { blogTags } from '@/modules/blog/tags';
+import { and, eq, inArray } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
-// TODO: Just a helping function, can be deleted
-export const getLatestPosts = async (limit: number) => {
+const publishedPostsWhere = (categorySlug?: string) =>
+	and(
+		eq(post.published, true),
+		categorySlug
+			? inArray(
+					post.categoryId,
+					db
+						.select({ id: category.id })
+						.from(category)
+						.where(eq(category.slug, categorySlug))
+				)
+			: undefined
+	);
+
+export const getPublishedPosts = async ({
+	categorySlug,
+	limit,
+	offset
+}: { categorySlug?: string; limit?: number; offset?: number } = {}) => {
 	'use cache';
-	cacheTag(blogTags.posts);
+	cacheTag(blogTags.posts, blogTags.categories);
 	cacheLife('max');
 
 	return await db.query.post.findMany({
-		where: (post, { eq }) => eq(post.published, true),
+		where: publishedPostsWhere(categorySlug),
 		columns: { slug: true, title: true, content: true, publishedAt: true },
-		with: { category: { columns: { name: true } } },
-		orderBy: (post, { desc }) => [desc(post.publishedAt)],
-		limit
+		with: { category: { columns: { name: true, slug: true } } },
+		orderBy: (post, { asc, desc }) => [desc(post.publishedAt), asc(post.slug)],
+		limit,
+		offset
+	});
+};
+
+export const countPublishedPosts = async (categorySlug?: string) => {
+	'use cache';
+	cacheTag(blogTags.posts, blogTags.categories);
+	cacheLife('max');
+
+	return await db.$count(post, publishedPostsWhere(categorySlug));
+};
+
+export const getPublishedPostBySlug = async (slug: string) => {
+	'use cache';
+	cacheTag(blogTags.posts, blogTags.categories);
+	cacheLife('max');
+
+	return await db.query.post.findFirst({
+		where: (post, { and, eq }) =>
+			and(eq(post.slug, slug), eq(post.published, true)),
+		columns: { title: true, content: true, publishedAt: true },
+		with: { category: { columns: { name: true, slug: true } } }
+	});
+};
+
+export const getCategories = async () => {
+	'use cache';
+	cacheTag(blogTags.categories);
+	cacheLife('max');
+
+	return await db.query.category.findMany({
+		columns: { name: true, slug: true },
+		orderBy: (category, { asc }) => [asc(category.name)]
 	});
 };

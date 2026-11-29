@@ -16,6 +16,15 @@ export const zonedTimeToUtc = (
 export const toDateKey = (date: Date) =>
 	format(new TZDate(date, APP_TIME_ZONE), 'yyyy-MM-dd');
 
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+	year: 'numeric',
+	month: 'short',
+	day: 'numeric',
+	timeZone: APP_TIME_ZONE
+});
+
+export const formatDate = (date: Date) => dateFormatter.format(date);
+
 export const parseDateKey = (dateKey: string) => {
 	const [year, month, day] = dateKey.split('-').map(Number);
 	return zonedTimeToUtc(year, month, day);

@@ -4,9 +4,11 @@ import { type Role } from '@/db/schema/user';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import { forbidden, redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { cache } from 'react';
 
 export const getCurrentUser = cache(async () => {
+	await connection();
 	const session = await auth.api.getSession({ headers: await headers() });
 
 	if (!session) {
