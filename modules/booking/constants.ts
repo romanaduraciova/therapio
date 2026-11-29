@@ -9,6 +9,8 @@ export const status = [
 
 export const BOOKING_LEAD_TIME_HOURS = 24;
 
+export const CLIENT_CANCEL_DEADLINE_HOURS = 48;
+
 export const BLOCK_GRID_MIN = 30;
 
 export const MAX_BLOCK_HOURS = 12;
