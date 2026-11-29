@@ -13,17 +13,24 @@ export const zonedTimeToUtc = (
 	minute = 0
 ) => toPlainDate(new TZDate(year, month - 1, day, hour, minute, APP_TIME_ZONE));
 
+const formatInAppTimeZone = (date: Date, pattern: string) =>
+	format(new TZDate(date, APP_TIME_ZONE), pattern);
+
 export const toDateKey = (date: Date) =>
-	format(new TZDate(date, APP_TIME_ZONE), 'yyyy-MM-dd');
+	formatInAppTimeZone(date, 'yyyy-MM-dd');
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-	year: 'numeric',
-	month: 'short',
-	day: 'numeric',
-	timeZone: APP_TIME_ZONE
-});
+export const toMonthKey = (date: Date) => formatInAppTimeZone(date, 'yyyy-MM');
 
-export const formatDate = (date: Date) => dateFormatter.format(date);
+export const formatDate = (date: Date) =>
+	formatInAppTimeZone(date, 'd. M. yyyy');
+
+export const formatTime = (date: Date) => formatInAppTimeZone(date, 'H:mm');
+
+export const formatDayLong = (date: Date) =>
+	formatInAppTimeZone(date, 'EEEE d. M. yyyy');
+
+export const formatDateTime = (date: Date) =>
+	formatInAppTimeZone(date, 'EEE d. M. yyyy, H:mm');
 
 export const parseDateKey = (dateKey: string) => {
 	const [year, month, day] = dateKey.split('-').map(Number);
