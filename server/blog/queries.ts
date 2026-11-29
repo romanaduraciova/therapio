@@ -1,36 +1,49 @@
 import 'server-only';
 import { db } from '@/db';
-import { category } from '@/db/schema';
+import { category, post } from '@/db/schema';
 import { blogTags } from '@/modules/blog/tags';
+import { and, eq, inArray } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
+
+const publishedPostsWhere = (categorySlug?: string) =>
+	and(
+		eq(post.published, true),
+		categorySlug
+			? inArray(
+					post.categoryId,
+					db
+						.select({ id: category.id })
+						.from(category)
+						.where(eq(category.slug, categorySlug))
+				)
+			: undefined
+	);
 
 export const getPublishedPosts = async ({
 	categorySlug,
-	limit
-}: { categorySlug?: string; limit?: number } = {}) => {
+	limit,
+	offset
+}: { categorySlug?: string; limit?: number; offset?: number } = {}) => {
 	'use cache';
 	cacheTag(blogTags.posts, blogTags.categories);
 	cacheLife('max');
 
 	return await db.query.post.findMany({
-		where: (post, { and, eq, inArray }) =>
-			and(
-				eq(post.published, true),
-				categorySlug
-					? inArray(
-							post.categoryId,
-							db
-								.select({ id: category.id })
-								.from(category)
-								.where(eq(category.slug, categorySlug))
-						)
-					: undefined
-			),
+		where: publishedPostsWhere(categorySlug),
 		columns: { slug: true, title: true, content: true, publishedAt: true },
 		with: { category: { columns: { name: true, slug: true } } },
-		orderBy: (post, { desc }) => [desc(post.publishedAt)],
-		limit
+		orderBy: (post, { asc, desc }) => [desc(post.publishedAt), asc(post.slug)],
+		limit,
+		offset
 	});
+};
+
+export const countPublishedPosts = async (categorySlug?: string) => {
+	'use cache';
+	cacheTag(blogTags.posts, blogTags.categories);
+	cacheLife('max');
+
+	return await db.$count(post, publishedPostsWhere(categorySlug));
 };
 
 export const getPublishedPostBySlug = async (slug: string) => {

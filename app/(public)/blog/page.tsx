@@ -1,3 +1,4 @@
+import { BlogPagination } from '@/components/blog/blog-pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,9 +9,15 @@ import {
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDate } from '@/lib/datetime';
-import { getCategories, getPublishedPosts } from '@/server/blog/queries';
+import { parsePage, POSTS_PER_PAGE } from '@/modules/blog/pagination';
+import {
+	countPublishedPosts,
+	getCategories,
+	getPublishedPosts
+} from '@/server/blog/queries';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = { title: 'Blog' };
@@ -18,13 +25,22 @@ export const metadata: Metadata = { title: 'Blog' };
 const BlogPosts = async ({
 	searchParams
 }: Pick<PageProps<'/blog'>, 'searchParams'>) => {
-	const { category } = await searchParams;
+	const { category, page } = await searchParams;
 	const categorySlug = typeof category === 'string' ? category : undefined;
+	const currentPage = parsePage(page);
 
-	const [categories, posts] = await Promise.all([
+	const [categories, posts, postCount] = await Promise.all([
 		getCategories(),
-		getPublishedPosts({ categorySlug })
+		getPublishedPosts({
+			categorySlug,
+			limit: POSTS_PER_PAGE,
+			offset: (currentPage - 1) * POSTS_PER_PAGE
+		}),
+		countPublishedPosts(categorySlug)
 	]);
+
+	const totalPages = Math.ceil(postCount / POSTS_PER_PAGE);
+	if (currentPage > totalPages && currentPage > 1) notFound();
 
 	return (
 		<>
@@ -82,12 +98,18 @@ const BlogPosts = async ({
 					))}
 				</div>
 			)}
+
+			<BlogPagination
+				currentPage={currentPage}
+				totalPages={totalPages}
+				categorySlug={categorySlug}
+			/>
 		</>
 	);
 };
 
 const BlogPage = ({ searchParams }: PageProps<'/blog'>) => (
-	<div className="flex flex-col gap-6 py-8">
+	<div className="flex flex-1 flex-col gap-6 py-8">
 		<h1 className="font-heading text-4xl font-bold">Blog</h1>
 		<Suspense
 			fallback={
