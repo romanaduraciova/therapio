@@ -2,6 +2,7 @@ import 'server-only';
 import { db } from '@/db';
 import { parseDateKey } from '@/lib/datetime';
 import { type AvailabilityQuery } from '@/modules/booking/schema';
+import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import { getCurrentUser } from '@/server/session';
 import { cacheLife, cacheTag } from 'next/cache';
@@ -101,10 +102,16 @@ export const getTherapistSchedule = async ({ from, to }: AvailabilityQuery) => {
 		return null;
 	}
 
-	return await getAvailabilityWithBookings(
+	const blocks = await getAvailabilityWithBookings(
 		parseDateKey(from),
 		parseDateKey(to)
 	);
+	const now = new Date();
+
+	return blocks.map(block => ({
+		...block,
+		bookings: block.bookings.map(row => withEffectiveStatus(row, now))
+	}));
 };
 
 export type TherapistSchedule = NonNullable<
@@ -118,7 +125,10 @@ export const getMyBookings = async () => {
 		return null;
 	}
 
-	return await getClientBookings(user.id);
+	const bookings = await getClientBookings(user.id);
+	const now = new Date();
+
+	return bookings.map(row => withEffectiveStatus(row, now));
 };
 
 export type MyBookings = NonNullable<Awaited<ReturnType<typeof getMyBookings>>>;

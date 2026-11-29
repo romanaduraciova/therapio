@@ -19,6 +19,7 @@ import {
 	rescheduleBookingSchema
 } from '@/modules/booking/schema';
 import { findBookableSlot } from '@/modules/booking/slots';
+import { effectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import {
 	getActiveBookingType,
@@ -103,7 +104,8 @@ const findBooking = async (bookingId: string) =>
 			clientId: true,
 			startsAt: true,
 			endsAt: true,
-			format: true
+			format: true,
+			status: true
 		}
 	});
 
@@ -243,6 +245,10 @@ export const cancelBookingAction = async (
 		return { ok: false, error: 'BOOKING_NOT_FOUND' };
 	}
 
+	if (effectiveStatus(found) === 'completed') {
+		return { ok: false, error: 'INVALID_STATUS' };
+	}
+
 	const deadline =
 		found.startsAt.getTime() - CLIENT_CANCEL_DEADLINE_HOURS * 60 * MINUTE_MS;
 
@@ -368,7 +374,7 @@ export const rescheduleBookingAction = async (
 
 	const found = await db.query.booking.findFirst({
 		where: eq(booking.id, bookingId),
-		columns: { id: true, clientId: true, status: true },
+		columns: { id: true, clientId: true, status: true, endsAt: true },
 		with: { bookingType: { columns: { durationMin: true } } }
 	});
 
@@ -376,7 +382,9 @@ export const rescheduleBookingAction = async (
 		return { ok: false, error: 'BOOKING_NOT_FOUND' };
 	}
 
-	if (!ACTIVE_STATUSES.some(active => active === found.status)) {
+	const currentStatus = effectiveStatus(found);
+
+	if (!ACTIVE_STATUSES.some(active => active === currentStatus)) {
 		return { ok: false, error: 'INVALID_STATUS' };
 	}
 
@@ -433,44 +441,4 @@ export const rescheduleBookingAction = async (
 	}
 
 	return result;
-};
-
-export const completeBookingAction = async (
-	input: BookingIdInput
-): Promise<BookingActionResult> => {
-	const denied = await authorizeTherapist();
-
-	if (denied) {
-		return { ok: false, error: denied };
-	}
-
-	const parsed = bookingIdSchema.safeParse(input);
-
-	if (!parsed.success) {
-		return { ok: false, error: 'INVALID_INPUT' };
-	}
-
-	const found = await findBooking(parsed.data.bookingId);
-
-	if (!found) {
-		return { ok: false, error: 'BOOKING_NOT_FOUND' };
-	}
-
-	if (found.endsAt > new Date()) {
-		return { ok: false, error: 'SESSION_NOT_FINISHED' };
-	}
-
-	const updated = await db
-		.update(booking)
-		.set({ status: 'completed' })
-		.where(and(eq(booking.id, found.id), eq(booking.status, 'confirmed')))
-		.returning({ id: booking.id });
-
-	if (updated.length === 0) {
-		return { ok: false, error: 'INVALID_STATUS' };
-	}
-
-	refreshBookingCaches(found.clientId);
-
-	return { ok: true };
 };
