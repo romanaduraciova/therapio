@@ -14,21 +14,11 @@ import {
 	updateBlockSchema
 } from '@/modules/booking/schema';
 import { bookingTags } from '@/modules/booking/tags';
-import { getCurrentUser } from '@/server/session';
+import { authorizeTherapist } from '@/server/session';
 import { and, eq, gt, inArray, lt, ne, or } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
 
 type Executor = Pick<typeof db, 'select'>;
-
-const authorizeTherapist = async () => {
-	const user = await getCurrentUser();
-
-	if (!user) {
-		return 'UNAUTHORIZED' as const;
-	}
-
-	return user.role === 'therapist' ? null : ('FORBIDDEN' as const);
-};
 
 const overlapsOtherBlock = async (
 	executor: Executor,

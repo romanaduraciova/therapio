@@ -24,7 +24,7 @@ import {
 	getActiveBookingType,
 	getAvailabilityWindows
 } from '@/server/bookings/queries';
-import { getCurrentUser } from '@/server/session';
+import { authorizeTherapist, getCurrentUser } from '@/server/session';
 import { and, eq, inArray } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
 
@@ -55,16 +55,6 @@ const refreshBookingCaches = (clientId: string) => {
 };
 
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
-
-const authorizeTherapist = async () => {
-	const current = await getCurrentUser();
-
-	if (!current) {
-		return 'UNAUTHORIZED' as const;
-	}
-
-	return current.role === 'therapist' ? null : ('FORBIDDEN' as const);
-};
 
 const resolveClient = async (
 	tx: Transaction,
@@ -195,14 +185,10 @@ export const createBookingAction = async (
 export const confirmBookingAction = async (
 	input: BookingIdInput
 ): Promise<BookingActionResult> => {
-	const user = await getCurrentUser();
+	const denied = await authorizeTherapist();
 
-	if (!user) {
-		return { ok: false, error: 'UNAUTHORIZED' };
-	}
-
-	if (user.role !== 'therapist') {
-		return { ok: false, error: 'FORBIDDEN' };
+	if (denied) {
+		return { ok: false, error: denied };
 	}
 
 	const parsed = bookingIdSchema.safeParse(input);

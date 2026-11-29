@@ -36,3 +36,13 @@ export const requireRole = async (role: Role) => {
 
 	return user;
 };
+
+export const authorizeTherapist = async () => {
+	const user = await getCurrentUser();
+
+	if (!user) {
+		return 'UNAUTHORIZED' as const;
+	}
+
+	return user.role === 'therapist' ? null : ('FORBIDDEN' as const);
+};
