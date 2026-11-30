@@ -7,7 +7,8 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const main = async () => {
 	const { db } = await import('../index');
 	const { category, post } = await import('../schema');
-	const { seedCategories, seedPosts } = await import('./blog');
+	const { seedCategories } = await import('./categories');
+	const { seedPosts } = await import('./blog');
 	const { slugify } = await import('../../modules/blog/slug');
 
 	const reset = process.argv.includes('--reset');

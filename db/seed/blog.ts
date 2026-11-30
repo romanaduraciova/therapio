@@ -1,20 +1,11 @@
-type SeedCategory = { name: string };
+import type { SeedCategoryName } from './categories';
 
 type SeedPost = {
 	title: string;
-	category: string | null;
+	category: SeedCategoryName | null;
 	publishedDaysAgo: number | null;
 	content: string;
 };
-
-export const seedCategories: SeedCategory[] = [
-	{ name: 'Anxiety' },
-	{ name: 'Relationships' },
-	{ name: 'Self-care' },
-	{ name: 'Therapy Basics' },
-	{ name: 'Stress & Burnout' },
-	{ name: 'Grief' }
-];
 
 export const seedPosts: SeedPost[] = [
 	{
