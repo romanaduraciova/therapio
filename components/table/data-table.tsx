@@ -41,7 +41,7 @@ export function DataTable<TData extends RowData>({
 		features: dataTableFeatures,
 		columns,
 		data,
-		autoResetPageIndex: false
+		autoResetPageIndex: true
 	});
 
 	const globalFilter = table.state.globalFilter as string | undefined;
