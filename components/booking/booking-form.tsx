@@ -2,6 +2,7 @@
 
 import { BookingSummary } from '@/components/booking/booking-summary';
 import { SessionTypeFields } from '@/components/booking/session-type-fields';
+import { SlotPicker } from '@/components/booking/slot-picker';
 import {
 	type BookingFormValues,
 	type BookingTypeOption,
@@ -28,6 +29,7 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 			>
 				<div className="flex flex-col gap-10">
 					<SessionTypeFields bookingTypes={bookingTypes} />
+					<SlotPicker />
 				</div>
 
 				<div className="flex flex-col gap-4 lg:sticky lg:top-24">
