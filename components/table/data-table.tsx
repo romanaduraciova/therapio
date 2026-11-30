@@ -29,13 +29,15 @@ type DataTableProps<TData extends RowData> = {
 	data: TData[];
 	isLoading: boolean;
 	empty?: string;
+	searchLabel?: string;
 };
 
 export function DataTable<TData extends RowData>({
 	columns,
 	data,
 	isLoading,
-	empty = 'No data'
+	empty = 'No data',
+	searchLabel = 'Search'
 }: DataTableProps<TData>) {
 	const table = useTable({
 		features: dataTableFeatures,
@@ -100,6 +102,7 @@ export function DataTable<TData extends RowData>({
 		<div className="flex h-full flex-col gap-2">
 			<div className="flex flex-row items-center justify-between">
 				<Input
+					aria-label={searchLabel}
 					placeholder="Search..."
 					value={globalFilter ?? ''}
 					onChange={event => {
