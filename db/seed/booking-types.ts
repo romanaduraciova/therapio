@@ -8,8 +8,8 @@ type SeedBookingType = {
 export const seedBookingTypes: SeedBookingType[] = [
 	{
 		name: 'Free Introductory Call',
-		durationMin: 20,
-		priceCzk: 0,
+		durationMin: 30,
+		priceCzk: 600,
 		active: true
 	},
 	{
@@ -19,16 +19,16 @@ export const seedBookingTypes: SeedBookingType[] = [
 		active: true
 	},
 	{
-		name: 'Extended Individual Session',
-		durationMin: 80,
+		name: 'Couples Therapy',
+		durationMin: 75,
 		priceCzk: 1800,
 		active: true
 	},
 	{
-		name: 'Couples Therapy',
+		name: 'Extended Individual Session',
 		durationMin: 80,
-		priceCzk: 2000,
-		active: true
+		priceCzk: 1800,
+		active: false
 	},
 	{
 		name: 'Group Workshop',
