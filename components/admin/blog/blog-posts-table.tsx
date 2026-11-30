@@ -18,5 +18,6 @@ export const BlogPostsTable = ({
 		data={posts}
 		isLoading={isLoading}
 		empty="No posts yet"
+		searchLabel="Search posts"
 	/>
 );

@@ -195,26 +195,11 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 								/>
 							</FormField>
 							<Field>
-								<FieldLabel htmlFor="slug">URL</FieldLabel>
-								<div className="border-b-input flex h-10 items-center border-b">
-									<div className="flex w-full items-baseline gap-1">
-										<span className="text-muted-foreground text-base md:text-sm">
-											/blog/
-										</span>
-										<Input
-											id="slug"
-											value={slug}
-											readOnly
-											tabIndex={-1}
-											className="h-auto border-0 py-0"
-										/>
-									</div>
-								</div>
-								<FieldDescription>
-									{isSlugLocked
-										? 'Fixed once the article has been published'
-										: 'Prefilled from the title'}
-								</FieldDescription>
+								<FieldLabel>URL</FieldLabel>
+								<p className="border-b-input flex h-10 min-w-0 items-center border-b text-base md:text-sm">
+									<span className="text-muted-foreground">/blog/</span>
+									<span className="truncate">{slug}</span>
+								</p>
 							</Field>
 							<Field data-invalid={!!errors.content}>
 								<Tabs defaultValue="edit" className="flex-col">
