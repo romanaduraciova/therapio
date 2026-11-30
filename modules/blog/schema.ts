@@ -18,7 +18,8 @@ export type PostIdInput = z.infer<typeof postIdSchema>;
 const postFieldsSchema = z.object({
 	title: sluggableText(200),
 	content: z.string().trim().min(1, 'Content cannot be empty').max(100_000),
-	categoryId: z.uuid().nullable()
+	categoryId: z.uuid().nullable(),
+	published: z.boolean()
 });
 
 export const createPostSchema = postFieldsSchema;

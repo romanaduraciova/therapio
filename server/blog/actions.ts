@@ -93,7 +93,7 @@ export const createPostAction = async (
 		return { ok: false, error: 'INVALID_INPUT' };
 	}
 
-	const { title, content, categoryId } = parsed.data;
+	const { title, content, categoryId, published } = parsed.data;
 
 	if (categoryId && !(await categoryExists(categoryId))) {
 		return { ok: false, error: 'CATEGORY_NOT_FOUND' };
@@ -103,7 +103,14 @@ export const createPostAction = async (
 
 	const result = await db
 		.insert(post)
-		.values({ title, slug, content, categoryId, published: false })
+		.values({
+			title,
+			slug,
+			content,
+			categoryId,
+			published,
+			publishedAt: published ? new Date() : null
+		})
 		.returning({ id: post.id })
 		.then(([created]): SavePostResult => ({
 			ok: true,
@@ -134,7 +141,7 @@ export const updatePostAction = async (
 		return { ok: false, error: 'INVALID_INPUT' };
 	}
 
-	const { postId, title, content, categoryId } = parsed.data;
+	const { postId, title, content, categoryId, published } = parsed.data;
 
 	if (categoryId && !(await categoryExists(categoryId))) {
 		return { ok: false, error: 'CATEGORY_NOT_FOUND' };
@@ -148,7 +155,11 @@ export const updatePostAction = async (
 			title,
 			slug: sql`case when ${post.publishedAt} is null then ${draftSlug} else ${post.slug} end`,
 			content,
-			categoryId
+			categoryId,
+			published,
+			...(published
+				? { publishedAt: sql`coalesce(${post.publishedAt}, ${Date.now()})` }
+				: {})
 		})
 		.where(eq(post.id, postId))
 		.returning({ id: post.id, slug: post.slug })
