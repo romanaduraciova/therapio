@@ -33,7 +33,11 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 				name="typeId"
 				render={({ field, fieldState }) => (
 					<FieldSet data-invalid={fieldState.invalid}>
-						<FieldLegend>Session type</FieldLegend>
+						<FieldLegend>
+							<h2 className="font-heading text-xl font-bold normal-case">
+								Session type
+							</h2>
+						</FieldLegend>
 						<RadioGroup
 							name={field.name}
 							value={field.value ?? null}
@@ -72,21 +76,22 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 				name="format"
 				render={({ field }) => (
 					<FieldSet>
-						<FieldLegend>Format</FieldLegend>
+						<FieldLegend>
+							<h2 className="font-heading text-xl font-bold normal-case">
+								Format
+							</h2>
+						</FieldLegend>
 						<RadioGroup
 							name={field.name}
 							value={field.value}
 							inputRef={field.ref}
 							onValueChange={field.onChange}
-							className="flex gap-6"
+							className="grid-cols-2"
 						>
 							{formats.map(option => (
-								<Field key={option} orientation="horizontal" className="w-auto">
-									<RadioGroupItem id={`format-${option}`} value={option} />
-									<FieldLabel htmlFor={`format-${option}`}>
-										{formatLabels[option]}
-									</FieldLabel>
-								</Field>
+								<RadioGroupItem key={option} variant="tile" value={option}>
+									{formatLabels[option]}
+								</RadioGroupItem>
 							))}
 						</RadioGroup>
 						{field.value === 'online' && (

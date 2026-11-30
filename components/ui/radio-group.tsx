@@ -14,7 +14,28 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
 	);
 }
 
-function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
+function RadioGroupItem({
+	className,
+	variant = 'default',
+	children,
+	...props
+}: RadioPrimitive.Root.Props & { variant?: 'default' | 'tile' }) {
+	if (variant === 'tile') {
+		return (
+			<RadioPrimitive.Root
+				data-slot="radio-group-item"
+				data-variant={variant}
+				className={cn(
+					'focus-visible:ring-ring/30 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-disabled:bg-muted data-disabled:text-muted-foreground not-data-checked:not-data-disabled:hover:bg-muted cursor-pointer border py-3 text-center text-sm font-medium outline-none focus-visible:ring-2 data-disabled:cursor-not-allowed data-disabled:line-through',
+					className
+				)}
+				{...props}
+			>
+				{children}
+			</RadioPrimitive.Root>
+		);
+	}
+
 	return (
 		<RadioPrimitive.Root
 			data-slot="radio-group-item"

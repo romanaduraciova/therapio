@@ -4,10 +4,8 @@ import type { BookingFormValues } from '@/components/booking/types';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import {
-	Field,
 	FieldDescription,
 	FieldError,
-	FieldLabel,
 	FieldLegend,
 	FieldSet
 } from '@/components/ui/field';
@@ -52,14 +50,18 @@ export const SlotPicker = () => {
 			name="startsAt"
 			render={({ field, fieldState }) => (
 				<FieldSet data-invalid={fieldState.invalid}>
-					<FieldLegend>Date and time</FieldLegend>
+					<FieldLegend>
+						<h2 className="font-heading text-xl font-bold normal-case">
+							Date and time
+						</h2>
+					</FieldLegend>
 					<FieldDescription>
 						Sessions can be booked at least {BOOKING_LEAD_TIME_HOURS} hours in
-						advance. Times are in Europe/Prague.
+						advance.
 					</FieldDescription>
 
 					{typeId ? (
-						<div className="flex flex-col gap-6 md:flex-row md:items-start">
+						<div className="bg-card flex flex-col gap-6 border p-6 md:flex-row md:items-stretch">
 							<Calendar
 								mode="single"
 								required
@@ -77,10 +79,10 @@ export const SlotPicker = () => {
 								disabled={date => !freeDays.has(toDateKey(date))}
 								modifiers={{ free: date => freeDays.has(toDateKey(date)) }}
 								modifiersClassNames={{ free: 'bg-primary/10 font-semibold' }}
-								className="border [--cell-size:--spacing(10)]"
+								className="bg-transparent p-0 [--cell-size:--spacing(10)]"
 							/>
 
-							<div className="flex flex-1 flex-col gap-3">
+							<div className="flex flex-1 flex-col gap-4 border-t pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-6">
 								{slots.isPending && (
 									<div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
 										{Array.from({ length: 8 }, (_, index) => (
@@ -125,48 +127,50 @@ export const SlotPicker = () => {
 
 								{day && daySlots && (
 									<>
-										<p className="font-semibold">
-											{formatDayLong(parseDateKey(day))}
-										</p>
+										<div className="flex flex-col gap-1">
+											<p className="font-semibold">
+												{formatDayLong(parseDateKey(day))}
+											</p>
+										</div>
 										<RadioGroup
 											aria-label={`Free times on ${formatDayLong(parseDateKey(day))}`}
 											name={field.name}
 											value={field.value?.toISOString() ?? null}
 											inputRef={field.ref}
 											onValueChange={value => field.onChange(new Date(value))}
-											className="grid grid-cols-3 gap-3 sm:grid-cols-4"
+											className="grid-cols-3"
 										>
-											{daySlots.map(slot => {
-												const id = `slot-${slot.startsAt.getTime()}`;
-
-												return (
-													<Field
-														key={id}
-														orientation="horizontal"
-														data-disabled={!slot.available}
-													>
-														<RadioGroupItem
-															id={id}
-															value={slot.startsAt.toISOString()}
-															disabled={!slot.available}
-														/>
-														<FieldLabel
-															htmlFor={id}
-															className={
-																slot.available ? undefined : 'line-through'
-															}
-														>
-															{formatTime(slot.startsAt)}
-															{!slot.available && (
-																<span className="sr-only"> (taken)</span>
-															)}
-														</FieldLabel>
-													</Field>
-												);
-											})}
+											{daySlots.map(slot => (
+												<RadioGroupItem
+													key={slot.startsAt.getTime()}
+													variant="tile"
+													value={slot.startsAt.toISOString()}
+													disabled={!slot.available}
+												>
+													{formatTime(slot.startsAt)}
+													{!slot.available && (
+														<span className="sr-only"> (taken)</span>
+													)}
+												</RadioGroupItem>
+											))}
 										</RadioGroup>
 									</>
 								)}
+
+								<ul className="text-muted-foreground flex flex-wrap gap-4 text-sm">
+									<li className="flex items-center gap-2">
+										<span className="bg-primary/10 size-4" />
+										Free
+									</li>
+									<li className="flex items-center gap-2">
+										<span className="bg-primary size-4" />
+										Selected
+									</li>
+									<li className="flex items-center gap-2">
+										<span className="bg-muted size-4 border" />
+										Taken
+									</li>
+								</ul>
 							</div>
 						</div>
 					) : (
