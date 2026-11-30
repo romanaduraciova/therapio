@@ -6,9 +6,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const main = async () => {
 	const { db } = await import('../index');
-	const { category, post } = await import('../schema');
+	const { booking, bookingType, category, post } = await import('../schema');
+	const { notInArray } = await import('drizzle-orm');
 	const { seedCategories } = await import('./categories');
 	const { seedPosts } = await import('./blog');
+	const { seedBookingTypes } = await import('./booking-types');
 	const { slugify } = await import('../../modules/blog/slug');
 
 	const reset = process.argv.includes('--reset');
@@ -17,8 +19,24 @@ const main = async () => {
 		if (reset) {
 			await tx.delete(post);
 			await tx.delete(category);
-			console.log('Cleared existing posts and categories.');
+			await tx
+				.delete(bookingType)
+				.where(
+					notInArray(
+						bookingType.id,
+						tx.select({ id: booking.bookingTypeId }).from(booking)
+					)
+				);
+			console.log(
+				'Cleared existing posts, categories and unused booking types.'
+			);
 		}
+
+		const insertedBookingTypes = await tx
+			.insert(bookingType)
+			.values(seedBookingTypes)
+			.onConflictDoNothing()
+			.returning({ id: bookingType.id });
 
 		const insertedCategories = await tx
 			.insert(category)
@@ -58,7 +76,12 @@ const main = async () => {
 			.returning({ id: post.id });
 
 		console.log(
-			`Seeded ${insertedCategories.length}/${seedCategories.length} categories and ${insertedPosts.length}/${seedPosts.length} posts (existing rows skipped).`
+			[
+				`Seeded (existing rows skipped):`,
+				`  ${insertedBookingTypes.length}/${seedBookingTypes.length} booking types`,
+				`  ${insertedCategories.length}/${seedCategories.length} categories`,
+				`  ${insertedPosts.length}/${seedPosts.length} posts`
+			].join('\n')
 		);
 	});
 };
