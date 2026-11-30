@@ -5,8 +5,8 @@ const sluggableText = (max: number) =>
 	z
 		.string()
 		.trim()
-		.min(1)
-		.max(max)
+		.min(1, 'Cannot be empty')
+		.max(max, `Must be at most ${max} characters`)
 		.refine(
 			value => slugify(value).length > 0,
 			'Must contain at least one letter or number'
@@ -18,7 +18,8 @@ export type PostIdInput = z.infer<typeof postIdSchema>;
 const postFieldsSchema = z.object({
 	title: sluggableText(200),
 	content: z.string().trim().min(1, 'Content cannot be empty').max(100_000),
-	categoryId: z.uuid().nullable()
+	categoryId: z.uuid().nullable(),
+	published: z.boolean()
 });
 
 export const createPostSchema = postFieldsSchema;

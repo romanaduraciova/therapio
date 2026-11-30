@@ -37,7 +37,7 @@ export const SiteHeader = ({ items }: SiteHeaderProps) => {
 					Therapio
 				</Link>
 
-				<div className="hidden md:block">
+				<div className="hidden lg:block">
 					<Suspense fallback={<NavList items={publicItems} />}>
 						<DesktopNav items={items} />
 					</Suspense>
@@ -47,7 +47,7 @@ export const SiteHeader = ({ items }: SiteHeaderProps) => {
 					<UserName />
 					<ThemeToggle />
 					<AuthButton />
-					<div className="md:hidden">
+					<div className="lg:hidden">
 						<Suspense fallback={<MobileNav items={publicItems} />}>
 							<MobileNavWithRole items={items} />
 						</Suspense>

@@ -11,6 +11,7 @@ import { useFormContext } from 'react-hook-form';
 
 type FormFieldProps = {
 	name: string;
+	id?: string;
 	label: string;
 	description?: string;
 	children: ReactNode;
@@ -18,6 +19,7 @@ type FormFieldProps = {
 
 export const FormField = ({
 	name,
+	id = name,
 	label,
 	description,
 	children
@@ -27,7 +29,7 @@ export const FormField = ({
 
 	return (
 		<Field data-invalid={!!error}>
-			<FieldLabel htmlFor={name}>{label}</FieldLabel>
+			<FieldLabel htmlFor={id}>{label}</FieldLabel>
 			{children}
 			{description && <FieldDescription>{description}</FieldDescription>}
 			<FieldError errors={[error]} />

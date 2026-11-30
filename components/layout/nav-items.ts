@@ -13,7 +13,8 @@ export const clientNavItems: readonly NavItem[] = [
 	{ href: '/blog', label: 'Blog' },
 	{ href: '/contact', label: 'Contact' },
 	{ href: '/bookings', label: 'My bookings', role: 'client' },
-	{ href: '/book', label: 'Book a session', role: 'client' }
+	{ href: '/book', label: 'Book a session', role: 'client' },
+	{ href: '/admin', label: 'Admin', role: 'therapist' }
 ];
 
 export const adminNavItems: readonly NavItem[] = [
