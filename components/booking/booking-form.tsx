@@ -75,8 +75,7 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 		createBooking.mutate(values, {
 			onSuccess: () => {
 				toast.success('Booking requested, awaiting confirmation', {
-					description:
-						'Your therapist will confirm the booking soon.'
+					description: 'Your therapist will confirm the booking soon.'
 				});
 				router.push('/bookings');
 			},

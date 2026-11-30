@@ -1,9 +1,11 @@
+import { CancelBookingButton } from '@/components/booking/cancel-booking-button';
 import { formatLabels } from '@/components/booking/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { type Status } from '@/db/schema/booking';
 import { formatDateTime } from '@/lib/datetime';
+import { CLIENT_CANCEL_DEADLINE_HOURS } from '@/modules/booking/constants';
 import { getMyBookings } from '@/server/bookings/queries';
 import { MapPinIcon, PlusIcon, VideoIcon } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -92,6 +94,15 @@ const BookingList = async ({
 								<div className="flex flex-wrap items-center gap-6">
 									<Badge className={status.className}>{status.label}</Badge>
 									<p className="text-lg font-bold">{booking.priceCzk} CZK</p>
+									{!showPast && (
+										<CancelBookingButton
+											bookingId={booking.id}
+											canCancel={
+												booking.startsAt.getTime() - now >
+												CLIENT_CANCEL_DEADLINE_HOURS * 3_600_000
+											}
+										/>
+									)}
 								</div>
 							</li>
 						);
