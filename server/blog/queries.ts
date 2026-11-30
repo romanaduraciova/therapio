@@ -81,6 +81,8 @@ export const getAllPosts = async () => {
 	});
 };
 
+export type AdminPosts = Awaited<ReturnType<typeof getAllPosts>>;
+
 export const getPostById = async (id: string) => {
 	'use cache';
 	cacheTag(blogTags.posts, blogTags.categories);

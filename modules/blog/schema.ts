@@ -5,8 +5,8 @@ const sluggableText = (max: number) =>
 	z
 		.string()
 		.trim()
-		.min(1)
-		.max(max)
+		.min(1, 'Cannot be empty')
+		.max(max, `Must be at most ${max} characters`)
 		.refine(
 			value => slugify(value).length > 0,
 			'Must contain at least one letter or number'
