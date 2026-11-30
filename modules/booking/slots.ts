@@ -32,16 +32,18 @@ export const generateSlots = ({
 	durationMin,
 	now,
 	from,
-	to
+	to,
+	leadTimeMs = LEAD_TIME_MS
 }: {
 	windows: AvailabilityWindow[];
 	durationMin: number;
 	now: Date;
 	from?: Date;
 	to?: Date;
+	leadTimeMs?: number;
 }): Slot[] => {
 	const durationMs = durationMin * MINUTE_MS;
-	const earliestStart = now.getTime() + LEAD_TIME_MS;
+	const earliestStart = now.getTime() + leadTimeMs;
 
 	const slots = windows.flatMap(window => {
 		const windowSlots: Slot[] = [];
@@ -80,17 +82,22 @@ export const findBookableSlot = ({
 	windows,
 	durationMin,
 	startsAt,
-	now
+	now,
+	leadTimeMs
 }: {
 	windows: (AvailabilityWindow & { id: string })[];
 	durationMin: number;
 	startsAt: Date;
 	now: Date;
+	leadTimeMs?: number;
 }) => {
 	for (const window of windows) {
-		const slot = generateSlots({ windows: [window], durationMin, now }).find(
-			candidate => candidate.startsAt.getTime() === startsAt.getTime()
-		);
+		const slot = generateSlots({
+			windows: [window],
+			durationMin,
+			now,
+			leadTimeMs
+		}).find(candidate => candidate.startsAt.getTime() === startsAt.getTime());
 
 		if (slot?.available) {
 			return {

@@ -56,6 +56,8 @@ export const bookingActionErrors = [
 	'BOOKING_NOT_FOUND',
 	'INVALID_STATUS',
 	'TOO_LATE_TO_CANCEL',
+	'CLIENT_NOT_FOUND',
+	'EMAIL_TAKEN',
 	'BLOCK_NOT_FOUND',
 	'BLOCK_OVERLAP',
 	'BLOCK_HAS_BOOKINGS',
@@ -68,6 +70,40 @@ export type BookingActionResult<T = Record<never, never>> =
 	| { ok: false; error: BookingActionErrorCode };
 
 export type CreateBookingResult = BookingActionResult<{ bookingId: string }>;
+
+export const bookingClientSchema = z.discriminatedUnion('kind', [
+	z.object({ kind: z.literal('existing'), clientId: z.string().min(1) }),
+	z.object({
+		kind: z.literal('new'),
+		name: z.string().trim().min(1).max(100),
+		email: z.email().trim().toLowerCase(),
+		phone: z
+			.string()
+			.trim()
+			.max(30)
+			.optional()
+			.transform(value => (value === '' ? undefined : value))
+	})
+]);
+export type BookingClientInput = z.infer<typeof bookingClientSchema>;
+
+export const createBookingForClientSchema = createBookingSchema.extend({
+	client: bookingClientSchema
+});
+export type CreateBookingForClientInput = z.infer<
+	typeof createBookingForClientSchema
+>;
+
+export type CreateBookingForClientResult = BookingActionResult<{
+	bookingId: string;
+	clientId: string;
+}>;
+
+export const rescheduleBookingSchema = z.object({
+	bookingId: z.uuid(),
+	startsAt: z.date()
+});
+export type RescheduleBookingInput = z.infer<typeof rescheduleBookingSchema>;
 
 const MAX_RANGE_DAYS = 62;
 
