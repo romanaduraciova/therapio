@@ -1,3 +1,4 @@
+import type { DataTableFeatures } from '@/components/table/data-table-features';
 import {
 	Pagination,
 	PaginationContent,
@@ -10,8 +11,6 @@ import {
 import { getPageItems } from '@/modules/blog/pagination';
 import type { ReactTable, RowData } from '@tanstack/react-table';
 import type { MouseEvent } from 'react';
-
-import type { DataTableFeatures } from '@/components/table/data-table-features';
 
 type DataTablePaginationProps<TData extends RowData> = {
 	table: ReactTable<DataTableFeatures, TData>;
