@@ -42,11 +42,7 @@ export type AdminClients = Awaited<ReturnType<typeof getClients>>;
 
 const findClientDetails = async (id: string) => {
 	'use cache';
-	cacheTag(
-		clientTags.client(id),
-		bookingTags.bookings,
-		bookingTags.clientBookings(id)
-	);
+	cacheTag(clientTags.client(id), bookingTags.clientBookings(id));
 	cacheLife('max');
 
 	return await db.query.user.findFirst({
