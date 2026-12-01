@@ -27,9 +27,13 @@ export function DataTableViewOptions<TData extends RowData>({
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				render={
-					<Button variant="outline" size="sm">
+					<Button
+						variant="outline"
+						size="sm"
+						className="max-sm:w-9 max-sm:px-0"
+					>
 						<Settings2 />
-						Columns
+						<span className="max-sm:sr-only">Columns</span>
 					</Button>
 				}
 			/>

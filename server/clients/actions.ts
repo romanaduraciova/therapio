@@ -4,70 +4,18 @@ import { db } from '@/db';
 import { clientNote, user } from '@/db/schema';
 import {
 	type ClientActionResult,
-	type ClientIdInput,
 	type CreateNoteInput,
 	type CreateNoteResult,
 	type NoteIdInput,
 	type UpdateNoteInput,
-	clientIdSchema,
 	createNoteSchema,
 	noteIdSchema,
 	updateNoteSchema
 } from '@/modules/client/schema';
-import {
-	type ClientDetails,
-	type Clients,
-	getClientDetails,
-	getClients
-} from '@/server/clients/queries';
-import { getCurrentUser } from '@/server/session';
+import { clientTags } from '@/modules/client/tags';
+import { authorizeTherapist } from '@/server/session';
 import { and, eq } from 'drizzle-orm';
-
-const authorizeTherapist = async () => {
-	const user = await getCurrentUser();
-
-	if (!user) {
-		return 'UNAUTHORIZED' as const;
-	}
-
-	return user.role === 'therapist' ? null : ('FORBIDDEN' as const);
-};
-
-export const getClientsAction = async (): Promise<
-	ClientActionResult<{ clients: Clients }>
-> => {
-	const denied = await authorizeTherapist();
-
-	if (denied) {
-		return { ok: false, error: denied };
-	}
-
-	return { ok: true, clients: await getClients() };
-};
-
-export const getClientDetailsAction = async (
-	input: ClientIdInput
-): Promise<ClientActionResult<{ client: ClientDetails }>> => {
-	const denied = await authorizeTherapist();
-
-	if (denied) {
-		return { ok: false, error: denied };
-	}
-
-	const parsed = clientIdSchema.safeParse(input);
-
-	if (!parsed.success) {
-		return { ok: false, error: 'INVALID_INPUT' };
-	}
-
-	const client = await getClientDetails(parsed.data.clientId);
-
-	if (!client) {
-		return { ok: false, error: 'CLIENT_NOT_FOUND' };
-	}
-
-	return { ok: true, client };
-};
+import { updateTag } from 'next/cache';
 
 export const createClientNoteAction = async (
 	input: CreateNoteInput
@@ -101,6 +49,8 @@ export const createClientNoteAction = async (
 		.values({ clientId, text, noteDate: noteDate ?? new Date() })
 		.returning({ id: clientNote.id });
 
+	updateTag(clientTags.client(clientId));
+
 	return { ok: true, noteId: created.id };
 };
 
@@ -125,11 +75,13 @@ export const updateClientNoteAction = async (
 		.update(clientNote)
 		.set({ text, ...(noteDate ? { noteDate } : {}) })
 		.where(eq(clientNote.id, noteId))
-		.returning({ id: clientNote.id });
+		.returning({ clientId: clientNote.clientId });
 
 	if (!updated) {
 		return { ok: false, error: 'NOTE_NOT_FOUND' };
 	}
+
+	updateTag(clientTags.client(updated.clientId));
 
 	return { ok: true };
 };
@@ -152,11 +104,13 @@ export const deleteClientNoteAction = async (
 	const [deleted] = await db
 		.delete(clientNote)
 		.where(eq(clientNote.id, parsed.data.noteId))
-		.returning({ id: clientNote.id });
+		.returning({ clientId: clientNote.clientId });
 
 	if (!deleted) {
 		return { ok: false, error: 'NOTE_NOT_FOUND' };
 	}
+
+	updateTag(clientTags.client(deleted.clientId));
 
 	return { ok: true };
 };
