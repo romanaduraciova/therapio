@@ -9,10 +9,10 @@ import { deletePostAction } from '@/server/blog/actions';
 import type { AdminPosts } from '@/server/blog/queries';
 import type { ColumnDef } from '@tanstack/react-table';
 
-export const getBlogPostColumns = (): ColumnDef<
+export const blogPostColumns: ColumnDef<
 	DataTableFeatures,
 	AdminPosts[number]
->[] => [
+>[] = [
 	{
 		accessorKey: 'title',
 		header: ({ column }) => (
