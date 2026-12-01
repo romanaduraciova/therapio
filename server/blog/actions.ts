@@ -23,19 +23,9 @@ import {
 } from '@/modules/blog/schema';
 import { slugify } from '@/modules/blog/slug';
 import { blogTags } from '@/modules/blog/tags';
-import { getCurrentUser } from '@/server/session';
+import { authorizeTherapist } from '@/server/session';
 import { eq, sql } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
-
-const authorizeTherapist = async () => {
-	const user = await getCurrentUser();
-
-	if (!user) {
-		return 'UNAUTHORIZED' as const;
-	}
-
-	return user.role === 'therapist' ? null : ('FORBIDDEN' as const);
-};
 
 const findUniqueViolation = (error: unknown): string | null => {
 	if (!(error instanceof Error)) {

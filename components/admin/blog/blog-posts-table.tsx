@@ -1,6 +1,6 @@
 'use client';
 
-import { getBlogPostColumns } from '@/components/admin/blog/blog-post-columns';
+import { blogPostColumns } from '@/components/admin/blog/blog-post-columns';
 import { DataTable } from '@/components/table/data-table';
 import type { AdminPosts } from '@/server/blog/queries';
 
@@ -14,7 +14,7 @@ export const BlogPostsTable = ({
 	isLoading = false
 }: BlogPostsTableProps) => (
 	<DataTable
-		columns={getBlogPostColumns()}
+		columns={blogPostColumns}
 		data={posts}
 		isLoading={isLoading}
 		empty="No posts yet"
