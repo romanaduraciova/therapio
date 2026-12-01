@@ -4,12 +4,15 @@ import { account, booking, user } from '@/db/schema';
 import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import { clientTags } from '@/modules/client/tags';
-import { count, eq, max, sql } from 'drizzle-orm';
+import { and, count, eq, lte, max, ne, sql } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 import { connection } from 'next/server';
 
-export const getClients = async () =>
-	await db
+export const getClients = async () => {
+	await connection();
+	const now = new Date();
+
+	return await db
 		.select({
 			id: user.id,
 			name: user.name,
@@ -22,10 +25,18 @@ export const getClients = async () =>
 			lastBooking: max(booking.startsAt)
 		})
 		.from(user)
-		.leftJoin(booking, eq(booking.clientId, user.id))
+		.leftJoin(
+			booking,
+			and(
+				eq(booking.clientId, user.id),
+				ne(booking.status, 'cancelled'),
+				lte(booking.startsAt, now)
+			)
+		)
 		.where(eq(user.role, 'client'))
 		.groupBy(user.id)
 		.orderBy(user.name);
+};
 
 export type AdminClients = Awaited<ReturnType<typeof getClients>>;
 
