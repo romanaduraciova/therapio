@@ -50,7 +50,7 @@ const CategoryList = async () => {
 
 const AdminBlogPage = () => (
 	<div className="flex h-[calc(100dvh-8rem-1px)] min-h-96 flex-col gap-6">
-		<div className="flex shrink-0 flex-row justify-between">
+		<div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
 			<h1 className="font-heading text-4xl font-bold">Blog</h1>
 			<div className="flex gap-2">
 				<Dialog>
@@ -68,7 +68,7 @@ const AdminBlogPage = () => (
 								Rename, delete or add categories for your articles.
 							</DialogDescription>
 						</DialogHeader>
-						<ScrollArea className="group flex max-h-80 flex-col">
+						<ScrollArea className="group flex max-h-80 min-w-0 flex-col **:data-[slot=scroll-area-content]:min-w-0!">
 							<Suspense
 								fallback={
 									<div className="flex flex-col gap-2">
