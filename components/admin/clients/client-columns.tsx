@@ -5,6 +5,7 @@ import { formatDate } from '@/lib/datetime';
 import { cn } from '@/lib/utils';
 import type { AdminClients } from '@/server/clients/queries';
 import type { ColumnDef } from '@tanstack/react-table';
+import Link from 'next/link';
 
 export const clientColumns: ColumnDef<
 	DataTableFeatures,
@@ -21,7 +22,12 @@ export const clientColumns: ColumnDef<
 		enableGlobalFilter: true,
 		cell: ({ row }) => (
 			<div className="flex items-center gap-2">
-				<span>{row.original.name}</span>
+				<Link
+					href={`/admin/clients/${row.original.id}`}
+					className="hover:underline"
+				>
+					{row.original.name}
+				</Link>
 				<Badge
 					className={cn(
 						'translate-y-[0.5px]',

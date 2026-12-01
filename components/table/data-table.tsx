@@ -164,20 +164,20 @@ export function DataTable<TData extends RowData>({
 										data-state={row.getIsSelected() && 'selected'}
 										className={cn(
 											'hover:bg-muted/50 text-xs transition xl:text-sm',
-											onRowClick &&
-												'focus-visible:bg-muted/50 cursor-pointer outline-none'
+											onRowClick && 'cursor-pointer'
 										)}
-										tabIndex={onRowClick ? 0 : undefined}
-										onClick={() => onRowClick?.(row.original)}
-										onKeyDown={event => {
+										onClick={event => {
+											const target = event.target as Element;
+
 											if (
-												onRowClick &&
-												event.target === event.currentTarget &&
-												(event.key === 'Enter' || event.key === ' ')
+												!onRowClick ||
+												!event.currentTarget.contains(target) ||
+												target.closest('a, button, input, [role="checkbox"]')
 											) {
-												event.preventDefault();
-												onRowClick(row.original);
+												return;
 											}
+
+											onRowClick(row.original);
 										}}
 									>
 										{row.getVisibleCells().map(cell => (
