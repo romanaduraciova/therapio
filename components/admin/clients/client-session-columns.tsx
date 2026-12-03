@@ -2,6 +2,7 @@ import { DataTableColumnHeader } from '@/components/table/data-table-column-head
 import type { DataTableFeatures } from '@/components/table/data-table-features';
 import { Badge } from '@/components/ui/badge';
 import { formatDateTime } from '@/lib/datetime';
+import { formatCzk } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { BookingStatus } from '@/modules/booking/status';
 import type { ClientDetails } from '@/server/clients/queries';
@@ -20,8 +21,6 @@ const statusBadges: Record<
 };
 
 const formatLabels = { online: 'Online', in_person: 'In person' };
-
-const priceFormatter = new Intl.NumberFormat('en-US');
 
 export const clientSessionColumns: ColumnDef<
 	DataTableFeatures,
@@ -102,9 +101,7 @@ export const clientSessionColumns: ColumnDef<
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
-			<div className="text-right">
-				{priceFormatter.format(row.original.priceCzk)} CZK
-			</div>
+			<div className="text-right">{formatCzk(row.original.priceCzk)}</div>
 		)
 	}
 ];
