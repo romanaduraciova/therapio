@@ -155,3 +155,33 @@ export const updateBlockSchema = z.intersection(
 export type UpdateBlockInput = z.infer<typeof updateBlockSchema>;
 
 export type CreateBlockResult = BookingActionResult<{ blockId: string }>;
+
+export const timeKeySchema = z
+	.string()
+	.regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected time in HH:mm format');
+
+const timeKeyToMinutes = (time: string) => {
+	const [hours, minutes] = time.split(':').map(Number);
+	return hours * 60 + minutes;
+};
+
+export const blockFormSchema = z
+	.object({
+		date: dateKeySchema,
+		startTime: timeKeySchema,
+		endTime: timeKeySchema
+	})
+	.refine(({ startTime, endTime }) => startTime < endTime, {
+		message: 'Block must end after it starts',
+		path: ['endTime']
+	})
+	.refine(
+		({ startTime, endTime }) =>
+			timeKeyToMinutes(endTime) - timeKeyToMinutes(startTime) <=
+			MAX_BLOCK_HOURS * 60,
+		{
+			message: `Block can be at most ${MAX_BLOCK_HOURS} hours long`,
+			path: ['endTime']
+		}
+	);
+export type BlockFormInput = z.infer<typeof blockFormSchema>;
