@@ -7,7 +7,7 @@ type SeedBookingType = {
 
 export const seedBookingTypes: SeedBookingType[] = [
 	{
-		name: 'Free Introductory Call',
+		name: 'Intro Consultation',
 		durationMin: 30,
 		priceCzk: 600,
 		active: true
