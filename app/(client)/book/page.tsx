@@ -12,8 +12,8 @@ const BookPage = async () => {
 			<h1 className="font-heading text-4xl font-bold">Book a session</h1>
 			{bookingTypes.length === 0 ? (
 				<p className="text-muted-foreground border border-dashed px-4 py-12 text-center">
-					There are no session types available right now. Please check back
-					later.
+					Therapist is not accepting new bookings at the moment. Please check
+					back later.
 				</p>
 			) : (
 				<BookingForm bookingTypes={bookingTypes} />

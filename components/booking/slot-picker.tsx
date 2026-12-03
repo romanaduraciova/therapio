@@ -33,7 +33,12 @@ export const SlotPicker = () => {
 		parseDateKey(`${toMonthKey(new Date())}-01`)
 	);
 	const [month, setMonth] = useState(firstMonth);
-	const [day, setDay] = useState<string>();
+	const [selectedDay, setSelectedDay] = useState<{
+		typeId: string;
+		date: string;
+	}>();
+	const day =
+		typeId && selectedDay?.typeId === typeId ? selectedDay.date : undefined;
 
 	const slots = useFreeSlots(typeId, toMonthKey(month));
 	const days = slots.data?.days ?? [];
@@ -73,7 +78,7 @@ export const SlotPicker = () => {
 								startMonth={firstMonth}
 								selected={day ? parseDateKey(day) : undefined}
 								onSelect={date => {
-									setDay(toDateKey(date));
+									setSelectedDay({ typeId, date: toDateKey(date) });
 									resetField('startsAt');
 								}}
 								disabled={date => !freeDays.has(toDateKey(date))}
