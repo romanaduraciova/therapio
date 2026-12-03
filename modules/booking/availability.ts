@@ -6,15 +6,19 @@ import {
 	toZoned,
 	zonedTimeToUtc
 } from '@/lib/datetime';
-import { BLOCK_GRID_MIN } from '@/modules/booking/constants';
+import {
+	BLOCK_END_HOUR,
+	BLOCK_GRID_MIN,
+	BLOCK_START_HOUR
+} from '@/modules/booking/constants';
 import {
 	type BlockFormInput,
 	type BlockRangeInput
 } from '@/modules/booking/schema';
 import { format } from 'date-fns';
 
-export const CALENDAR_START_HOUR = 7;
-export const CALENDAR_END_HOUR = 20;
+export const CALENDAR_START_HOUR = BLOCK_START_HOUR;
+export const CALENDAR_END_HOUR = BLOCK_END_HOUR;
 
 export const calendarHours = Array.from(
 	{ length: CALENDAR_END_HOUR - CALENDAR_START_HOUR },

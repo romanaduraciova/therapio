@@ -33,7 +33,7 @@ export const blockErrorMessage = (error: BookingActionErrorCode) => {
 		case 'BLOCK_NOT_FOUND':
 			return 'This block no longer exists';
 		case 'INVALID_INPUT':
-			return 'The block must start in the future';
+			return 'The block must be in the future, between 7:00 and 20:00';
 		default:
 			return 'Something went wrong, please try again';
 	}

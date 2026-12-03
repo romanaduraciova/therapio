@@ -1,5 +1,5 @@
 import { EditBlockDialog } from '@/components/admin/availability/edit-block-dialog';
-import { formatTime, minutesSinceMidnight } from '@/lib/datetime';
+import { formatDate, formatTime, minutesSinceMidnight } from '@/lib/datetime';
 import {
 	CALENDAR_START_HOUR,
 	calendarHours,
@@ -59,7 +59,7 @@ const BlockCard = ({ block, now }: { block: Block; now: number }) => {
 		<button
 			type="button"
 			disabled={isPast}
-			aria-label={`Availability ${formatTime(block.startsAt)} – ${formatTime(block.endsAt)}`}
+			aria-label={`Availability ${formatDate(block.startsAt)}, ${formatTime(block.startsAt)} – ${formatTime(block.endsAt)}`}
 			className={cn(
 				'absolute inset-x-1 rounded-lg border border-green-300 bg-green-100 dark:border-green-800 dark:bg-green-950',
 				isPast
@@ -78,7 +78,7 @@ const BlockCard = ({ block, now }: { block: Block; now: number }) => {
 		<EditBlockDialog
 			blockId={block.id}
 			values={rangeToBlockForm(block)}
-			hasBookings={block.bookings.length > 0}
+			hasBookings={block.hasBookings}
 			trigger={card}
 		/>
 	);

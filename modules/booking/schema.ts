@@ -1,6 +1,8 @@
-import { daysBetween } from '@/lib/datetime';
+import { daysBetween, minutesSinceMidnight, toDateKey } from '@/lib/datetime';
 import {
+	BLOCK_END_HOUR,
 	BLOCK_GRID_MIN,
+	BLOCK_START_HOUR,
 	MAX_BLOCK_HOURS,
 	format
 } from '@/modules/booking/constants';
@@ -142,6 +144,13 @@ export const blockRangeSchema = z
 			message: `Block can be at most ${MAX_BLOCK_HOURS} hours long`,
 			path: ['endsAt']
 		}
+	)
+	.refine(
+		({ startsAt, endsAt }) =>
+			toDateKey(startsAt) === toDateKey(endsAt) &&
+			minutesSinceMidnight(startsAt) >= BLOCK_START_HOUR * 60 &&
+			minutesSinceMidnight(endsAt) <= BLOCK_END_HOUR * 60,
+		`Block must be within one day between ${BLOCK_START_HOUR}:00 and ${BLOCK_END_HOUR}:00`
 	);
 export type BlockRangeInput = z.infer<typeof blockRangeSchema>;
 
