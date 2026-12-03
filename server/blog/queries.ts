@@ -59,13 +59,57 @@ export const getPublishedPostBySlug = async (slug: string) => {
 	});
 };
 
+export const getAllPosts = async () => {
+	'use cache';
+	cacheTag(blogTags.posts, blogTags.categories);
+	cacheLife('max');
+
+	return await db.query.post.findMany({
+		columns: {
+			id: true,
+			title: true,
+			slug: true,
+			published: true,
+			publishedAt: true
+		},
+		with: { category: { columns: { name: true, slug: true } } },
+		orderBy: (post, { asc, desc }) => [
+			asc(post.published),
+			desc(post.publishedAt),
+			asc(post.title)
+		]
+	});
+};
+
+export type AdminPosts = Awaited<ReturnType<typeof getAllPosts>>;
+
+export const getPostById = async (id: string) => {
+	'use cache';
+	cacheTag(blogTags.posts, blogTags.categories);
+	cacheLife('max');
+
+	return await db.query.post.findFirst({
+		where: (post, { eq }) => eq(post.id, id),
+		columns: {
+			id: true,
+			title: true,
+			slug: true,
+			content: true,
+			categoryId: true,
+			published: true,
+			publishedAt: true
+		},
+		with: { category: { columns: { name: true, slug: true } } }
+	});
+};
+
 export const getCategories = async () => {
 	'use cache';
 	cacheTag(blogTags.categories);
 	cacheLife('max');
 
 	return await db.query.category.findMany({
-		columns: { name: true, slug: true },
+		columns: { id: true, name: true, slug: true },
 		orderBy: (category, { asc }) => [asc(category.name)]
 	});
 };

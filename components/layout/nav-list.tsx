@@ -27,6 +27,10 @@ export const NavList = ({
 		>
 			{items.map(item => {
 				const isActive = pathname !== undefined && isActiveItem(pathname, item);
+				const isAdminRoute =
+					pathname === '/admin' || pathname?.startsWith('/admin/');
+				const isAdmin =
+					item.role === 'therapist' && pathname !== undefined && !isAdminRoute;
 
 				return (
 					<li key={item.href}>
@@ -37,7 +41,9 @@ export const NavList = ({
 							className={cn(
 								'text-muted-foreground hover:text-foreground block px-3 py-2 font-medium transition-colors',
 								orientation === 'vertical' ? 'text-base' : 'text-sm',
-								isActive && 'text-foreground bg-muted'
+								isActive && 'text-foreground bg-muted',
+								isAdmin &&
+									'bg-primary text-primary-foreground hover:bg-primary/80 hover:text-background'
 							)}
 						>
 							{item.label}
