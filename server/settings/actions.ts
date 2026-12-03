@@ -3,6 +3,7 @@
 import { db } from '@/db';
 import { bookingType, settings } from '@/db/schema';
 import { bookingTags } from '@/modules/booking/tags';
+import { SETTINGS_ID } from '@/modules/settings/constants';
 import {
 	type CreateBookingTypeInput,
 	type CreateBookingTypeResult,
@@ -138,21 +139,10 @@ export const savePaymentSettingsAction = async (
 		return { ok: false, error: 'INVALID_INPUT' };
 	}
 
-	await db.transaction(async tx => {
-		const [existing] = await tx
-			.select({ id: settings.id })
-			.from(settings)
-			.limit(1);
-
-		if (existing) {
-			await tx
-				.update(settings)
-				.set(parsed.data)
-				.where(eq(settings.id, existing.id));
-		} else {
-			await tx.insert(settings).values(parsed.data);
-		}
-	});
+	await db
+		.insert(settings)
+		.values({ id: SETTINGS_ID, ...parsed.data })
+		.onConflictDoUpdate({ target: settings.id, set: parsed.data });
 
 	updateTag(settingsTags.payment);
 

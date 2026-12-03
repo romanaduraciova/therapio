@@ -1,6 +1,7 @@
 import 'server-only';
 import { db } from '@/db';
 import { bookingTags } from '@/modules/booking/tags';
+import { SETTINGS_ID } from '@/modules/settings/constants';
 import { settingsTags } from '@/modules/settings/tags';
 import { cacheLife, cacheTag } from 'next/cache';
 
@@ -34,6 +35,7 @@ export const getPaymentSettings = async () => {
 
 	return (
 		(await db.query.settings.findFirst({
+			where: (settings, { eq }) => eq(settings.id, SETTINGS_ID),
 			columns: { accountHolder: true, bankName: true, iban: true }
 		})) ?? null
 	);
