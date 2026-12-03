@@ -53,7 +53,6 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 			and(lt(block.startsAt, to), gt(block.endsAt, from)),
 		with: {
 			bookings: {
-				where: (booking, { ne }) => ne(booking.status, 'cancelled'),
 				columns: {
 					id: true,
 					startsAt: true,
@@ -110,7 +109,10 @@ export const getTherapistSchedule = async ({ from, to }: AvailabilityQuery) => {
 
 	return blocks.map(block => ({
 		...block,
-		bookings: block.bookings.map(row => withEffectiveStatus(row, now))
+		hasBookings: block.bookings.length > 0,
+		bookings: block.bookings
+			.filter(row => row.status !== 'cancelled')
+			.map(row => withEffectiveStatus(row, now))
 	}));
 };
 

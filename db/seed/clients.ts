@@ -30,7 +30,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Free Introductory Call',
+				type: 'Intro Consultation',
 				daysFromNow: -84,
 				hour: 10,
 				format: 'online',
@@ -175,7 +175,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Free Introductory Call',
+				type: 'Intro Consultation',
 				daysFromNow: -10,
 				hour: 9,
 				format: 'online',
@@ -198,7 +198,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Free Introductory Call',
+				type: 'Intro Consultation',
 				daysFromNow: 2,
 				hour: 11,
 				format: 'online',
@@ -312,7 +312,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Free Introductory Call',
+				type: 'Intro Consultation',
 				daysFromNow: -18,
 				hour: 12,
 				format: 'online',
