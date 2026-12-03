@@ -19,8 +19,21 @@ export type ClientActionResult<T = Record<never, never>> =
 export const noteIdSchema = z.object({ noteId: z.uuid() });
 export type NoteIdInput = z.infer<typeof noteIdSchema>;
 
-const noteFieldsSchema = z.object({
-	text: z.string().trim().min(1, 'Note cannot be empty').max(10_000),
+export const noteTextSchema = z.object({
+	text: z
+		.string()
+		.trim()
+		.min(1, 'Note cannot be empty')
+		.max(10_000, 'Note must be at most 10,000 characters')
+});
+export type NoteTextInput = z.infer<typeof noteTextSchema>;
+
+export const newNoteFormSchema = noteTextSchema.extend({
+	noteDate: z.iso.date('Pick a date')
+});
+export type NewNoteFormInput = z.infer<typeof newNoteFormSchema>;
+
+const noteFieldsSchema = noteTextSchema.extend({
 	noteDate: z.date().optional()
 });
 

@@ -1,10 +1,18 @@
 import 'server-only';
 import { db } from '@/db';
 import { account, booking, user } from '@/db/schema';
-import { count, eq, max, sql } from 'drizzle-orm';
+import { withEffectiveStatus } from '@/modules/booking/status';
+import { bookingTags } from '@/modules/booking/tags';
+import { clientTags } from '@/modules/client/tags';
+import { and, count, eq, lte, max, ne, sql } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
+import { connection } from 'next/server';
 
-export const getClients = async () =>
-	await db
+export const getClients = async () => {
+	await connection();
+	const now = new Date();
+
+	return await db
 		.select({
 			id: user.id,
 			name: user.name,
@@ -17,21 +25,42 @@ export const getClients = async () =>
 			lastBooking: max(booking.startsAt)
 		})
 		.from(user)
-		.leftJoin(booking, eq(booking.clientId, user.id))
+		.leftJoin(
+			booking,
+			and(
+				eq(booking.clientId, user.id),
+				ne(booking.status, 'cancelled'),
+				lte(booking.startsAt, now)
+			)
+		)
 		.where(eq(user.role, 'client'))
 		.groupBy(user.id)
 		.orderBy(user.name);
+};
 
-export const getClientDetails = async (id: string) =>
-	await db.query.user.findFirst({
-		columns: { name: true, email: true, phone: true },
-		where: (user, { eq }) => eq(user.id, id),
+export type AdminClients = Awaited<ReturnType<typeof getClients>>;
+
+const findClientDetails = async (id: string) => {
+	'use cache';
+	cacheTag(clientTags.client(id), bookingTags.clientBookings(id));
+	cacheLife('max');
+
+	return await db.query.user.findFirst({
+		columns: { id: true, name: true, email: true, phone: true },
+		where: (user, { and, eq }) => and(eq(user.id, id), eq(user.role, 'client')),
 		with: {
 			bookings: {
-				columns: { id: true, startsAt: true, format: true, status: true },
+				columns: {
+					id: true,
+					startsAt: true,
+					endsAt: true,
+					format: true,
+					status: true,
+					priceCzk: true
+				},
 				with: {
 					bookingType: {
-						columns: { name: true, priceCzk: true }
+						columns: { name: true }
 					}
 				},
 				orderBy: (booking, { desc }) => [desc(booking.startsAt)]
@@ -44,8 +73,24 @@ export const getClientDetails = async (id: string) =>
 			}
 		}
 	});
+};
 
-export type Clients = Awaited<ReturnType<typeof getClients>>;
+export const getClientDetails = async (id: string) => {
+	await connection();
+	const client = await findClientDetails(id);
+
+	if (!client) {
+		return null;
+	}
+
+	const now = new Date();
+
+	return {
+		...client,
+		bookings: client.bookings.map(row => withEffectiveStatus(row, now))
+	};
+};
+
 export type ClientDetails = NonNullable<
 	Awaited<ReturnType<typeof getClientDetails>>
 >;
