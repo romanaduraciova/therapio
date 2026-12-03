@@ -1,7 +1,142 @@
+import { CancelBookingButton } from '@/components/booking/cancel-booking-button';
+import { formatLabels } from '@/components/booking/types';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { type Status } from '@/db/schema/booking';
+import { formatDateTime } from '@/lib/datetime';
+import { CLIENT_CANCEL_DEADLINE_HOURS } from '@/modules/booking/constants';
+import { getMyBookings } from '@/server/bookings/queries';
+import { MapPinIcon, PlusIcon, VideoIcon } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = { title: 'My bookings' };
 
-const BookingsPage = () => <h1>My bookings</h1>;
+const statusBadges: Record<Status, { label: string; className: string }> = {
+	pending: { label: 'Pending confirmation', className: 'text-warning' },
+	confirmed: { label: 'Confirmed', className: 'text-success' },
+	completed: { label: 'Completed', className: 'text-primary' },
+	cancelled: { label: 'Cancelled', className: 'text-destructive' }
+};
+
+const BookingList = async ({
+	searchParams
+}: Pick<PageProps<'/bookings'>, 'searchParams'>) => {
+	const { period } = await searchParams;
+	const showPast = period === 'past';
+	const bookings = (await getMyBookings()) ?? [];
+
+	const now = Date.now();
+	const isUpcoming = (booking: (typeof bookings)[number]) =>
+		booking.startsAt.getTime() > now &&
+		(booking.status === 'pending' || booking.status === 'confirmed');
+
+	const shown = showPast
+		? bookings.filter(booking => !isUpcoming(booking))
+		: bookings.filter(isUpcoming).toReversed();
+
+	return (
+		<>
+			<nav aria-label="Booking period" className="flex flex-wrap gap-2">
+				<Button
+					size="sm"
+					variant={showPast ? 'outline' : 'default'}
+					nativeButton={false}
+					render={<Link href="/bookings" />}
+				>
+					Upcoming
+				</Button>
+				<Button
+					size="sm"
+					variant={showPast ? 'default' : 'outline'}
+					nativeButton={false}
+					render={<Link href="/bookings?period=past" />}
+				>
+					Past
+				</Button>
+			</nav>
+
+			{shown.length === 0 ? (
+				<p className="text-muted-foreground border border-dashed px-4 py-12 text-center">
+					{showPast ? 'No past bookings.' : 'No upcoming bookings.'}
+				</p>
+			) : (
+				<ul className="flex flex-col gap-4">
+					{shown.map(booking => {
+						const durationMin = Math.round(
+							(booking.endsAt.getTime() - booking.startsAt.getTime()) / 60_000
+						);
+						const status = statusBadges[booking.status];
+						const FormatIcon =
+							booking.format === 'online' ? VideoIcon : MapPinIcon;
+
+						return (
+							<li
+								key={booking.id}
+								className="bg-card flex flex-col gap-4 border p-6 sm:flex-row sm:items-center sm:justify-between"
+							>
+								<div className="flex flex-col gap-2">
+									<h2 className="text-lg font-bold">
+										{formatDateTime(booking.startsAt)}
+									</h2>
+									<p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+										<span>
+											{booking.bookingType.name} · {durationMin} min
+										</span>
+										<span className="text-foreground flex items-center gap-1.5">
+											<FormatIcon className="size-4" />
+											{formatLabels[booking.format]}
+										</span>
+									</p>
+								</div>
+								<div className="flex flex-wrap items-center gap-6">
+									<Badge className={status.className}>{status.label}</Badge>
+									<p className="text-lg font-bold">{booking.priceCzk} CZK</p>
+									{!showPast && (
+										<CancelBookingButton
+											bookingId={booking.id}
+											canCancel={
+												booking.startsAt.getTime() - now >
+												CLIENT_CANCEL_DEADLINE_HOURS * 3_600_000
+											}
+										/>
+									)}
+								</div>
+							</li>
+						);
+					})}
+				</ul>
+			)}
+		</>
+	);
+};
+
+const BookingsPage = ({ searchParams }: PageProps<'/bookings'>) => (
+	<div className="flex flex-col gap-6 py-8">
+		<div className="flex flex-wrap items-center justify-between gap-4">
+			<h1 className="font-heading text-4xl font-bold">My bookings</h1>
+			<Button nativeButton={false} render={<Link href="/book" />}>
+				<PlusIcon />
+				New booking
+			</Button>
+		</div>
+		<Suspense
+			fallback={
+				<>
+					<Skeleton className="h-9 w-48" />
+					<div className="flex flex-col gap-4">
+						<Skeleton className="h-28" />
+						<Skeleton className="h-28" />
+						<Skeleton className="h-28" />
+					</div>
+				</>
+			}
+		>
+			<BookingList searchParams={searchParams} />
+		</Suspense>
+	</div>
+);
 
 export default BookingsPage;

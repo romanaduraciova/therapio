@@ -1,9 +1,13 @@
 import {
 	type BookingActionErrorCode,
+	type BookingIdInput,
 	type CreateBookingInput,
 	freeSlotsResponseSchema
 } from '@/modules/booking/schema';
-import { createBookingAction } from '@/server/bookings/actions';
+import {
+	cancelBookingAction,
+	createBookingAction
+} from '@/server/bookings/actions';
 import {
 	skipToken,
 	useMutation,
@@ -53,6 +57,26 @@ export const useCreateBooking = () => {
 	return useMutation({
 		mutationFn: async (input: CreateBookingInput) => {
 			const result = await createBookingAction(input);
+
+			if (!result.ok) {
+				throw new BookingActionError(result.error);
+			}
+
+			return result;
+		},
+		onSettled: async () =>
+			await queryClient.invalidateQueries({
+				queryKey: bookingKeys.freeSlotsAll
+			})
+	});
+};
+
+export const useCancelBooking = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: async (input: BookingIdInput) => {
+			const result = await cancelBookingAction(input);
 
 			if (!result.ok) {
 				throw new BookingActionError(result.error);

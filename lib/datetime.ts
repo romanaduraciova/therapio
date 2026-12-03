@@ -22,26 +22,41 @@ export const zonedTimeToUtc = (
 export const toDateKey = (date: Date) =>
 	format(new TZDate(date, APP_TIME_ZONE), 'yyyy-MM-dd');
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
+export const toMonthKey = (date: Date) =>
+	format(new TZDate(date, APP_TIME_ZONE), 'yyyy-MM');
+
+const dateFormatter = new Intl.DateTimeFormat('cs-CZ', {
 	year: 'numeric',
-	month: 'short',
+	month: 'numeric',
 	day: 'numeric',
 	timeZone: APP_TIME_ZONE
 });
 
 export const formatDate = (date: Date) => dateFormatter.format(date);
 
-const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
-	weekday: 'short',
-	year: 'numeric',
-	month: 'short',
-	day: 'numeric',
+const timeFormatter = new Intl.DateTimeFormat('cs-CZ', {
 	hour: 'numeric',
 	minute: '2-digit',
 	timeZone: APP_TIME_ZONE
 });
 
-export const formatDateTime = (date: Date) => dateTimeFormatter.format(date);
+export const formatTime = (date: Date) => timeFormatter.format(date);
+
+const weekdayLongFormatter = new Intl.DateTimeFormat('en-GB', {
+	weekday: 'long',
+	timeZone: APP_TIME_ZONE
+});
+
+const weekdayShortFormatter = new Intl.DateTimeFormat('en-GB', {
+	weekday: 'short',
+	timeZone: APP_TIME_ZONE
+});
+
+export const formatDayLong = (date: Date) =>
+	`${weekdayLongFormatter.format(date)} ${formatDate(date)}`;
+
+export const formatDateTime = (date: Date) =>
+	`${weekdayShortFormatter.format(date)} ${formatDate(date)}, ${formatTime(date)}`;
 
 export const parseDateKey = (dateKey: string) => {
 	const [year, month, day] = dateKey.split('-').map(Number);
@@ -68,8 +83,6 @@ export const addDaysToKey = (dateKey: string, days: number) =>
 
 export const startOfWeekKey = (dateKey: string) =>
 	toDateKey(startOfWeek(toZoned(parseDateKey(dateKey)), { weekStartsOn: 1 }));
-
-export const formatTime = (date: Date) => format(toZoned(date), 'H:mm');
 
 export const minutesSinceMidnight = (date: Date) => {
 	const zoned = toZoned(date);
