@@ -24,31 +24,9 @@ import {
 import { slugify } from '@/modules/blog/slug';
 import { blogTags } from '@/modules/blog/tags';
 import { authorizeTherapist } from '@/server/session';
+import { onUniqueViolation } from '@/server/unique-violation';
 import { eq, sql } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
-
-const findUniqueViolation = (error: unknown): string | null => {
-	if (!(error instanceof Error)) {
-		return null;
-	}
-
-	const match = /UNIQUE constraint failed: (\S+)/.exec(error.message);
-
-	return match ? match[1] : findUniqueViolation(error.cause);
-};
-
-const onUniqueViolation =
-	<T>(resultsByColumn: Record<string, T>) =>
-	(error: unknown): T => {
-		const column = findUniqueViolation(error);
-		const result = column ? resultsByColumn[column] : undefined;
-
-		if (result) {
-			return result;
-		}
-
-		throw error;
-	};
 
 const postConflicts: Record<string, SavePostResult> = {
 	'post.title': { ok: false, error: 'TITLE_TAKEN' },

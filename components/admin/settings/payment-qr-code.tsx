@@ -1,0 +1,37 @@
+'use client';
+
+import { isValidIban } from '@/modules/settings/iban';
+import { buildSpayd } from '@/modules/settings/spayd';
+import { QRCodeSVG } from 'qrcode.react';
+
+type PaymentQrCodeProps = {
+	iban: string;
+	amountCzk: number | null;
+	recipientName: string;
+};
+
+export const PaymentQrCode = ({
+	iban,
+	amountCzk,
+	recipientName
+}: PaymentQrCodeProps) => {
+	if (!isValidIban(iban)) {
+		return (
+			<div className="text-muted-foreground flex aspect-square w-40 items-center justify-center border border-dashed p-4 text-center text-xs">
+				Enter a valid IBAN to see the QR code
+			</div>
+		);
+	}
+
+	return (
+		<div className="w-40 bg-white p-2">
+			<QRCodeSVG
+				value={buildSpayd({ iban, amountCzk, recipientName })}
+				size={144}
+				level="M"
+				title="QR payment code"
+				className="h-auto w-full"
+			/>
+		</div>
+	);
+};
