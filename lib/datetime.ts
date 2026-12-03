@@ -31,6 +31,18 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
 
 export const formatDate = (date: Date) => dateFormatter.format(date);
 
+const dateTimeFormatter = new Intl.DateTimeFormat('en-US', {
+	weekday: 'short',
+	year: 'numeric',
+	month: 'short',
+	day: 'numeric',
+	hour: 'numeric',
+	minute: '2-digit',
+	timeZone: APP_TIME_ZONE
+});
+
+export const formatDateTime = (date: Date) => dateTimeFormatter.format(date);
+
 export const parseDateKey = (dateKey: string) => {
 	const [year, month, day] = dateKey.split('-').map(Number);
 	return zonedTimeToUtc(year, month, day);

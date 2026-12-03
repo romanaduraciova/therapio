@@ -16,6 +16,7 @@ import {
 	TableHeader,
 	TableRow
 } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 import {
 	flexRender,
 	useTable,
@@ -27,6 +28,7 @@ import { useCallback, useEffect, useRef } from 'react';
 type DataTableProps<TData extends RowData> = {
 	columns: ColumnDef<DataTableFeatures, TData, unknown>[];
 	data: TData[];
+	onRowClick?: (row: TData) => void;
 	isLoading: boolean;
 	empty?: string;
 	searchLabel?: string;
@@ -35,6 +37,7 @@ type DataTableProps<TData extends RowData> = {
 export function DataTable<TData extends RowData>({
 	columns,
 	data,
+	onRowClick,
 	isLoading,
 	empty = 'No data',
 	searchLabel = 'Search'
@@ -108,7 +111,7 @@ export function DataTable<TData extends RowData>({
 					onChange={event => {
 						table.setGlobalFilter(String(event.target.value));
 					}}
-					className="max-w-xs"
+					className="max-w-56 sm:max-w-xs"
 				/>
 				{table
 					.getAllColumns()
@@ -158,8 +161,24 @@ export function DataTable<TData extends RowData>({
 								table.getRowModel().rows.map(row => (
 									<TableRow
 										key={row.id}
-										className="hover:bg-muted/50 text-xs transition xl:text-sm"
 										data-state={row.getIsSelected() && 'selected'}
+										className={cn(
+											'hover:bg-muted/50 text-xs transition xl:text-sm',
+											onRowClick && 'cursor-pointer'
+										)}
+										onClick={event => {
+											const target = event.target as Element;
+
+											if (
+												!onRowClick ||
+												!event.currentTarget.contains(target) ||
+												target.closest('a, button, input, [role="checkbox"]')
+											) {
+												return;
+											}
+
+											onRowClick(row.original);
+										}}
 									>
 										{row.getVisibleCells().map(cell => (
 											<TableCell key={cell.id} className="max-2xl:p-1.5">
