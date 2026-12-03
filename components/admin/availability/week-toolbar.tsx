@@ -1,6 +1,6 @@
 import { AddBlockDialog } from '@/components/admin/availability/add-block-dialog';
 import { Button } from '@/components/ui/button';
-import { APP_TIME_ZONE, addDaysToKey } from '@/lib/datetime';
+import { addDaysToKey } from '@/lib/datetime';
 import { formatWeekLabel } from '@/modules/booking/availability';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
@@ -46,11 +46,6 @@ export const WeekToolbar = ({ weekStart, todayKey }: WeekToolbarProps) => (
 			</h2>
 		</div>
 
-		<div className="flex items-center gap-4">
-			<p className="text-muted-foreground hidden text-sm sm:block">
-				Times in {APP_TIME_ZONE}
-			</p>
-			<AddBlockDialog todayKey={todayKey} />
-		</div>
+		<AddBlockDialog todayKey={todayKey} />
 	</div>
 );

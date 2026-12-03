@@ -16,12 +16,15 @@ const HOUR_HEIGHT_REM = 3.5;
 export const toRem = (minutes: number) =>
 	`${(minutes / 60) * HOUR_HEIGHT_REM}rem`;
 
+const gridOffset = (minutes: number) =>
+	toRem(minutes - CALENDAR_START_HOUR * 60);
+
 const BookingChip = ({
 	booking,
-	blockStart
+	fillsBlock
 }: {
 	booking: Booking;
-	blockStart: number;
+	fillsBlock: boolean;
 }) => {
 	const start = minutesSinceMidnight(booking.startsAt);
 	const end = minutesSinceMidnight(booking.endsAt);
@@ -29,17 +32,20 @@ const BookingChip = ({
 	return (
 		<span
 			className={cn(
-				'absolute inset-x-1.5 truncate px-2 py-1 text-left text-xs leading-tight font-semibold',
-				booking.status === 'pending'
-					? 'border border-dashed border-emerald-600 bg-emerald-100 text-emerald-900 dark:border-emerald-400 dark:bg-emerald-900 dark:text-emerald-50'
-					: 'bg-emerald-400 text-emerald-950 dark:bg-emerald-600 dark:text-white'
+				'absolute truncate bg-green-400 px-1.5 py-1 text-left text-xs leading-tight font-semibold text-green-950 dark:bg-green-500',
+				fillsBlock ? 'inset-x-1 rounded-lg' : 'inset-x-2.5 rounded-md'
 			)}
-			style={{ top: toRem(start - blockStart), height: toRem(end - start) }}
+			style={
+				fillsBlock
+					? { top: gridOffset(start), height: toRem(end - start) }
+					: {
+							top: `calc(${gridOffset(start)} + 1px)`,
+							height: `calc(${toRem(end - start)} - 2px)`
+						}
+			}
 			title={`${booking.client.name} · ${booking.bookingType.name}`}
 		>
-			{formatTime(booking.startsAt)}{' '}
-			{booking.status === 'pending' ? 'pending' : 'booked'}
-			<span className="font-normal"> · {booking.client.name}</span>
+			{formatTime(booking.startsAt)} booked
 		</span>
 	);
 };
@@ -53,24 +59,15 @@ const BlockCard = ({ block, now }: { block: Block; now: number }) => {
 		<button
 			type="button"
 			disabled={isPast}
+			aria-label={`Availability ${formatTime(block.startsAt)} – ${formatTime(block.endsAt)}`}
 			className={cn(
-				'absolute inset-x-1 border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100',
+				'absolute inset-x-1 rounded-lg border border-green-300 bg-green-100 dark:border-green-800 dark:bg-green-950',
 				isPast
 					? 'opacity-60'
-					: 'cursor-pointer hover:bg-emerald-100 dark:hover:bg-emerald-900'
+					: 'cursor-pointer hover:bg-green-200/70 dark:hover:bg-green-900'
 			)}
-			style={{
-				top: toRem(start - CALENDAR_START_HOUR * 60),
-				height: toRem(end - start)
-			}}
-		>
-			{block.bookings.map(booking => (
-				<BookingChip key={booking.id} booking={booking} blockStart={start} />
-			))}
-			<span className="absolute bottom-1 left-2 text-xs font-semibold">
-				{formatTime(block.startsAt)} – {formatTime(block.endsAt)}
-			</span>
-		</button>
+			style={{ top: gridOffset(start), height: toRem(end - start) }}
+		/>
 	);
 
 	if (isPast) {
@@ -102,8 +99,40 @@ export const DayColumn = ({ blocks, now }: DayColumnProps) => (
 			/>
 		))}
 
-		{blocks.map(block => (
-			<BlockCard key={block.id} block={block} now={now} />
-		))}
+		{blocks
+			.filter(
+				block =>
+					!block.bookings.some(
+						booking =>
+							booking.status === 'pending' &&
+							booking.startsAt <= block.startsAt &&
+							booking.endsAt >= block.endsAt
+					)
+			)
+			.map(block => (
+				<BlockCard key={block.id} block={block} now={now} />
+			))}
+
+		{blocks
+			.flatMap(block => block.bookings)
+			.filter(
+				booking =>
+					booking.status === 'confirmed' || booking.status === 'completed'
+			)
+			.map(booking => (
+				<BookingChip
+					key={booking.id}
+					booking={booking}
+					fillsBlock={
+						!blocks.some(
+							block =>
+								block.startsAt <= booking.startsAt &&
+								block.endsAt >= booking.endsAt &&
+								block.endsAt.getTime() - block.startsAt.getTime() >
+									booking.endsAt.getTime() - booking.startsAt.getTime()
+						)
+					}
+				/>
+			))}
 	</div>
 );
