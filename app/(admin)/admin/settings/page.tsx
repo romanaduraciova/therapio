@@ -1,4 +1,5 @@
 import { BookingTypeDialog } from '@/components/admin/settings/booking-type-dialog';
+import { CalendarFeedCard } from '@/components/admin/settings/calendar-feed-card';
 import { PaymentSettingsForm } from '@/components/admin/settings/payment-settings-form';
 import { SessionTypesTable } from '@/components/admin/settings/session-types-table';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -6,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
 	getAllBookingTypes,
+	getCalendarFeedSettings,
 	getPaymentSettings
 } from '@/server/settings/queries';
 import type { Metadata } from 'next';
@@ -34,6 +36,20 @@ const PaymentDetails = async () => {
 	);
 };
 
+const CalendarFeed = async () => {
+	const { token, hasPaymentSettings } = await getCalendarFeedSettings();
+	const feedUrl = token
+		? new URL(`/api/calendar/${token}`, process.env.BETTER_AUTH_URL).toString()
+		: null;
+
+	return (
+		<CalendarFeedCard
+			feedUrl={feedUrl}
+			hasPaymentSettings={hasPaymentSettings}
+		/>
+	);
+};
+
 const AdminSettingsPage = () => (
 	<ScrollArea className="ml-[calc(50%-50vw)] flex h-[calc(100dvh-8rem-1px)] min-h-96 w-screen flex-col **:data-[slot=scroll-area-content]:h-full **:data-[slot=scroll-area-content]:min-w-0! has-data-payment:**:data-[slot=scroll-area-content]:h-auto">
 		<div className="mx-auto flex h-full max-w-6xl flex-col px-4">
@@ -46,6 +62,7 @@ const AdminSettingsPage = () => (
 					<TabsList>
 						<TabsTrigger value="session-types">Session types</TabsTrigger>
 						<TabsTrigger value="payment-details">Payment details</TabsTrigger>
+						<TabsTrigger value="calendar">Calendar</TabsTrigger>
 					</TabsList>
 				</div>
 				<TabsContent
@@ -72,6 +89,11 @@ const AdminSettingsPage = () => (
 						}
 					>
 						<PaymentDetails />
+					</Suspense>
+				</TabsContent>
+				<TabsContent value="calendar" className="max-w-2xl pb-1">
+					<Suspense fallback={<Skeleton className="h-56 w-full" />}>
+						<CalendarFeed />
 					</Suspense>
 				</TabsContent>
 			</Tabs>

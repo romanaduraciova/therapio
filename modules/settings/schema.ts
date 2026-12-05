@@ -57,7 +57,8 @@ export const settingsActionErrors = [
 	'FORBIDDEN',
 	'INVALID_INPUT',
 	'BOOKING_TYPE_NOT_FOUND',
-	'NAME_TAKEN'
+	'NAME_TAKEN',
+	'PAYMENT_SETTINGS_MISSING'
 ] as const;
 export type SettingsActionErrorCode = (typeof settingsActionErrors)[number];
 
