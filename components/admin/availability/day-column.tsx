@@ -1,23 +1,12 @@
 import { EditBlockDialog } from '@/components/admin/availability/edit-block-dialog';
+import { gridOffset, toRem } from '@/components/admin/calendar/week-calendar';
 import { formatDate, formatTime, minutesSinceMidnight } from '@/lib/datetime';
-import {
-	CALENDAR_START_HOUR,
-	calendarHours,
-	rangeToBlockForm
-} from '@/modules/booking/availability';
+import { rangeToBlockForm } from '@/modules/booking/availability';
 import { type TherapistSchedule } from '@/server/bookings/queries';
 import { cn } from 'cn';
 
 type Block = TherapistSchedule[number];
 type Booking = Block['bookings'][number];
-
-const HOUR_HEIGHT_REM = 3.5;
-
-export const toRem = (minutes: number) =>
-	`${(minutes / 60) * HOUR_HEIGHT_REM}rem`;
-
-const gridOffset = (minutes: number) =>
-	toRem(minutes - CALENDAR_START_HOUR * 60);
 
 const BookingChip = ({
 	booking,
@@ -90,15 +79,7 @@ type DayColumnProps = {
 };
 
 export const DayColumn = ({ blocks, now }: DayColumnProps) => (
-	<div className="relative overflow-hidden border-l">
-		{calendarHours.map(hour => (
-			<div
-				key={hour}
-				className="border-t first:border-t-0"
-				style={{ height: toRem(60) }}
-			/>
-		))}
-
+	<>
 		{blocks
 			.filter(
 				block =>
@@ -134,5 +115,5 @@ export const DayColumn = ({ blocks, now }: DayColumnProps) => (
 					}
 				/>
 			))}
-	</div>
+	</>
 );
