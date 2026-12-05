@@ -1,9 +1,8 @@
 import { CancelBookingButton } from '@/components/booking/cancel-booking-button';
-import { formatLabels } from '@/components/booking/types';
+import { formatLabels, statusBadges } from '@/components/booking/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { type Status } from '@/db/schema/booking';
 import { formatDateTime } from '@/lib/datetime';
 import { CLIENT_CANCEL_DEADLINE_HOURS } from '@/modules/booking/constants';
 import { getMyBookings } from '@/server/bookings/queries';
@@ -13,13 +12,6 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = { title: 'My bookings' };
-
-const statusBadges: Record<Status, { label: string; className: string }> = {
-	pending: { label: 'Pending confirmation', className: 'text-warning' },
-	confirmed: { label: 'Confirmed', className: 'text-success' },
-	completed: { label: 'Completed', className: 'text-primary' },
-	cancelled: { label: 'Cancelled', className: 'text-destructive' }
-};
 
 const BookingList = async ({
 	searchParams

@@ -59,7 +59,8 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 					startsAt: true,
 					endsAt: true,
 					status: true,
-					format: true
+					format: true,
+					videoUrl: true
 				},
 				with: {
 					client: { columns: { id: true, name: true } },
@@ -69,6 +70,22 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 			}
 		},
 		orderBy: (block, { asc }) => [asc(block.startsAt)]
+	});
+};
+
+const findPendingBookings = async () => {
+	'use cache';
+	cacheTag(bookingTags.bookings);
+	cacheLife('max');
+
+	return await db.query.booking.findMany({
+		where: (booking, { eq }) => eq(booking.status, 'pending'),
+		columns: { id: true, startsAt: true, format: true },
+		with: {
+			client: { columns: { id: true, name: true } },
+			bookingType: { columns: { name: true } }
+		},
+		orderBy: (booking, { asc }) => [asc(booking.startsAt)]
 	});
 };
 
@@ -112,14 +129,26 @@ export const getTherapistSchedule = async ({ from, to }: AvailabilityQuery) => {
 		...block,
 		hasBookings: block.bookings.length > 0,
 		bookings: block.bookings
-			.filter(row => row.status !== 'cancelled')
 			.map(row => withEffectiveStatus(row, now))
+			.filter(row => row.status !== 'cancelled')
 	}));
 };
 
 export type TherapistSchedule = NonNullable<
 	Awaited<ReturnType<typeof getTherapistSchedule>>
 >;
+
+export const getPendingBookings = async () => {
+	const user = await getCurrentUser();
+
+	if (user?.role !== 'therapist') {
+		return null;
+	}
+
+	const now = new Date();
+
+	return (await findPendingBookings()).filter(row => row.startsAt > now);
+};
 
 export const getMyBookings = async () => {
 	const user = await getCurrentUser();
