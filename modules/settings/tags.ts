@@ -1,3 +1,4 @@
 export const settingsTags = {
-	payment: 'payment-settings'
+	payment: 'payment-settings',
+	calendarFeed: 'calendar-feed'
 };
