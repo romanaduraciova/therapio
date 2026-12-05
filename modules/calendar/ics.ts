@@ -29,7 +29,7 @@ export const escapeIcsText = (value: string) =>
 		.replaceAll('\\', '\\\\')
 		.replaceAll(';', '\\;')
 		.replaceAll(',', '\\,')
-		.replaceAll(/\r?\n/g, '\\n');
+		.replaceAll(/\r\n|[\r\n]/g, '\\n');
 
 export const foldIcsLine = (line: string) => {
 	const parts: string[] = [];
