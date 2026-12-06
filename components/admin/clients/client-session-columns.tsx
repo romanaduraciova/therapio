@@ -1,26 +1,13 @@
+import { FormatLabel } from '@/components/booking/format-label';
+import { StatusBadge, statusBadges } from '@/components/booking/status-badge';
+import { formatLabels } from '@/components/booking/types';
 import { DataTableColumnHeader } from '@/components/table/data-table-column-header';
 import type { DataTableFeatures } from '@/components/table/data-table-features';
-import { Badge } from '@/components/ui/badge';
 import { formatDateTime } from '@/lib/datetime';
 import { formatCzk } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { BookingStatus } from '@/modules/booking/status';
 import type { ClientDetails } from '@/server/clients/queries';
 import type { ColumnDef } from '@tanstack/react-table';
-import { MapPin, Video } from 'lucide-react';
-import type { ComponentProps } from 'react';
-
-const statusBadges: Record<
-	BookingStatus,
-	{ label: string; variant: ComponentProps<typeof Badge>['variant'] }
-> = {
-	pending: { label: 'Pending confirmation', variant: 'outline' },
-	confirmed: { label: 'Confirmed', variant: 'default' },
-	completed: { label: 'Completed', variant: 'secondary' },
-	cancelled: { label: 'Cancelled', variant: 'destructive' }
-};
-
-const formatLabels = { online: 'Online', in_person: 'In person' };
 
 export const clientSessionColumns: ColumnDef<
 	DataTableFeatures,
@@ -67,16 +54,7 @@ export const clientSessionColumns: ColumnDef<
 			displayName: 'Format'
 		},
 		enableGlobalFilter: true,
-		cell: ({ row }) => (
-			<span className="flex items-center gap-2">
-				{row.original.format === 'online' ? (
-					<Video className="text-muted-foreground size-4" />
-				) : (
-					<MapPin className="text-muted-foreground size-4" />
-				)}
-				{formatLabels[row.original.format]}
-			</span>
-		)
+		cell: ({ row }) => <FormatLabel format={row.original.format} />
 	},
 	{
 		id: 'status',
@@ -88,10 +66,7 @@ export const clientSessionColumns: ColumnDef<
 			displayName: 'Status'
 		},
 		enableGlobalFilter: true,
-		cell: ({ row }) => {
-			const status = statusBadges[row.original.status];
-			return <Badge variant={status.variant}>{status.label}</Badge>;
-		}
+		cell: ({ row }) => <StatusBadge status={row.original.status} />
 	},
 	{
 		accessorKey: 'priceCzk',
