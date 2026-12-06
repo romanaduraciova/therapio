@@ -18,7 +18,8 @@ export const dateKeySchema = z
 
 export const freeSlotsQuerySchema = z.object({
 	typeId: z.uuid(),
-	month: monthKeySchema
+	month: monthKeySchema,
+	excludeBookingId: z.uuid().optional()
 });
 export type FreeSlotsQuery = z.infer<typeof freeSlotsQuerySchema>;
 

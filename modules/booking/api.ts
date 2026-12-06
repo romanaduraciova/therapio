@@ -18,8 +18,8 @@ import { type z } from 'zod';
 
 export const bookingKeys = {
 	freeSlotsAll: ['free-slots'] as const,
-	freeSlots: (typeId: string, month: string) =>
-		['free-slots', typeId, month] as const
+	freeSlots: (typeId: string, month: string, excludeBookingId?: string) =>
+		['free-slots', typeId, month, excludeBookingId] as const
 };
 
 const fetchJson = async <T extends z.ZodType>(url: string, schema: T) => {
@@ -32,16 +32,30 @@ const fetchJson = async <T extends z.ZodType>(url: string, schema: T) => {
 	return schema.parse(await response.json());
 };
 
-export const fetchFreeSlots = async (typeId: string, month: string) =>
+export const fetchFreeSlots = async (
+	typeId: string,
+	month: string,
+	excludeBookingId?: string
+) =>
 	await fetchJson(
-		`/api/slots?${new URLSearchParams({ typeId, month })}`,
+		`/api/slots?${new URLSearchParams({
+			typeId,
+			month,
+			...(excludeBookingId && { excludeBookingId })
+		})}`,
 		freeSlotsResponseSchema
 	);
 
-export const useFreeSlots = (typeId: string | undefined, month: string) =>
+export const useFreeSlots = (
+	typeId: string | undefined,
+	month: string,
+	excludeBookingId?: string
+) =>
 	useQuery({
-		queryKey: bookingKeys.freeSlots(typeId ?? '', month),
-		queryFn: typeId ? () => fetchFreeSlots(typeId, month) : skipToken
+		queryKey: bookingKeys.freeSlots(typeId ?? '', month, excludeBookingId),
+		queryFn: typeId
+			? () => fetchFreeSlots(typeId, month, excludeBookingId)
+			: skipToken
 	});
 
 export class BookingActionError extends Error {
