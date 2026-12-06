@@ -1,5 +1,7 @@
 'use server';
 
+import { randomBytes } from 'node:crypto';
+
 import { db } from '@/db';
 import { bookingType, settings } from '@/db/schema';
 import { bookingTags } from '@/modules/booking/tags';
@@ -148,3 +150,26 @@ export const savePaymentSettingsAction = async (
 
 	return { ok: true };
 };
+
+export const regenerateCalendarFeedTokenAction =
+	async (): Promise<SettingsActionResult> => {
+		const denied = await authorizeTherapist();
+
+		if (denied) {
+			return { ok: false, error: denied };
+		}
+
+		const [updated] = await db
+			.update(settings)
+			.set({ calendarFeedToken: randomBytes(32).toString('base64url') })
+			.where(eq(settings.id, SETTINGS_ID))
+			.returning({ id: settings.id });
+
+		if (!updated) {
+			return { ok: false, error: 'PAYMENT_SETTINGS_MISSING' };
+		}
+
+		updateTag(settingsTags.calendarFeed);
+
+		return { ok: true };
+	};

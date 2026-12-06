@@ -42,3 +42,19 @@ export const getPaymentSettings = async () => {
 };
 
 export type PaymentSettings = Awaited<ReturnType<typeof getPaymentSettings>>;
+
+export const getCalendarFeedSettings = async () => {
+	'use cache';
+	cacheTag(settingsTags.payment, settingsTags.calendarFeed);
+	cacheLife('max');
+
+	const row = await db.query.settings.findFirst({
+		where: (settings, { eq }) => eq(settings.id, SETTINGS_ID),
+		columns: { calendarFeedToken: true }
+	});
+
+	return {
+		hasPaymentSettings: row !== undefined,
+		token: row?.calendarFeedToken ?? null
+	};
+};
