@@ -22,12 +22,14 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
 import { formatDateTime } from '@/lib/datetime';
+import { bookingKeys } from '@/modules/booking/api';
 import type { BookingActionResult } from '@/modules/booking/schema';
 import {
 	cancelBookingAction,
 	confirmBookingAction
 } from '@/server/bookings/actions';
 import type { AdminBookings } from '@/server/bookings/queries';
+import { useQueryClient } from '@tanstack/react-query';
 import {
 	CalendarClock,
 	Check,
@@ -63,6 +65,7 @@ const BookingActionDialog = ({
 	onAction
 }: BookingActionDialogProps) => {
 	const [isPending, startTransition] = useTransition();
+	const queryClient = useQueryClient();
 
 	const onClick = () =>
 		startTransition(async () => {
@@ -74,6 +77,9 @@ const BookingActionDialog = ({
 			}
 
 			toast.success(successMessage);
+			await queryClient.invalidateQueries({
+				queryKey: bookingKeys.freeSlotsAll
+			});
 			onOpenChange(false);
 		});
 
