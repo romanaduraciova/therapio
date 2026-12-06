@@ -1,9 +1,9 @@
 'use client';
 
+import { DatePicker } from '@/components/date-picker';
 import { FormField } from '@/components/form-field';
 import { Button } from '@/components/ui/button';
 import { DialogClose, DialogFooter } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import {
 	Select,
 	SelectContent,
@@ -96,11 +96,17 @@ export const BlockForm = ({
 				className="contents"
 			>
 				<FormField name="date" label="Date">
-					<Input
-						id="date"
-						type="date"
-						aria-invalid={!!errors.date}
-						{...form.register('date')}
+					<Controller
+						control={form.control}
+						name="date"
+						render={({ field }) => (
+							<DatePicker
+								id="date"
+								value={field.value}
+								onChange={field.onChange}
+								aria-invalid={!!errors.date}
+							/>
+						)}
 					/>
 				</FormField>
 
