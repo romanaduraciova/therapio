@@ -6,6 +6,7 @@ import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import { getCurrentUser } from '@/server/session';
 import { cacheLife, cacheTag } from 'next/cache';
+import { connection } from 'next/server';
 
 export type DbExecutor = Pick<typeof db, 'query'>;
 
@@ -134,3 +135,43 @@ export const getMyBookings = async () => {
 };
 
 export type MyBookings = NonNullable<Awaited<ReturnType<typeof getMyBookings>>>;
+
+const findAllBookings = async () => {
+	'use cache';
+	cacheTag(bookingTags.bookings);
+	cacheLife('max');
+
+	return await db.query.booking.findMany({
+		columns: {
+			id: true,
+			startsAt: true,
+			endsAt: true,
+			format: true,
+			status: true,
+			priceCzk: true
+		},
+		with: {
+			client: {
+				columns: { id: true, name: true },
+				with: { accounts: { columns: { id: true }, limit: 1 } }
+			},
+			bookingType: { columns: { id: true, name: true } }
+		},
+		orderBy: (booking, { asc }) => [asc(booking.startsAt)]
+	});
+};
+
+export const getAdminBookings = async () => {
+	await connection();
+	const bookings = await findAllBookings();
+	const now = new Date();
+
+	return bookings.map(({ client: { accounts, ...client }, ...row }) =>
+		withEffectiveStatus(
+			{ ...row, client: { ...client, hasAccount: accounts.length > 0 } },
+			now
+		)
+	);
+};
+
+export type AdminBookings = Awaited<ReturnType<typeof getAdminBookings>>;

@@ -5,6 +5,7 @@ import {
 	getActiveBookingType,
 	getAvailabilityWindows
 } from '@/server/bookings/queries';
+import { getCurrentUser } from '@/server/session';
 import { type NextRequest } from 'next/server';
 
 export const GET = async (request: NextRequest) => {
@@ -23,13 +24,27 @@ export const GET = async (request: NextRequest) => {
 	}
 
 	const { from, to } = monthRange(query.data.month);
-	const windows = await getAvailabilityWindows(from, to);
+	const [windows, user] = await Promise.all([
+		getAvailabilityWindows(from, to),
+		getCurrentUser()
+	]);
+	const isTherapist = user?.role === 'therapist';
+	const { excludeBookingId } = query.data;
+
 	const slots = generateSlots({
-		windows,
+		windows: isTherapist
+			? windows.map(window => ({
+					...window,
+					bookings: window.bookings.filter(
+						booking => booking.id !== excludeBookingId
+					)
+				}))
+			: windows,
 		durationMin: bookingType.durationMin,
 		now: new Date(),
 		from,
-		to
+		to,
+		leadTimeMs: isTherapist ? 0 : undefined
 	});
 
 	return Response.json({ days: groupSlotsByDay(slots) });

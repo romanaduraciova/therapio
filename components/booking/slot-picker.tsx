@@ -25,7 +25,15 @@ import { BOOKING_LEAD_TIME_HOURS } from '@/modules/booking/constants';
 import { useState } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 
-export const SlotPicker = () => {
+type SlotPickerProps = {
+	excludeBookingId?: string;
+	showLeadTime?: boolean;
+};
+
+export const SlotPicker = ({
+	excludeBookingId,
+	showLeadTime = true
+}: SlotPickerProps) => {
 	const { control, resetField } = useFormContext<BookingFormValues>();
 	const typeId = useWatch({ control, name: 'typeId' });
 
@@ -40,7 +48,7 @@ export const SlotPicker = () => {
 	const day =
 		typeId && selectedDay?.typeId === typeId ? selectedDay.date : undefined;
 
-	const slots = useFreeSlots(typeId, toMonthKey(month));
+	const slots = useFreeSlots(typeId, toMonthKey(month), excludeBookingId);
 	const days = slots.data?.days ?? [];
 	const freeDays = new Set(
 		days
@@ -60,10 +68,12 @@ export const SlotPicker = () => {
 							Date and time
 						</h2>
 					</FieldLegend>
-					<FieldDescription>
-						Sessions can be booked at least {BOOKING_LEAD_TIME_HOURS} hours in
-						advance.
-					</FieldDescription>
+					{showLeadTime && (
+						<FieldDescription>
+							Sessions can be booked at least {BOOKING_LEAD_TIME_HOURS} hours in
+							advance.
+						</FieldDescription>
+					)}
 
 					{typeId ? (
 						<div className="bg-card flex flex-col gap-6 border p-6 md:flex-row md:items-stretch">
