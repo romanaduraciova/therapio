@@ -7,12 +7,15 @@ import {
 	type BookingEmailData,
 	type Email,
 	type Links,
+	type PreviousTime,
 	bookingCancelledClientEmail,
 	bookingCancelledTherapistEmail,
 	bookingConfirmedClientEmail,
 	bookingCreatedTherapistEmail,
 	bookingRequestedClientEmail,
 	bookingRequestedTherapistEmail,
+	bookingRescheduledClientEmail,
+	bookingRescheduledTherapistEmail,
 	contactMessageEmail
 } from '@/modules/email/templates';
 import { sendEmail } from '@/server/email/send';
@@ -117,6 +120,17 @@ export const notifyBookingCreatedByTherapist = (bookingId: string) =>
 
 export const notifyBookingConfirmed = (bookingId: string) =>
 	notify(bookingId, { client: bookingConfirmedClientEmail });
+
+export const notifyBookingRescheduled = (
+	bookingId: string,
+	previous: PreviousTime
+) =>
+	notify(bookingId, {
+		client: (booking, appLinks) =>
+			bookingRescheduledClientEmail(booking, appLinks, previous),
+		therapist: (booking, appLinks) =>
+			bookingRescheduledTherapistEmail(booking, appLinks, previous)
+	});
 
 export const notifyBookingCancelled = (
 	bookingId: string,

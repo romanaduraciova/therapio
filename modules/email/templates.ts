@@ -90,6 +90,49 @@ export const bookingCreatedTherapistEmail = (
 	)
 });
 
+export type PreviousTime = {
+	startsAt: Date;
+	endsAt: Date;
+};
+
+const previousTimeLine = (previous: PreviousTime) =>
+	`Previously: ${formatDateTime(previous.startsAt)} – ${formatTime(previous.endsAt)}`;
+
+export const bookingRescheduledClientEmail = (
+	booking: BookingEmailData,
+	links: Links,
+	previous: PreviousTime
+): Email => ({
+	subject: `Your session was moved to ${formatDateTime(booking.startsAt)}`,
+	text: lines(
+		`Hi ${booking.clientName},`,
+		'',
+		'your session was moved to a new time.',
+		'',
+		sessionLines(booking),
+		previousTimeLine(previous),
+		booking.videoUrl ? `Video call: ${booking.videoUrl}` : [],
+		'',
+		`Your bookings: ${links.client}`
+	)
+});
+
+export const bookingRescheduledTherapistEmail = (
+	booking: BookingEmailData,
+	links: Links,
+	previous: PreviousTime
+): Email => ({
+	subject: `Session with ${booking.clientName} moved to ${formatDateTime(booking.startsAt)}`,
+	text: lines(
+		`You moved the session with ${booking.clientName} (${booking.clientEmail}).`,
+		'',
+		sessionLines(booking),
+		previousTimeLine(previous),
+		'',
+		`Bookings: ${links.therapist}`
+	)
+});
+
 export const bookingCancelledClientEmail = (
 	booking: BookingEmailData,
 	links: Links

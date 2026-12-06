@@ -29,7 +29,8 @@ import {
 	notifyBookingCancelled,
 	notifyBookingConfirmed,
 	notifyBookingCreatedByTherapist,
-	notifyBookingRequested
+	notifyBookingRequested,
+	notifyBookingRescheduled
 } from '@/server/email/notifications';
 import { authorizeTherapist, getCurrentUser } from '@/server/session';
 import { and, eq, inArray } from 'drizzle-orm';
@@ -387,7 +388,13 @@ export const rescheduleBookingAction = async (
 
 	const found = await db.query.booking.findFirst({
 		where: eq(booking.id, bookingId),
-		columns: { id: true, clientId: true, status: true, endsAt: true },
+		columns: {
+			id: true,
+			clientId: true,
+			status: true,
+			startsAt: true,
+			endsAt: true
+		},
 		with: { bookingType: { columns: { durationMin: true } } }
 	});
 
@@ -451,6 +458,12 @@ export const rescheduleBookingAction = async (
 
 	if (result.ok) {
 		refreshBookingCaches(found.clientId);
+		after(() =>
+			notifyBookingRescheduled(bookingId, {
+				startsAt: found.startsAt,
+				endsAt: found.endsAt
+			})
+		);
 	}
 
 	return result;
