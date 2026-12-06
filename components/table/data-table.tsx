@@ -23,7 +23,7 @@ import {
 	type ColumnDef,
 	type RowData
 } from '@tanstack/react-table';
-import { useCallback, useEffect, useRef } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef } from 'react';
 
 type DataTableProps<TData extends RowData> = {
 	columns: ColumnDef<DataTableFeatures, TData, unknown>[];
@@ -32,6 +32,9 @@ type DataTableProps<TData extends RowData> = {
 	isLoading: boolean;
 	empty?: string;
 	searchLabel?: string;
+	searchPlaceholder?: string;
+	toolbar?: ReactNode;
+	rowClassName?: (row: TData) => string | undefined;
 };
 
 export function DataTable<TData extends RowData>({
@@ -40,7 +43,10 @@ export function DataTable<TData extends RowData>({
 	onRowClick,
 	isLoading,
 	empty = 'No data',
-	searchLabel = 'Search'
+	searchLabel = 'Search',
+	searchPlaceholder = 'Search...',
+	toolbar,
+	rowClassName
 }: DataTableProps<TData>) {
 	const table = useTable({
 		features: dataTableFeatures,
@@ -103,16 +109,19 @@ export function DataTable<TData extends RowData>({
 
 	return (
 		<div className="flex h-full flex-col gap-2">
-			<div className="flex flex-row items-center justify-between">
-				<Input
-					aria-label={searchLabel}
-					placeholder="Search..."
-					value={globalFilter ?? ''}
-					onChange={event => {
-						table.setGlobalFilter(String(event.target.value));
-					}}
-					className="max-w-56 sm:max-w-xs"
-				/>
+			<div className="flex flex-row items-center justify-between gap-2">
+				<div className="flex flex-1 flex-wrap items-center gap-2">
+					{toolbar}
+					<Input
+						aria-label={searchLabel}
+						placeholder={searchPlaceholder}
+						value={globalFilter ?? ''}
+						onChange={event => {
+							table.setGlobalFilter(String(event.target.value));
+						}}
+						className="max-w-56 sm:max-w-xs"
+					/>
+				</div>
 				{table
 					.getAllColumns()
 					.filter(
@@ -164,7 +173,8 @@ export function DataTable<TData extends RowData>({
 										data-state={row.getIsSelected() && 'selected'}
 										className={cn(
 											'hover:bg-muted/50 text-xs transition xl:text-sm',
-											onRowClick && 'cursor-pointer'
+											onRowClick && 'cursor-pointer',
+											rowClassName?.(row.original)
 										)}
 										onClick={event => {
 											const target = event.target as Element;
