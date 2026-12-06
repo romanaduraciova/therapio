@@ -1,0 +1,191 @@
+'use client';
+
+import { bookingErrorMessage } from '@/components/admin/bookings/booking-error-message';
+import { RescheduleDialog } from '@/components/admin/bookings/reschedule-dialog';
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
+import { Spinner } from '@/components/ui/spinner';
+import { formatDateTime } from '@/lib/datetime';
+import type { BookingActionResult } from '@/modules/booking/schema';
+import {
+	cancelBookingAction,
+	confirmBookingAction
+} from '@/server/bookings/actions';
+import type { AdminBookings } from '@/server/bookings/queries';
+import {
+	CalendarClock,
+	Check,
+	Ellipsis,
+	SquareArrowOutUpRight,
+	X
+} from 'lucide-react';
+import Link from 'next/link';
+import { useState, useTransition } from 'react';
+import { toast } from 'sonner';
+
+type Booking = AdminBookings[number];
+
+type BookingActionDialogProps = {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	title: string;
+	description: string;
+	actionLabel: string;
+	successMessage: string;
+	destructive?: boolean;
+	onAction: () => Promise<BookingActionResult>;
+};
+
+const BookingActionDialog = ({
+	open,
+	onOpenChange,
+	title,
+	description,
+	actionLabel,
+	successMessage,
+	destructive = false,
+	onAction
+}: BookingActionDialogProps) => {
+	const [isPending, startTransition] = useTransition();
+
+	const onClick = () =>
+		startTransition(async () => {
+			const result = await onAction();
+
+			if (!result.ok) {
+				toast.error(bookingErrorMessage(result.error));
+				return;
+			}
+
+			toast.success(successMessage);
+			onOpenChange(false);
+		});
+
+	return (
+		<AlertDialog
+			open={open}
+			onOpenChange={nextOpen => {
+				if (!isPending) {
+					onOpenChange(nextOpen);
+				}
+			}}
+		>
+			<AlertDialogContent>
+				<AlertDialogHeader>
+					<AlertDialogTitle>{title}</AlertDialogTitle>
+					<AlertDialogDescription>{description}</AlertDialogDescription>
+				</AlertDialogHeader>
+				<AlertDialogFooter>
+					<AlertDialogCancel size="sm" disabled={isPending}>
+						Back
+					</AlertDialogCancel>
+					<AlertDialogAction
+						size="sm"
+						variant={destructive ? 'destructive' : 'default'}
+						disabled={isPending}
+						onClick={onClick}
+					>
+						{isPending && <Spinner />}
+						{actionLabel}
+					</AlertDialogAction>
+				</AlertDialogFooter>
+			</AlertDialogContent>
+		</AlertDialog>
+	);
+};
+
+export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
+	const [dialog, setDialog] = useState<'confirm' | 'cancel' | 'reschedule'>();
+	const isActive =
+		booking.status === 'pending' || booking.status === 'confirmed';
+	const session = `${booking.bookingType.name} with ${booking.client.name} on ${formatDateTime(booking.startsAt)}`;
+
+	const onOpenChange = (open: boolean) => {
+		if (!open) {
+			setDialog(undefined);
+		}
+	};
+
+	return (
+		<div className="flex justify-end">
+			<DropdownMenu>
+				<DropdownMenuTrigger
+					render={
+						<Button variant="ghost" size="icon-sm" aria-label="Booking actions">
+							<Ellipsis />
+						</Button>
+					}
+				/>
+				<DropdownMenuContent align="end" className="w-44">
+					{booking.status === 'pending' && (
+						<DropdownMenuItem onClick={() => setDialog('confirm')}>
+							<Check />
+							Confirm
+						</DropdownMenuItem>
+					)}
+					{isActive && (
+						<DropdownMenuItem onClick={() => setDialog('reschedule')}>
+							<CalendarClock />
+							Reschedule
+						</DropdownMenuItem>
+					)}
+					{isActive && (
+						<DropdownMenuItem
+							variant="destructive"
+							onClick={() => setDialog('cancel')}
+						>
+							<X />
+							Cancel booking
+						</DropdownMenuItem>
+					)}
+					{isActive && <DropdownMenuSeparator />}
+					<DropdownMenuItem
+						render={<Link href={`/admin/clients/${booking.client.id}`} />}
+					>
+						<SquareArrowOutUpRight />
+						View client
+					</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+
+			<BookingActionDialog
+				open={dialog === 'confirm'}
+				onOpenChange={onOpenChange}
+				title="Confirm booking?"
+				description={`${session}.`}
+				actionLabel="Confirm"
+				successMessage="Booking confirmed"
+				onAction={() => confirmBookingAction({ bookingId: booking.id })}
+			/>
+			<BookingActionDialog
+				open={dialog === 'cancel'}
+				onOpenChange={onOpenChange}
+				title="Cancel booking?"
+				description={`${session}. This cannot be undone.`}
+				actionLabel="Cancel booking"
+				successMessage="Booking cancelled"
+				destructive
+				onAction={() => cancelBookingAction({ bookingId: booking.id })}
+			/>
+			{dialog === 'reschedule' && (
+				<RescheduleDialog booking={booking} onOpenChange={onOpenChange} />
+			)}
+		</div>
+	);
+};
