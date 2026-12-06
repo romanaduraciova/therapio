@@ -4,7 +4,7 @@ import { parseDateKey } from '@/lib/datetime';
 import { type AvailabilityQuery } from '@/modules/booking/schema';
 import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
-import { getCurrentUser } from '@/server/session';
+import { getCurrentUser, requireRole } from '@/server/session';
 import { cacheLife, cacheTag } from 'next/cache';
 import { connection } from 'next/server';
 
@@ -73,7 +73,7 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 	});
 };
 
-export const getPendingBookings = async () => {
+const findPendingBookings = async () => {
 	'use cache';
 	cacheTag(bookingTags.bookings);
 	cacheLife('max');
@@ -87,6 +87,15 @@ export const getPendingBookings = async () => {
 		},
 		orderBy: (booking, { asc }) => [asc(booking.startsAt)]
 	});
+};
+
+export const getPendingBookings = async () => {
+	await requireRole('therapist');
+	const bookings = await findPendingBookings();
+	const now = new Date();
+
+	// pending bookings whose start has passed count as cancelled, so hide them
+	return bookings.filter(booking => booking.startsAt > now);
 };
 
 const getClientBookings = async (clientId: string) => {

@@ -1,3 +1,4 @@
+import { NewBookingDialog } from '@/components/admin/bookings/new-booking-dialog';
 import { WeekCalendar } from '@/components/admin/calendar/week-calendar';
 import { PendingBookingActions } from '@/components/admin/overview/pending-booking-actions';
 import {
@@ -18,11 +19,14 @@ import {
 } from '@/lib/datetime';
 import { resolveWeekStart } from '@/modules/booking/availability';
 import {
+	getActiveBookingTypes,
 	getPendingBookings,
 	getTherapistSchedule
 } from '@/server/bookings/queries';
+import { getClients } from '@/server/clients/queries';
+import { getCalendarFeedSettings } from '@/server/settings/queries';
 import { cn } from 'cn';
-import { CalendarIcon, PlusIcon, VideoIcon } from 'lucide-react';
+import { CalendarIcon, VideoIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { connection } from 'next/server';
@@ -39,11 +43,28 @@ const Overview = async ({
 	const todayKey = toDateKey(now);
 	const weekStart = resolveWeekStart(week, todayKey);
 
-	const [todayBlocks, weekBlocks, pending] = await Promise.all([
+	const [
+		todayBlocks,
+		weekBlocks,
+		pending,
+		clients,
+		bookingTypes,
+		calendarFeed
+	] = await Promise.all([
 		getTherapistSchedule({ from: todayKey, to: addDaysToKey(todayKey, 1) }),
 		getTherapistSchedule({ from: weekStart, to: addDaysToKey(weekStart, 7) }),
-		getPendingBookings()
+		getPendingBookings(),
+		getClients(),
+		getActiveBookingTypes(),
+		getCalendarFeedSettings()
 	]);
+
+	const feedUrl = calendarFeed.token
+		? new URL(
+				`/api/calendar/${calendarFeed.token}`,
+				process.env.BETTER_AUTH_URL
+			).toString()
+		: null;
 
 	const today = (todayBlocks ?? [])
 		.flatMap(block => block.bookings)
@@ -56,11 +77,7 @@ const Overview = async ({
 					<h1 className="font-heading text-4xl font-bold">Overview</h1>
 					<p className="text-muted-foreground">{formatDayLong(now)}</p>
 				</div>
-				{/* TODO(#37): open the new booking form once booking management is merged */}
-				<Button variant="outline" disabled>
-					<PlusIcon data-icon="inline-start" />
-					New booking
-				</Button>
+				<NewBookingDialog clients={clients} bookingTypes={bookingTypes} />
 			</div>
 
 			<section className="flex flex-col gap-2">
@@ -164,8 +181,20 @@ const Overview = async ({
 					todayKey={todayKey}
 					basePath="/admin"
 					actions={
-						// TODO(#16): link to the ICS calendar feed once it exists
-						<Button variant="outline" size="sm" disabled>
+						<Button
+							variant="outline"
+							size="sm"
+							nativeButton={false}
+							render={
+								<Link
+									href={
+										feedUrl
+											? feedUrl.replace(/^https?:/, 'webcal:')
+											: '/admin/settings'
+									}
+								/>
+							}
+						>
 							<CalendarIcon data-icon="inline-start" />
 							Add to calendar
 						</Button>

@@ -1,5 +1,6 @@
 'use client';
 
+import { bookingErrorMessage } from '@/components/admin/bookings/booking-error-message';
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -29,7 +30,7 @@ export const PendingBookingActions = ({ bookingId }: { bookingId: string }) => {
 			if (result.ok) {
 				toast.success('Booking confirmed');
 			} else {
-				toast.error('Could not confirm the booking.');
+				toast.error(bookingErrorMessage(result.error));
 			}
 		});
 
@@ -39,7 +40,7 @@ export const PendingBookingActions = ({ bookingId }: { bookingId: string }) => {
 			if (result.ok) {
 				toast.success('Booking declined');
 			} else {
-				toast.error('Could not decline the booking.');
+				toast.error(bookingErrorMessage(result.error));
 			}
 		});
 
