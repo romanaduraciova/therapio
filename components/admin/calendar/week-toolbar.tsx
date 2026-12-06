@@ -26,7 +26,9 @@ export const WeekToolbar = ({
 					size="icon-sm"
 					aria-label="Previous week"
 					nativeButton={false}
-					render={<Link href={weekHref(addDaysToKey(weekStart, -7))} />}
+					render={
+						<Link href={weekHref(addDaysToKey(weekStart, -7))} scroll={false} />
+					}
 				>
 					<ChevronLeft />
 				</Button>
@@ -35,7 +37,9 @@ export const WeekToolbar = ({
 					size="icon-sm"
 					aria-label="Next week"
 					nativeButton={false}
-					render={<Link href={weekHref(addDaysToKey(weekStart, 7))} />}
+					render={
+						<Link href={weekHref(addDaysToKey(weekStart, 7))} scroll={false} />
+					}
 				>
 					<ChevronRight />
 				</Button>
@@ -43,7 +47,7 @@ export const WeekToolbar = ({
 					variant="outline"
 					size="sm"
 					nativeButton={false}
-					render={<Link href={basePath} />}
+					render={<Link href={basePath} scroll={false} />}
 				>
 					Today
 				</Button>
