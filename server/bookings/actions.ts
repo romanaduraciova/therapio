@@ -25,9 +25,16 @@ import {
 	getActiveBookingType,
 	getAvailabilityWindows
 } from '@/server/bookings/queries';
+import {
+	notifyBookingCancelled,
+	notifyBookingConfirmed,
+	notifyBookingCreatedByTherapist,
+	notifyBookingRequested
+} from '@/server/email/notifications';
 import { authorizeTherapist, getCurrentUser } from '@/server/session';
 import { and, eq, inArray } from 'drizzle-orm';
 import { updateTag } from 'next/cache';
+import { after } from 'next/server';
 
 const MINUTE_MS = 60_000;
 
@@ -179,6 +186,7 @@ export const createBookingAction = async (
 
 	if (result.ok) {
 		refreshBookingCaches(user.id);
+		after(() => notifyBookingRequested(result.bookingId));
 	}
 
 	return result;
@@ -219,6 +227,7 @@ export const confirmBookingAction = async (
 	}
 
 	refreshBookingCaches(found.clientId);
+	after(() => notifyBookingConfirmed(found.id));
 
 	return { ok: true };
 };
@@ -273,6 +282,9 @@ export const cancelBookingAction = async (
 	}
 
 	refreshBookingCaches(found.clientId);
+	after(() =>
+		notifyBookingCancelled(found.id, isTherapist ? 'therapist' : 'client')
+	);
 
 	return { ok: true };
 };
@@ -350,6 +362,7 @@ export const createBookingForClientAction = async (
 
 	if (result.ok) {
 		refreshBookingCaches(result.clientId);
+		after(() => notifyBookingCreatedByTherapist(result.bookingId));
 	}
 
 	return result;
