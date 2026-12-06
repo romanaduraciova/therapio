@@ -19,12 +19,9 @@ import {
 } from '@/components/ui/select';
 import {
 	APP_TIME_ZONE,
-	addDaysToKey,
 	formatDate,
-	monthRange,
 	parseDateKey,
-	toDateKey,
-	toMonthKey
+	toDateKey
 } from '@/lib/datetime';
 import { status as statuses } from '@/modules/booking/constants';
 import type { BookingStatus } from '@/modules/booking/status';
@@ -44,10 +41,7 @@ const statusItems = [
 	}))
 ];
 
-const currentMonth = (): DateRange => {
-	const { from, to } = monthRange(toMonthKey(new Date()));
-	return { from: toDateKey(from), to: addDaysToKey(toDateKey(to), -1) };
-};
+const fromToday = (): DateRange => ({ from: toDateKey(new Date()) });
 
 const formatRange = ({ from, to }: DateRange) => {
 	if (!from) {
@@ -55,14 +49,17 @@ const formatRange = ({ from, to }: DateRange) => {
 	}
 
 	const start = formatDate(parseDateKey(from));
-	return !to || to === from
-		? start
-		: `${start} – ${formatDate(parseDateKey(to))}`;
+
+	if (!to) {
+		return `From ${start}`;
+	}
+
+	return to === from ? start : `${start} – ${formatDate(parseDateKey(to))}`;
 };
 
 const isInRange = (date: Date, { from, to }: DateRange) => {
 	const key = toDateKey(date);
-	return !from || (key >= from && key <= (to ?? from));
+	return (!from || key >= from) && (!to || key <= to);
 };
 
 const DateRangeFilter = ({
@@ -101,7 +98,10 @@ const DateRangeFilter = ({
 					})
 				}
 			/>
-			<div className="flex justify-end border-t p-2">
+			<div className="flex justify-end gap-2 border-t p-2">
+				<Button variant="ghost" size="sm" onClick={() => onChange(fromToday())}>
+					From today
+				</Button>
 				<Button variant="ghost" size="sm" onClick={() => onChange({})}>
 					All dates
 				</Button>
@@ -120,7 +120,7 @@ export const BookingsTable = ({
 	isLoading = false
 }: BookingsTableProps) => {
 	const [status, setStatus] = useState<BookingStatus | typeof ALL>(ALL);
-	const [range, setRange] = useState(currentMonth);
+	const [range, setRange] = useState(fromToday);
 
 	const filtered = bookings.filter(
 		booking =>
