@@ -4,12 +4,16 @@ import {
 	type ContactMessageInput,
 	contactMessageSchema
 } from '@/modules/contact/schema';
+import { deliverContactMessage } from '@/server/email/notifications';
 
 export const sendContactMessageAction = async (
 	input: ContactMessageInput
 ): Promise<{ ok: boolean }> => {
 	const parsed = contactMessageSchema.safeParse(input);
 
-	// TODO: deliver the message to the therapist by e-mail
-	return { ok: parsed.success };
+	if (!parsed.success) {
+		return { ok: false };
+	}
+
+	return { ok: await deliverContactMessage(parsed.data) };
 };
