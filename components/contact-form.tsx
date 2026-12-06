@@ -25,7 +25,11 @@ export const ContactForm = () => {
 		const result = await sendContactMessageAction(values);
 
 		if (!result.ok) {
-			toast.error('Sending failed. Please try again.');
+			toast.error(
+				result.error === 'RATE_LIMITED'
+					? 'Too many messages. Please try again later or call us.'
+					: 'Sending failed. Please try again.'
+			);
 			return;
 		}
 
