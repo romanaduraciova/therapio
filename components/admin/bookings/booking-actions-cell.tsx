@@ -35,6 +35,7 @@ import {
 	Check,
 	Ellipsis,
 	SquareArrowOutUpRight,
+	Video,
 	X
 } from 'lucide-react';
 import Link from 'next/link';
@@ -161,6 +162,14 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 						</DropdownMenuItem>
 					)}
 					{isActive && <DropdownMenuSeparator />}
+					{booking.status === 'confirmed' && booking.videoUrl && (
+						<DropdownMenuItem
+							render={<Link href={booking.videoUrl} target="_blank" />}
+						>
+							<Video />
+							Video call
+						</DropdownMenuItem>
+					)}
 					<DropdownMenuItem
 						render={<Link href={`/admin/clients/${booking.client.id}`} />}
 					>
