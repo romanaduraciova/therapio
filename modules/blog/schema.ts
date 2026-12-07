@@ -1,3 +1,4 @@
+import { hasH1 } from '@/modules/blog/markdown';
 import { slugify } from '@/modules/blog/slug';
 import { z } from 'zod';
 
@@ -17,7 +18,12 @@ export type PostIdInput = z.infer<typeof postIdSchema>;
 
 const postFieldsSchema = z.object({
 	title: sluggableText(200),
-	content: z.string().trim().min(1, 'Content cannot be empty').max(100_000),
+	content: z
+		.string()
+		.trim()
+		.min(1, 'Content cannot be empty')
+		.max(100_000, 'Content must be at most 100000 characters')
+		.refine(value => !hasH1(value), 'Content cannot contain a level 1 heading'),
 	categoryId: z.uuid().nullable(),
 	published: z.boolean()
 });

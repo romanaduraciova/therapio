@@ -1,5 +1,7 @@
 'use client';
 
+import { MarkdownToolbar } from '@/components/admin/blog/markdown-toolbar';
+import { Markdown } from '@/components/blog/markdown';
 import { FormField } from '@/components/form-field';
 import {
 	AlertDialog,
@@ -23,6 +25,7 @@ import {
 	FieldSeparator
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import {
 	Select,
 	SelectContent,
@@ -150,7 +153,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 
 	return (
 		<FormProvider {...form}>
-			<div className="flex flex-col gap-2">
+			<div className="flex flex-col gap-2 lg:h-[calc(100dvh-8rem-1px)] lg:min-h-96">
 				<Button
 					variant="link"
 					className="self-start px-0"
@@ -163,7 +166,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 				<form
 					noValidate
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col gap-6"
+					className="flex flex-col gap-6 lg:min-h-0 lg:flex-1"
 				>
 					<div className="flex flex-row items-center justify-between gap-4">
 						<h1 className="font-heading text-4xl font-bold">
@@ -184,7 +187,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 							</Button>
 						</div>
 					</div>
-					<div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+					<div className="grid grid-cols-1 gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[20rem_minmax(0,1fr)]">
 						<FieldGroup className="gap-6">
 							<FormField name="title" label="Title">
 								<Input
@@ -201,98 +204,112 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 									<span className="truncate">{slug}</span>
 								</p>
 							</Field>
-							<Field data-invalid={!!errors.content}>
-								<Tabs defaultValue="edit" className="flex-col">
-									<div className="flex items-center justify-between">
-										<FieldLabel htmlFor="content">Content</FieldLabel>
-										<TabsList>
-											<TabsTrigger value="edit">Edit</TabsTrigger>
-											<TabsTrigger value="preview">Preview</TabsTrigger>
-										</TabsList>
-									</div>
-									<TabsContent value="edit" keepMounted>
+							<Card size="sm">
+								<CardContent>
+									<FieldGroup className="gap-6">
+										<FormField name="categoryId" label="Category">
+											<Controller
+												control={form.control}
+												name="categoryId"
+												render={({ field }) => (
+													<Select
+														items={categoryItems}
+														value={field.value}
+														onValueChange={field.onChange}
+													>
+														<SelectTrigger
+															id="categoryId"
+															className="w-full"
+															aria-invalid={!!errors.categoryId}
+															onBlur={field.onBlur}
+														>
+															<SelectValue />
+														</SelectTrigger>
+														<SelectContent>
+															{categoryItems.map(item => (
+																<SelectItem
+																	key={item.value ?? 'none'}
+																	value={item.value}
+																>
+																	{item.label}
+																</SelectItem>
+															))}
+														</SelectContent>
+													</Select>
+												)}
+											/>
+										</FormField>
+										<FieldSeparator />
+										<Controller
+											control={form.control}
+											name="published"
+											render={({ field }) => (
+												<Field orientation="horizontal">
+													<FieldContent>
+														<FieldLabel htmlFor="published">
+															Public article
+														</FieldLabel>
+														<FieldDescription>
+															Non-public articles are visible only to you
+														</FieldDescription>
+													</FieldContent>
+													<Switch
+														id="published"
+														checked={field.value}
+														onCheckedChange={field.onChange}
+													/>
+												</Field>
+											)}
+										/>
+									</FieldGroup>
+								</CardContent>
+							</Card>
+						</FieldGroup>
+						<Field data-invalid={!!errors.content} className="min-h-0">
+							<Tabs defaultValue="edit" className="min-h-0 flex-1 flex-col">
+								<div className="flex items-center justify-between pb-0.5">
+									<FieldLabel htmlFor="content">Content</FieldLabel>
+									<TabsList className="-my-2.5">
+										<TabsTrigger value="edit">Edit</TabsTrigger>
+										<TabsTrigger value="preview">Preview</TabsTrigger>
+									</TabsList>
+								</div>
+								<TabsContent
+									value="edit"
+									keepMounted
+									className="flex min-h-0 flex-col"
+								>
+									<MarkdownToolbar textareaId="content" />
+									<ScrollArea className="flex min-h-0 flex-1 flex-col **:data-[slot=scroll-area-content]:flex **:data-[slot=scroll-area-content]:min-h-full **:data-[slot=scroll-area-content]:min-w-0! **:data-[slot=scroll-area-content]:flex-col">
 										<Textarea
 											id="content"
 											aria-invalid={!!errors.content}
-											className="min-h-96"
+											className="min-h-96 flex-1 pr-6 lg:min-h-0"
 											{...form.register('content')}
 										/>
-									</TabsContent>
-									<TabsContent value="preview">
-										{content.trim() ? (
-											<p className="min-h-96 py-3 leading-relaxed whitespace-pre-line">
-												{content}
-											</p>
+									</ScrollArea>
+								</TabsContent>
+								<TabsContent value="preview" className="flex min-h-0 flex-col">
+									<ScrollArea className="flex min-h-0 flex-1 flex-col **:data-[slot=scroll-area-content]:min-w-0!">
+										{title.trim() || content.trim() ? (
+											<div className="flex min-h-96 flex-col gap-4 py-3 pr-6">
+												{title.trim() && (
+													<h1 className="font-heading text-3xl font-bold wrap-break-word md:text-4xl">
+														{title}
+													</h1>
+												)}
+												{content.trim() && <Markdown content={content} />}
+											</div>
 										) : (
 											<p className="text-muted-foreground min-h-96 py-3">
 												Nothing to preview yet.
 											</p>
 										)}
-									</TabsContent>
-								</Tabs>
-								<FieldError errors={[errors.content]} />
-							</Field>
-						</FieldGroup>
-						<Card size="sm">
-							<CardContent>
-								<FieldGroup className="gap-6">
-									<FormField name="categoryId" label="Category">
-										<Controller
-											control={form.control}
-											name="categoryId"
-											render={({ field }) => (
-												<Select
-													items={categoryItems}
-													value={field.value}
-													onValueChange={field.onChange}
-												>
-													<SelectTrigger
-														id="categoryId"
-														className="w-full"
-														aria-invalid={!!errors.categoryId}
-														onBlur={field.onBlur}
-													>
-														<SelectValue />
-													</SelectTrigger>
-													<SelectContent>
-														{categoryItems.map(item => (
-															<SelectItem
-																key={item.value ?? 'none'}
-																value={item.value}
-															>
-																{item.label}
-															</SelectItem>
-														))}
-													</SelectContent>
-												</Select>
-											)}
-										/>
-									</FormField>
-									<FieldSeparator />
-									<Controller
-										control={form.control}
-										name="published"
-										render={({ field }) => (
-											<Field orientation="horizontal">
-												<FieldContent>
-													<FieldLabel htmlFor="published">
-														Public article
-													</FieldLabel>
-													<FieldDescription>
-														Non-public articles are visible only to you
-													</FieldDescription>
-												</FieldContent>
-												<Switch
-													id="published"
-													checked={field.value}
-													onCheckedChange={field.onChange}
-												/>
-											</Field>
-										)}
-									/>
-								</FieldGroup>
-							</CardContent>
-						</Card>
+									</ScrollArea>
+								</TabsContent>
+							</Tabs>
+							<FieldError errors={[errors.content]} />
+						</Field>
 					</div>
 				</form>
 			</div>
