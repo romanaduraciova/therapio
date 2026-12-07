@@ -2,6 +2,7 @@ import 'server-only';
 import { db } from '@/db';
 import { category, post } from '@/db/schema';
 import { toPlainText } from '@/modules/blog/markdown';
+import { EXCERPT_LENGTH } from '@/modules/blog/pagination';
 import { blogTags } from '@/modules/blog/tags';
 import { and, eq, inArray } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
@@ -40,7 +41,7 @@ export const getPublishedPosts = async ({
 
 	return posts.map(({ content, ...post }) => ({
 		...post,
-		excerpt: toPlainText(content).slice(0, 300)
+		excerpt: toPlainText(content).slice(0, EXCERPT_LENGTH)
 	}));
 };
 

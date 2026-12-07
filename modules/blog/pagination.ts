@@ -1,4 +1,5 @@
 export const POSTS_PER_PAGE = 6;
+export const EXCERPT_LENGTH = 300;
 
 export const parsePage = (value: string | string[] | undefined) => {
 	const page = Number(value);
