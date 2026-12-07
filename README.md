@@ -26,19 +26,19 @@ Times are stored as UTC timestamps (shown in Europe/Prague), prices in CZK.
 
 - [x] Next.js project with shadcn/ui
 - [x] Project plan, data model
-- [ ] Public site: home, pricing, blog, contact form
-- [ ] SSO sign-in with client / therapist roles
-- [ ] Availability blocks published by the therapist
-- [ ] Booking: session type (own price), format (in person / online), time within a block
-- [ ] Booking states: pending → confirmed → completed, or cancelled
-- [ ] Client cancels up to 48 hours before the start
-- [ ] Therapist confirms, cancels, reschedules and creates bookings (also for a client without an account)
-- [ ] Video call link for online sessions
-- [ ] E-mail notifications for the therapist and the client
-- [ ] Session type prices, bank details and payment QR code
-- [ ] Client list, client detail with session history, dated private notes
-- [ ] Calendar overview and ICS calendar feed
-- [ ] Blog with categories and a public/non-public setting
+- [x] Public site: home, pricing, blog, contact form
+- [x] SSO sign-in with client / therapist roles
+- [x] Availability blocks published by the therapist
+- [x] Booking: session type (own price), format (in person / online), time within a block
+- [x] Booking states: pending → confirmed → completed, or cancelled
+- [x] Client cancels up to 48 hours before the start
+- [x] Therapist confirms, cancels, reschedules and creates bookings (also for a client without an account)
+- [x] Video call link for online sessions
+- [x] E-mail notifications for the therapist and the client
+- [x] Session type prices, bank details and payment QR code
+- [x] Client list, client detail with session history, dated private notes
+- [x] Calendar overview and ICS calendar feed
+- [x] Blog with categories and a public/non-public setting
 
 ## Team
 
