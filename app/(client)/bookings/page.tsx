@@ -1,12 +1,15 @@
+import { PaymentQrCode } from '@/components/admin/settings/payment-qr-code';
 import { CancelBookingButton } from '@/components/booking/cancel-booking-button';
 import { formatLabels } from '@/components/booking/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { type Status } from '@/db/schema/booking';
-import { formatDateTime } from '@/lib/datetime';
+import { formatDate, formatDateTime } from '@/lib/datetime';
 import { CLIENT_CANCEL_DEADLINE_HOURS } from '@/modules/booking/constants';
+import { formatIban } from '@/modules/settings/iban';
 import { getMyBookings } from '@/server/bookings/queries';
+import { getPaymentSettings } from '@/server/settings/queries';
 import { MapPinIcon, PlusIcon, VideoIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -26,7 +29,11 @@ const BookingList = async ({
 }: Pick<PageProps<'/bookings'>, 'searchParams'>) => {
 	const { period } = await searchParams;
 	const showPast = period === 'past';
-	const bookings = (await getMyBookings()) ?? [];
+	const [myBookings, payment] = await Promise.all([
+		getMyBookings(),
+		getPaymentSettings()
+	]);
+	const bookings = myBookings ?? [];
 
 	const now = Date.now();
 	const isUpcoming = (booking: (typeof bookings)[number]) =>
@@ -75,35 +82,82 @@ const BookingList = async ({
 						return (
 							<li
 								key={booking.id}
-								className="bg-card flex flex-col gap-4 border p-6 sm:flex-row sm:items-center sm:justify-between"
+								className="bg-card flex flex-col gap-4 border p-6"
 							>
-								<div className="flex flex-col gap-2">
-									<h2 className="text-lg font-bold">
-										{formatDateTime(booking.startsAt)}
-									</h2>
-									<p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-										<span>
-											{booking.bookingType.name} · {durationMin} min
-										</span>
-										<span className="text-foreground flex items-center gap-1.5">
-											<FormatIcon className="size-4" />
-											{formatLabels[booking.format]}
-										</span>
-									</p>
+								<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+									<div className="flex flex-col gap-2">
+										<h2 className="text-lg font-bold">
+											{formatDateTime(booking.startsAt)}
+										</h2>
+										<p className="text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+											<span>
+												{booking.bookingType.name} · {durationMin} min
+											</span>
+											<span className="text-foreground flex items-center gap-1.5">
+												<FormatIcon className="size-4" />
+												{formatLabels[booking.format]}
+											</span>
+										</p>
+									</div>
+									<div className="flex flex-wrap items-center gap-6">
+										<Badge className={status.className}>{status.label}</Badge>
+										<p className="text-lg font-bold">{booking.priceCzk} CZK</p>
+										{!showPast && (
+											<CancelBookingButton
+												bookingId={booking.id}
+												canCancel={
+													booking.startsAt.getTime() - now >
+													CLIENT_CANCEL_DEADLINE_HOURS * 3_600_000
+												}
+											/>
+										)}
+									</div>
 								</div>
-								<div className="flex flex-wrap items-center gap-6">
-									<Badge className={status.className}>{status.label}</Badge>
-									<p className="text-lg font-bold">{booking.priceCzk} CZK</p>
-									{!showPast && (
-										<CancelBookingButton
-											bookingId={booking.id}
-											canCancel={
-												booking.startsAt.getTime() - now >
-												CLIENT_CANCEL_DEADLINE_HOURS * 3_600_000
-											}
-										/>
+
+								{!showPast &&
+									booking.status === 'confirmed' &&
+									booking.videoUrl && (
+										<Button
+											variant="outline"
+											size="sm"
+											className="self-start"
+											nativeButton={false}
+											render={<Link href={booking.videoUrl} target="_blank" />}
+										>
+											<VideoIcon data-icon="inline-start" />
+											Join video call
+										</Button>
 									)}
-								</div>
+
+								{!showPast && payment && booking.priceCzk > 0 && (
+									<details className="border-t pt-4">
+										<summary className="cursor-pointer text-sm font-semibold">
+											Payment details
+										</summary>
+										<div className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-start sm:justify-between">
+											<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+												<dt className="text-muted-foreground">
+													Account holder
+												</dt>
+												<dd>{payment.accountHolder}</dd>
+												<dt className="text-muted-foreground">Bank</dt>
+												<dd>{payment.bankName}</dd>
+												<dt className="text-muted-foreground">IBAN</dt>
+												<dd className="font-mono">
+													{formatIban(payment.iban)}
+												</dd>
+												<dt className="text-muted-foreground">Amount</dt>
+												<dd>{booking.priceCzk} CZK</dd>
+											</dl>
+											<PaymentQrCode
+												iban={payment.iban}
+												amountCzk={booking.priceCzk}
+												recipientName={payment.accountHolder}
+												message={`${booking.bookingType.name} ${formatDate(booking.startsAt)}`}
+											/>
+										</div>
+									</details>
+								)}
 							</li>
 						);
 					})}
