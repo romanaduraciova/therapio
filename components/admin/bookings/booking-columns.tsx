@@ -82,7 +82,14 @@ export const bookingColumns: ColumnDef<
 		},
 		enableGlobalFilter: false,
 		enableSorting: false,
-		cell: ({ row }) => <FormatLabel format={row.original.format} />
+		cell: ({ row }) => (
+			<FormatLabel
+				format={row.original.format}
+				videoUrl={
+					row.original.status === 'completed' ? null : row.original.videoUrl
+				}
+			/>
+		)
 	},
 	{
 		accessorKey: 'priceCzk',

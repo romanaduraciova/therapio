@@ -175,6 +175,7 @@ const findAllBookings = async () => {
 			endsAt: true,
 			format: true,
 			status: true,
+			videoUrl: true,
 			priceCzk: true
 		},
 		with: {
