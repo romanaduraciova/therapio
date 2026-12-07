@@ -14,6 +14,11 @@ export const getActiveBookingType = async (id: string) =>
 		where: (type, { and, eq }) => and(eq(type.id, id), eq(type.active, true))
 	});
 
+export const getBookingType = async (id: string) =>
+	await db.query.bookingType.findFirst({
+		where: (type, { eq }) => eq(type.id, id)
+	});
+
 export const getActiveBookingTypes = async () => {
 	'use cache';
 	cacheTag(bookingTags.bookingTypes);
