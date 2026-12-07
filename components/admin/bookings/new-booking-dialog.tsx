@@ -102,9 +102,15 @@ export const NewBookingDialog = ({
 		<Dialog
 			open={open}
 			onOpenChange={nextOpen => {
-				if (!isSubmitting) {
-					setOpen(nextOpen);
+				if (isSubmitting) {
+					return;
 				}
+
+				if (nextOpen) {
+					form.reset(defaultValues);
+				}
+
+				setOpen(nextOpen);
 			}}
 		>
 			<DialogTrigger

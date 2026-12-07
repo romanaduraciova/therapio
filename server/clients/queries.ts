@@ -4,12 +4,12 @@ import { account, booking, user } from '@/db/schema';
 import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import { clientTags } from '@/modules/client/tags';
+import { requireRole } from '@/server/session';
 import { and, count, eq, lte, max, ne, sql } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
-import { connection } from 'next/server';
 
 export const getClients = async () => {
-	await connection();
+	await requireRole('therapist');
 	const now = new Date();
 
 	return await db
@@ -76,7 +76,7 @@ const findClientDetails = async (id: string) => {
 };
 
 export const getClientDetails = async (id: string) => {
-	await connection();
+	await requireRole('therapist');
 	const client = await findClientDetails(id);
 
 	if (!client) {

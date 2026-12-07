@@ -8,12 +8,14 @@ type PaymentQrCodeProps = {
 	iban: string;
 	amountCzk: number | null;
 	recipientName: string;
+	message?: string;
 };
 
 export const PaymentQrCode = ({
 	iban,
 	amountCzk,
-	recipientName
+	recipientName,
+	message
 }: PaymentQrCodeProps) => {
 	if (!isValidIban(iban)) {
 		return (
@@ -26,7 +28,7 @@ export const PaymentQrCode = ({
 	return (
 		<div className="w-40 bg-white p-2">
 			<QRCodeSVG
-				value={buildSpayd({ iban, amountCzk, recipientName })}
+				value={buildSpayd({ iban, amountCzk, recipientName, message })}
 				size={144}
 				level="M"
 				title="QR payment code"

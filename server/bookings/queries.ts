@@ -6,13 +6,17 @@ import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
 import { getCurrentUser, requireRole } from '@/server/session';
 import { cacheLife, cacheTag } from 'next/cache';
-import { connection } from 'next/server';
 
 export type DbExecutor = Pick<typeof db, 'query'>;
 
 export const getActiveBookingType = async (id: string) =>
 	await db.query.bookingType.findFirst({
 		where: (type, { and, eq }) => and(eq(type.id, id), eq(type.active, true))
+	});
+
+export const getBookingType = async (id: string) =>
+	await db.query.bookingType.findFirst({
+		where: (type, { eq }) => eq(type.id, id)
 	});
 
 export const getActiveBookingTypes = async () => {
@@ -94,7 +98,6 @@ export const getPendingBookings = async () => {
 	const bookings = await findPendingBookings();
 	const now = new Date();
 
-	// pending bookings whose start has passed count as cancelled, so hide them
 	return bookings.filter(booking => booking.startsAt > now);
 };
 
@@ -186,7 +189,7 @@ const findAllBookings = async () => {
 };
 
 export const getAdminBookings = async () => {
-	await connection();
+	await requireRole('therapist');
 	const bookings = await findAllBookings();
 	const now = new Date();
 
