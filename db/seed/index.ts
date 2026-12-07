@@ -18,11 +18,12 @@ const main = async () => {
 		post,
 		user
 	} = await import('../schema');
-	const { inArray, notInArray } = await import('drizzle-orm');
+	const { and, gt, inArray, lt, notInArray } = await import('drizzle-orm');
 	const { seedCategories } = await import('./categories');
 	const { seedPosts } = await import('./blog');
 	const { seedBookingTypes } = await import('./booking-types');
 	const { seedClients } = await import('./clients');
+	const { seedAvailability } = await import('./availability');
 	const { APP_TIME_ZONE } = await import('../../lib/datetime');
 	const { slugify } = await import('../../modules/blog/slug');
 
@@ -51,7 +52,15 @@ const main = async () => {
 				.where(inArray(booking.clientId, seededClientIds));
 			await tx
 				.delete(availabilityBlock)
-				.where(inArray(availabilityBlock.id, seededBlockIds));
+				.where(
+					and(
+						inArray(availabilityBlock.id, seededBlockIds),
+						notInArray(
+							availabilityBlock.id,
+							tx.select({ id: booking.availabilityBlockId }).from(booking)
+						)
+					)
+				);
 			await tx
 				.delete(clientNote)
 				.where(inArray(clientNote.clientId, seededClientIds));
@@ -105,6 +114,50 @@ const main = async () => {
 			.returning({ id: user.id, email: user.email });
 
 		const today = startOfDay(new TZDate(Date.now(), APP_TIME_ZONE));
+		const atHour = (daysFromNow: number, hour: number) =>
+			new Date(addDays(today, daysFromNow).setHours(hour));
+
+		const findOverlappingBlock = async (startsAt: Date, endsAt: Date) => {
+			const [found] = await tx
+				.select({
+					id: availabilityBlock.id,
+					startsAt: availabilityBlock.startsAt,
+					endsAt: availabilityBlock.endsAt
+				})
+				.from(availabilityBlock)
+				.where(
+					and(
+						lt(availabilityBlock.startsAt, endsAt),
+						gt(availabilityBlock.endsAt, startsAt)
+					)
+				)
+				.limit(1);
+
+			return found;
+		};
+
+		let blockCount = 0;
+
+		for (let day = 0; day < seedAvailability.days; day++) {
+			if (
+				!seedAvailability.workingDays.includes(addDays(today, day).getDay())
+			) {
+				continue;
+			}
+
+			for (const b of seedAvailability.blocks) {
+				const startsAt = atHour(day, b.fromHour);
+				const endsAt = atHour(day, b.toHour);
+
+				if (await findOverlappingBlock(startsAt, endsAt)) {
+					continue;
+				}
+
+				await tx.insert(availabilityBlock).values({ startsAt, endsAt });
+				blockCount++;
+			}
+		}
+
 		let bookingCount = 0;
 
 		for (const inserted of insertedClients) {
@@ -136,16 +189,27 @@ const main = async () => {
 					throw new Error(`Unknown booking type "${b.type}"`);
 				}
 
-				const startsAt = new Date(
-					addDays(today, b.daysFromNow).setHours(b.hour)
-				);
+				const startsAt = atHour(b.daysFromNow, b.hour);
 				const endsAt = new Date(
 					startsAt.getTime() + type.durationMin * 60 * 1000
 				);
-				const [block] = await tx
-					.insert(availabilityBlock)
-					.values({ startsAt, endsAt })
-					.returning({ id: availabilityBlock.id });
+				const existingBlock = await findOverlappingBlock(startsAt, endsAt);
+
+				if (
+					existingBlock &&
+					(existingBlock.startsAt > startsAt || existingBlock.endsAt < endsAt)
+				) {
+					throw new Error(
+						`Booking of ${client.email} at ${startsAt.toISOString()} does not fit its availability block`
+					);
+				}
+
+				const [block] = existingBlock
+					? [existingBlock]
+					: await tx
+							.insert(availabilityBlock)
+							.values({ startsAt, endsAt })
+							.returning({ id: availabilityBlock.id });
 				const cancelled = b.status === 'cancelled';
 
 				await tx.insert(booking).values({
@@ -205,6 +269,7 @@ const main = async () => {
 		console.log(
 			[
 				`Seeded (existing rows skipped):`,
+				`  ${blockCount} availability blocks for the next ${seedAvailability.days} days`,
 				`  ${insertedBookingTypes.length}/${seedBookingTypes.length} booking types`,
 				`  ${insertedClients.length}/${seedClients.length} clients (${bookingCount} bookings)`,
 				`  ${insertedCategories.length}/${seedCategories.length} categories`,

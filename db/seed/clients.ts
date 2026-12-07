@@ -113,6 +113,13 @@ export const seedClients: SeedClient[] = [
 				hour: 16,
 				format: 'online',
 				status: 'pending'
+			},
+			{
+				type: 'Individual Therapy',
+				daysFromNow: 10,
+				hour: 16,
+				format: 'online',
+				status: 'confirmed'
 			}
 		],
 		notes: [
@@ -233,6 +240,13 @@ export const seedClients: SeedClient[] = [
 				hour: 13,
 				format: 'in_person',
 				status: 'completed'
+			},
+			{
+				type: 'Individual Therapy',
+				daysFromNow: 8,
+				hour: 9,
+				format: 'in_person',
+				status: 'confirmed'
 			}
 		],
 		notes: [
@@ -265,6 +279,13 @@ export const seedClients: SeedClient[] = [
 				hour: 15,
 				format: 'online',
 				status: 'cancelled'
+			},
+			{
+				type: 'Individual Therapy',
+				daysFromNow: 4,
+				hour: 15,
+				format: 'online',
+				status: 'confirmed'
 			}
 		],
 		notes: []
@@ -274,7 +295,15 @@ export const seedClients: SeedClient[] = [
 		email: 'ondrej.kucera@example.com',
 		phone: null,
 		hasAccount: true,
-		bookings: [],
+		bookings: [
+			{
+				type: 'Intro Consultation',
+				daysFromNow: 1,
+				hour: 13,
+				format: 'online',
+				status: 'confirmed'
+			}
+		],
 		notes: []
 	},
 	{
@@ -317,6 +346,13 @@ export const seedClients: SeedClient[] = [
 				hour: 12,
 				format: 'online',
 				status: 'cancelled'
+			},
+			{
+				type: 'Intro Consultation',
+				daysFromNow: 0,
+				hour: 14,
+				format: 'online',
+				status: 'confirmed'
 			}
 		],
 		notes: []
