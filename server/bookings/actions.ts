@@ -214,6 +214,10 @@ export const confirmBookingAction = async (
 		return { ok: false, error: 'BOOKING_NOT_FOUND' };
 	}
 
+	if (effectiveStatus(found) !== 'pending') {
+		return { ok: false, error: 'INVALID_STATUS' };
+	}
+
 	const updated = await db
 		.update(booking)
 		.set({

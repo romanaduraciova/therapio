@@ -2,6 +2,7 @@ import {
 	addDaysToKey,
 	minutesSinceMidnight,
 	parseDateKey,
+	startOfWeekKey,
 	toDateKey,
 	toZoned,
 	zonedTimeToUtc
@@ -13,7 +14,8 @@ import {
 } from '@/modules/booking/constants';
 import {
 	type BlockFormInput,
-	type BlockRangeInput
+	type BlockRangeInput,
+	dateKeySchema
 } from '@/modules/booking/schema';
 import { format } from 'date-fns';
 
@@ -62,6 +64,11 @@ export const rangeToBlockForm = ({
 	startTime: toTimeKey(minutesSinceMidnight(startsAt)),
 	endTime: toTimeKey(minutesSinceMidnight(endsAt))
 });
+
+export const resolveWeekStart = (week: unknown, todayKey: string) => {
+	const requested = dateKeySchema.safeParse(week);
+	return startOfWeekKey(requested.success ? requested.data : todayKey);
+};
 
 export const weekDays = (weekStart: string) =>
 	Array.from({ length: 7 }, (_, index) => addDaysToKey(weekStart, index));

@@ -1,5 +1,8 @@
 import { bookingTags } from '@/modules/booking/tags';
-import { completeEndedBookings } from '@/server/bookings/maintenance';
+import {
+	completeEndedBookings,
+	expireUnconfirmedBookings
+} from '@/server/bookings/maintenance';
 import { revalidateTag } from 'next/cache';
 import { type NextRequest } from 'next/server';
 
@@ -10,15 +13,21 @@ export const GET = async (request: NextRequest) => {
 		return Response.json({ error: 'Unauthorized' }, { status: 401 });
 	}
 
-	const completed = await completeEndedBookings(new Date());
+	const now = new Date();
+	const completed = await completeEndedBookings(now);
+	const expired = await expireUnconfirmedBookings(now);
+	const changed = [...completed, ...expired];
 
-	if (completed.length > 0) {
+	if (changed.length > 0) {
 		revalidateTag(bookingTags.bookings, 'max');
 
-		for (const clientId of new Set(completed.map(row => row.clientId))) {
+		for (const clientId of new Set(changed.map(row => row.clientId))) {
 			revalidateTag(bookingTags.clientBookings(clientId), 'max');
 		}
 	}
 
-	return Response.json({ completed: completed.length });
+	return Response.json({
+		completed: completed.length,
+		expired: expired.length
+	});
 };

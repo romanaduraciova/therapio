@@ -1,7 +1,7 @@
 import { AvailabilityCalendar } from '@/components/admin/availability/availability-calendar';
 import { Skeleton } from '@/components/ui/skeleton';
-import { addDaysToKey, startOfWeekKey, toDateKey } from '@/lib/datetime';
-import { dateKeySchema } from '@/modules/booking/schema';
+import { addDaysToKey, toDateKey } from '@/lib/datetime';
+import { resolveWeekStart } from '@/modules/booking/availability';
 import { getTherapistSchedule } from '@/server/bookings/queries';
 import type { Metadata } from 'next';
 import { forbidden } from 'next/navigation';
@@ -17,10 +17,7 @@ const AvailabilityWeek = async ({
 	await connection();
 	const now = new Date();
 	const todayKey = toDateKey(now);
-	const requested = dateKeySchema.safeParse(week);
-	const weekStart = startOfWeekKey(
-		requested.success ? requested.data : todayKey
-	);
+	const weekStart = resolveWeekStart(week, todayKey);
 
 	const blocks = await getTherapistSchedule({
 		from: weekStart,

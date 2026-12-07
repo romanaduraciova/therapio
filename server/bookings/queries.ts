@@ -4,7 +4,7 @@ import { parseDateKey } from '@/lib/datetime';
 import { type AvailabilityQuery } from '@/modules/booking/schema';
 import { withEffectiveStatus } from '@/modules/booking/status';
 import { bookingTags } from '@/modules/booking/tags';
-import { getCurrentUser } from '@/server/session';
+import { getCurrentUser, requireRole } from '@/server/session';
 import { cacheLife, cacheTag } from 'next/cache';
 import { connection } from 'next/server';
 
@@ -59,7 +59,8 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 					startsAt: true,
 					endsAt: true,
 					status: true,
-					format: true
+					format: true,
+					videoUrl: true
 				},
 				with: {
 					client: { columns: { id: true, name: true } },
@@ -70,6 +71,31 @@ const getAvailabilityWithBookings = async (from: Date, to: Date) => {
 		},
 		orderBy: (block, { asc }) => [asc(block.startsAt)]
 	});
+};
+
+const findPendingBookings = async () => {
+	'use cache';
+	cacheTag(bookingTags.bookings);
+	cacheLife('max');
+
+	return await db.query.booking.findMany({
+		where: (booking, { eq }) => eq(booking.status, 'pending'),
+		columns: { id: true, startsAt: true, format: true },
+		with: {
+			client: { columns: { id: true, name: true } },
+			bookingType: { columns: { name: true } }
+		},
+		orderBy: (booking, { asc }) => [asc(booking.startsAt)]
+	});
+};
+
+export const getPendingBookings = async () => {
+	await requireRole('therapist');
+	const bookings = await findPendingBookings();
+	const now = new Date();
+
+	// pending bookings whose start has passed count as cancelled, so hide them
+	return bookings.filter(booking => booking.startsAt > now);
 };
 
 const getClientBookings = async (clientId: string) => {
@@ -111,9 +137,7 @@ export const getTherapistSchedule = async ({ from, to }: AvailabilityQuery) => {
 	return blocks.map(block => ({
 		...block,
 		hasBookings: block.bookings.length > 0,
-		bookings: block.bookings
-			.filter(row => row.status !== 'cancelled')
-			.map(row => withEffectiveStatus(row, now))
+		bookings: block.bookings.map(row => withEffectiveStatus(row, now))
 	}));
 };
 

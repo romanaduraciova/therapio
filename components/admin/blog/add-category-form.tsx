@@ -26,7 +26,7 @@ export const AddCategoryForm = () => {
 
 		if (result.ok) {
 			toast.success('Category added');
-			form.reset();
+			form.reset(undefined, { keepFieldsRef: true });
 			return;
 		}
 
