@@ -2,6 +2,7 @@ import 'server-only';
 import { db } from '@/db';
 import { category, post } from '@/db/schema';
 import { blogTags } from '@/modules/blog/tags';
+import { requireRole } from '@/server/session';
 import { and, eq, inArray } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
 
@@ -59,7 +60,7 @@ export const getPublishedPostBySlug = async (slug: string) => {
 	});
 };
 
-export const getAllPosts = async () => {
+const findAllPosts = async () => {
 	'use cache';
 	cacheTag(blogTags.posts, blogTags.categories);
 	cacheLife('max');
@@ -81,9 +82,14 @@ export const getAllPosts = async () => {
 	});
 };
 
+export const getAllPosts = async () => {
+	await requireRole('therapist');
+	return await findAllPosts();
+};
+
 export type AdminPosts = Awaited<ReturnType<typeof getAllPosts>>;
 
-export const getPostById = async (id: string) => {
+const findPostById = async (id: string) => {
 	'use cache';
 	cacheTag(blogTags.posts, blogTags.categories);
 	cacheLife('max');
@@ -101,6 +107,11 @@ export const getPostById = async (id: string) => {
 		},
 		with: { category: { columns: { name: true, slug: true } } }
 	});
+};
+
+export const getPostById = async (id: string) => {
+	await requireRole('therapist');
+	return await findPostById(id);
 };
 
 export const getCategories = async () => {
