@@ -16,7 +16,6 @@ import {
 import { savePaymentSettingsAction } from '@/server/settings/actions';
 import type { PaymentSettings } from '@/server/settings/queries';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Copy } from 'lucide-react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -166,11 +165,6 @@ export const PaymentSettingsForm = ({
 								}
 								placeholder="[Amount]"
 							/>
-							<PreviewRow
-								label="Variable symbol"
-								value=""
-								placeholder="[Variable symbol]"
-							/>
 						</dl>
 						<div className="flex shrink-0 flex-col items-center gap-3">
 							<PaymentQrCode
@@ -178,10 +172,6 @@ export const PaymentSettingsForm = ({
 								amountCzk={sampleAmountCzk}
 								recipientName={accountHolder}
 							/>
-							<Button type="button" variant="outline" size="sm" disabled>
-								<Copy data-icon="inline-start" />
-								Copy IBAN
-							</Button>
 						</div>
 					</CardContent>
 				</Card>
