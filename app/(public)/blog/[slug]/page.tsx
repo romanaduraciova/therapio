@@ -1,3 +1,4 @@
+import { Markdown } from '@/components/blog/markdown';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -46,13 +47,13 @@ const BlogPost = async ({
 			<h1 className="font-heading text-3xl font-bold md:text-4xl">
 				{post.title}
 			</h1>
-			<p className="leading-relaxed whitespace-pre-line">{post.content}</p>
+			<Markdown content={post.content} />
 		</article>
 	);
 };
 
 const BlogPostPage = ({ params }: PageProps<'/blog/[slug]'>) => (
-	<div className="flex max-w-3xl flex-col gap-6 py-8">
+	<div className="flex flex-col gap-6 py-8">
 		<Button
 			variant="link"
 			className="self-start px-0"

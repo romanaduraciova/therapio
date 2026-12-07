@@ -1,6 +1,7 @@
 import 'server-only';
 import { db } from '@/db';
 import { category, post } from '@/db/schema';
+import { toPlainText } from '@/modules/blog/markdown';
 import { blogTags } from '@/modules/blog/tags';
 import { and, eq, inArray } from 'drizzle-orm';
 import { cacheLife, cacheTag } from 'next/cache';
@@ -28,7 +29,7 @@ export const getPublishedPosts = async ({
 	cacheTag(blogTags.posts, blogTags.categories);
 	cacheLife('max');
 
-	return await db.query.post.findMany({
+	const posts = await db.query.post.findMany({
 		where: publishedPostsWhere(categorySlug),
 		columns: { slug: true, title: true, content: true, publishedAt: true },
 		with: { category: { columns: { name: true, slug: true } } },
@@ -36,6 +37,11 @@ export const getPublishedPosts = async ({
 		limit,
 		offset
 	});
+
+	return posts.map(({ content, ...post }) => ({
+		...post,
+		excerpt: toPlainText(content).slice(0, 300)
+	}));
 };
 
 export const countPublishedPosts = async (categorySlug?: string) => {

@@ -90,7 +90,7 @@ const BlogPosts = async ({
 										{post.title}
 									</CardTitle>
 									<CardDescription className="line-clamp-3">
-										{post.content}
+										{post.excerpt}
 									</CardDescription>
 								</CardHeader>
 							</Card>
