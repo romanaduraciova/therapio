@@ -7,31 +7,31 @@ type SeedBookingType = {
 
 export const seedBookingTypes: SeedBookingType[] = [
 	{
-		name: 'Intro Consultation',
+		name: 'Úvodní konzultace',
 		durationMin: 30,
 		priceCzk: 600,
 		active: true
 	},
 	{
-		name: 'Individual Therapy',
+		name: 'Individuální terapie',
 		durationMin: 50,
 		priceCzk: 1200,
 		active: true
 	},
 	{
-		name: 'Couples Therapy',
+		name: 'Párová terapie',
 		durationMin: 75,
 		priceCzk: 1800,
 		active: true
 	},
 	{
-		name: 'Extended Individual Session',
+		name: 'Prodloužené individuální sezení',
 		durationMin: 80,
 		priceCzk: 1800,
 		active: false
 	},
 	{
-		name: 'Group Workshop',
+		name: 'Skupinový workshop',
 		durationMin: 120,
 		priceCzk: 900,
 		active: false

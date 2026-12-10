@@ -24,48 +24,48 @@ type SeedClient = {
 
 export const seedClients: SeedClient[] = [
 	{
-		name: 'Anna Novaková',
+		name: 'Anna Nováková',
 		email: 'anna.novakova@example.com',
 		phone: '+420 601 234 567',
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: -84,
 				hour: 10,
 				format: 'online',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -70,
 				hour: 10,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -56,
 				hour: 10,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -42,
 				hour: 10,
 				format: 'online',
 				status: 'cancelled'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -28,
 				hour: 10,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 7,
 				hour: 10,
 				format: 'in_person',
@@ -75,15 +75,15 @@ export const seedClients: SeedClient[] = [
 		notes: [
 			{
 				daysAgo: 84,
-				text: 'Intro call. Comes in with work-related anxiety and trouble sleeping. Agreed on fortnightly sessions.'
+				text: 'Úvodní konzultace. Přichází s úzkostí související s prací a s potížemi se spánkem. Domluvily jsme se na sezeních jednou za 14 dní.'
 			},
 			{
 				daysAgo: 56,
-				text: 'Started a worry journal. Reports fewer sleepless nights.'
+				text: 'Začala si psát deník starostí. Uvádí méně probdělých nocí.'
 			},
 			{
 				daysAgo: 28,
-				text: 'Noticeable progress. Wants to work on setting boundaries with her manager next.'
+				text: 'Výrazný pokrok. Příště chce pracovat na stanovování hranic vůči svému nadřízenému.'
 			}
 		]
 	},
@@ -94,28 +94,28 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -35,
 				hour: 16,
 				format: 'online',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -21,
 				hour: 16,
 				format: 'online',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 3,
 				hour: 16,
 				format: 'online',
 				status: 'pending'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 10,
 				hour: 16,
 				format: 'online',
@@ -125,7 +125,7 @@ export const seedClients: SeedClient[] = [
 		notes: [
 			{
 				daysAgo: 35,
-				text: 'Burnout after a long project. Prefers online sessions in the evening.'
+				text: 'Vyhoření po dlouhém projektu. Preferuje online sezení ve večerních hodinách.'
 			}
 		]
 	},
@@ -136,28 +136,28 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Couples Therapy',
+				type: 'Párová terapie',
 				daysFromNow: -49,
 				hour: 17,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Couples Therapy',
+				type: 'Párová terapie',
 				daysFromNow: -35,
 				hour: 17,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Couples Therapy',
+				type: 'Párová terapie',
 				daysFromNow: -14,
 				hour: 17,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Couples Therapy',
+				type: 'Párová terapie',
 				daysFromNow: 14,
 				hour: 17,
 				format: 'in_person',
@@ -167,11 +167,11 @@ export const seedClients: SeedClient[] = [
 		notes: [
 			{
 				daysAgo: 49,
-				text: 'Couple struggling with communication since the birth of their second child.'
+				text: 'Pár má od narození druhého dítěte potíže v komunikaci.'
 			},
 			{
 				daysAgo: 14,
-				text: 'Practised active listening exercise. Both engaged well.'
+				text: 'Procvičovali jsme aktivní naslouchání. Oba se dobře zapojili.'
 			}
 		]
 	},
@@ -182,14 +182,14 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: -10,
 				hour: 9,
 				format: 'online',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 5,
 				hour: 9,
 				format: 'in_person',
@@ -205,7 +205,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: 2,
 				hour: 11,
 				format: 'online',
@@ -221,28 +221,28 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Extended Individual Session',
+				type: 'Prodloužené individuální sezení',
 				daysFromNow: -150,
 				hour: 13,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Extended Individual Session',
+				type: 'Prodloužené individuální sezení',
 				daysFromNow: -120,
 				hour: 13,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -90,
 				hour: 13,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 8,
 				hour: 9,
 				format: 'in_person',
@@ -252,11 +252,11 @@ export const seedClients: SeedClient[] = [
 		notes: [
 			{
 				daysAgo: 150,
-				text: 'Grieving the loss of his father. Longer sessions requested.'
+				text: 'Truchlí po ztrátě otce. Požádal o delší sezení.'
 			},
 			{
 				daysAgo: 90,
-				text: 'Feels ready to pause therapy. Door left open to return any time.'
+				text: 'Cítí se připraven terapii přerušit. Může se kdykoli vrátit.'
 			}
 		]
 	},
@@ -267,21 +267,21 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Group Workshop',
+				type: 'Skupinový workshop',
 				daysFromNow: -60,
 				hour: 18,
 				format: 'in_person',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -7,
 				hour: 15,
 				format: 'online',
 				status: 'cancelled'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 4,
 				hour: 15,
 				format: 'online',
@@ -297,7 +297,7 @@ export const seedClients: SeedClient[] = [
 		hasAccount: true,
 		bookings: [
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: 1,
 				hour: 13,
 				format: 'online',
@@ -313,14 +313,14 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: -3,
 				hour: 14,
 				format: 'online',
 				status: 'completed'
 			},
 			{
-				type: 'Individual Therapy',
+				type: 'Individuální terapie',
 				daysFromNow: 11,
 				hour: 14,
 				format: 'online',
@@ -330,7 +330,7 @@ export const seedClients: SeedClient[] = [
 		notes: [
 			{
 				daysAgo: 3,
-				text: 'Panic attacks on public transport. Introduced breathing techniques.'
+				text: 'Panické ataky v MHD. Představila jsem jí dýchací techniky.'
 			}
 		]
 	},
@@ -341,14 +341,14 @@ export const seedClients: SeedClient[] = [
 		hasAccount: false,
 		bookings: [
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: -18,
 				hour: 12,
 				format: 'online',
 				status: 'cancelled'
 			},
 			{
-				type: 'Intro Consultation',
+				type: 'Úvodní konzultace',
 				daysFromNow: 0,
 				hour: 14,
 				format: 'online',
