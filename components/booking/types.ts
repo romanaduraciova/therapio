@@ -7,12 +7,12 @@ export type BookingTypeOption = Awaited<
 >[number];
 
 export const bookingFormSchema = createBookingSchema.extend({
-	typeId: z.uuid('Choose a session type'),
-	startsAt: z.date('Choose a date and time')
+	typeId: z.uuid('Vyberte typ sezení'),
+	startsAt: z.date('Vyberte datum a čas')
 });
 export type BookingFormValues = z.infer<typeof bookingFormSchema>;
 
 export const formatLabels: Record<BookingFormValues['format'], string> = {
-	in_person: 'In person',
+	in_person: 'Osobně',
 	online: 'Online'
 };

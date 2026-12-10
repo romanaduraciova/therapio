@@ -10,11 +10,11 @@ import { z } from 'zod';
 
 export const monthKeySchema = z
 	.string()
-	.regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Expected month in YYYY-MM format');
+	.regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Měsíc musí být ve formátu RRRR-MM');
 
 export const dateKeySchema = z
 	.string()
-	.regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected date in YYYY-MM-DD format');
+	.regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum musí být ve formátu RRRR-MM-DD');
 
 export const freeSlotsQuerySchema = z.object({
 	typeId: z.uuid(),
@@ -115,10 +115,13 @@ export const availabilityQuerySchema = z
 		from: dateKeySchema,
 		to: dateKeySchema
 	})
-	.refine(({ from, to }) => from < to, 'from must be before to')
+	.refine(
+		({ from, to }) => from < to,
+		'Začátek rozsahu musí být před jeho koncem'
+	)
 	.refine(
 		({ from, to }) => daysBetween(from, to) <= MAX_RANGE_DAYS,
-		`Range must be at most ${MAX_RANGE_DAYS} days`
+		`Rozsah může mít nejvýše ${MAX_RANGE_DAYS} dní`
 	);
 export type AvailabilityQuery = z.infer<typeof availabilityQuerySchema>;
 
@@ -131,18 +134,18 @@ export const blockRangeSchema = z
 		endsAt: z.date()
 	})
 	.refine(({ startsAt, endsAt }) => startsAt < endsAt, {
-		message: 'Block must end after it starts',
+		message: 'Blok musí končit až po svém začátku',
 		path: ['endsAt']
 	})
 	.refine(
 		({ startsAt, endsAt }) => isOnBlockGrid(startsAt) && isOnBlockGrid(endsAt),
-		`Block must start and end on a ${BLOCK_GRID_MIN}-minute boundary`
+		`Blok musí začínat i končit na násobku ${BLOCK_GRID_MIN} minut`
 	)
 	.refine(
 		({ startsAt, endsAt }) =>
 			endsAt.getTime() - startsAt.getTime() <= MAX_BLOCK_HOURS * 3_600_000,
 		{
-			message: `Block can be at most ${MAX_BLOCK_HOURS} hours long`,
+			message: `Blok může trvat nejvýše ${MAX_BLOCK_HOURS} hodin`,
 			path: ['endsAt']
 		}
 	)
@@ -151,7 +154,7 @@ export const blockRangeSchema = z
 			toDateKey(startsAt) === toDateKey(endsAt) &&
 			minutesSinceMidnight(startsAt) >= BLOCK_START_HOUR * 60 &&
 			minutesSinceMidnight(endsAt) <= BLOCK_END_HOUR * 60,
-		`Block must be within one day between ${BLOCK_START_HOUR}:00 and ${BLOCK_END_HOUR}:00`
+		`Blok musí být v rámci jednoho dne mezi ${BLOCK_START_HOUR}:00 a ${BLOCK_END_HOUR}:00`
 	);
 export type BlockRangeInput = z.infer<typeof blockRangeSchema>;
 
@@ -168,7 +171,7 @@ export type CreateBlockResult = BookingActionResult<{ blockId: string }>;
 
 export const timeKeySchema = z
 	.string()
-	.regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected time in HH:mm format');
+	.regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Čas musí být ve formátu HH:mm');
 
 const timeKeyToMinutes = (time: string) => {
 	const [hours, minutes] = time.split(':').map(Number);
@@ -182,7 +185,7 @@ export const blockFormSchema = z
 		endTime: timeKeySchema
 	})
 	.refine(({ startTime, endTime }) => startTime < endTime, {
-		message: 'Block must end after it starts',
+		message: 'Blok musí končit až po svém začátku',
 		path: ['endTime']
 	})
 	.refine(
@@ -190,7 +193,7 @@ export const blockFormSchema = z
 			timeKeyToMinutes(endTime) - timeKeyToMinutes(startTime) <=
 			MAX_BLOCK_HOURS * 60,
 		{
-			message: `Block can be at most ${MAX_BLOCK_HOURS} hours long`,
+			message: `Blok může trvat nejvýše ${MAX_BLOCK_HOURS} hodin`,
 			path: ['endTime']
 		}
 	);

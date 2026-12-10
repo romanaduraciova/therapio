@@ -49,11 +49,11 @@ export const CancelBookingButton = ({
 						/>
 					}
 				>
-					Cancel
+					Zrušit
 				</TooltipTrigger>
 				<TooltipContent>
-					You can cancel up to {CLIENT_CANCEL_DEADLINE_HOURS} hours before the
-					start
+					Rezervaci můžete zrušit nejpozději {CLIENT_CANCEL_DEADLINE_HOURS}{' '}
+					hodin před začátkem
 				</TooltipContent>
 			</Tooltip>
 		);
@@ -64,28 +64,28 @@ export const CancelBookingButton = ({
 
 		switch (code) {
 			case 'TOO_LATE_TO_CANCEL':
-				toast.error('It is too late to cancel this booking', {
-					description: `You can cancel up to ${CLIENT_CANCEL_DEADLINE_HOURS} hours before the start.`
+				toast.error('Na zrušení této rezervace je už pozdě', {
+					description: `Rezervaci můžete zrušit nejpozději ${CLIENT_CANCEL_DEADLINE_HOURS} hodin před začátkem.`
 				});
 				router.refresh();
 				break;
 			case 'INVALID_STATUS':
 			case 'BOOKING_NOT_FOUND':
-				toast.error('This booking can no longer be cancelled');
+				toast.error('Tuto rezervaci už nelze zrušit');
 				router.refresh();
 				break;
 			case 'UNAUTHORIZED':
-				toast.error('You are signed out', {
-					description: 'Please sign in again to cancel the booking.',
+				toast.error('Byli jste odhlášeni', {
+					description: 'Pro zrušení rezervace se prosím znovu přihlaste.',
 					action: {
-						label: 'Sign in',
+						label: 'Přihlásit se',
 						onClick: () => router.push('/prihlaseni?navrat=%2Fmoje-rezervace')
 					}
 				});
 				break;
 			default:
-				toast.error('Cancelling failed', {
-					description: 'Something went wrong. Please try again.'
+				toast.error('Zrušení se nezdařilo', {
+					description: 'Něco se pokazilo. Zkuste to prosím znovu.'
 				});
 		}
 	};
@@ -96,14 +96,14 @@ export const CancelBookingButton = ({
 			onOpenChange={nextOpen => !cancelBooking.isPending && setOpen(nextOpen)}
 		>
 			<DialogTrigger render={<Button variant="outline" />}>
-				Cancel
+				Zrušit
 			</DialogTrigger>
 			<DialogContent showCloseButton={false}>
 				<DialogHeader>
-					<DialogTitle>Cancel this booking?</DialogTitle>
+					<DialogTitle>Zrušit tuto rezervaci?</DialogTitle>
 					<DialogDescription>
-						This cannot be undone. You will need to book a new session if you
-						change your mind.
+						Tuto akci nelze vrátit zpět. Pokud si to rozmyslíte, budete si muset
+						rezervovat nové sezení.
 					</DialogDescription>
 				</DialogHeader>
 				<DialogFooter>
@@ -111,7 +111,7 @@ export const CancelBookingButton = ({
 						render={<Button variant="outline" />}
 						disabled={cancelBooking.isPending}
 					>
-						Keep booking
+						Ponechat rezervaci
 					</DialogClose>
 					<Button
 						variant="destructive"
@@ -120,7 +120,7 @@ export const CancelBookingButton = ({
 							cancelBooking.mutate(
 								{ bookingId },
 								{
-									onSuccess: () => toast.success('Booking cancelled'),
+									onSuccess: () => toast.success('Rezervace byla zrušena'),
 									onError,
 									onSettled: () => setOpen(false)
 								}
@@ -128,7 +128,7 @@ export const CancelBookingButton = ({
 						}
 					>
 						{cancelBooking.isPending && <Spinner />}
-						Cancel booking
+						Zrušit rezervaci
 					</Button>
 				</DialogFooter>
 			</DialogContent>

@@ -6,10 +6,10 @@ export const statusBadges: Record<
 	BookingStatus,
 	{ label: string; variant: ComponentProps<typeof Badge>['variant'] }
 > = {
-	pending: { label: 'Pending confirmation', variant: 'outline' },
-	confirmed: { label: 'Confirmed', variant: 'default' },
-	completed: { label: 'Completed', variant: 'secondary' },
-	cancelled: { label: 'Cancelled', variant: 'destructive' }
+	pending: { label: 'Čeká na potvrzení', variant: 'outline' },
+	confirmed: { label: 'Potvrzeno', variant: 'default' },
+	completed: { label: 'Proběhlo', variant: 'secondary' },
+	cancelled: { label: 'Zrušeno', variant: 'destructive' }
 };
 
 export const StatusBadge = ({ status }: { status: BookingStatus }) => (

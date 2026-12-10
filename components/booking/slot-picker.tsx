@@ -65,13 +65,13 @@ export const SlotPicker = ({
 				<FieldSet data-invalid={fieldState.invalid}>
 					<FieldLegend>
 						<h2 className="font-heading text-xl font-bold normal-case">
-							Date and time
+							Datum a čas
 						</h2>
 					</FieldLegend>
 					{showLeadTime && (
 						<FieldDescription>
-							Sessions can be booked at least {BOOKING_LEAD_TIME_HOURS} hours in
-							advance.
+							Sezení lze rezervovat nejméně {BOOKING_LEAD_TIME_HOURS} hodin
+							předem.
 						</FieldDescription>
 					)}
 
@@ -108,35 +108,35 @@ export const SlotPicker = ({
 
 								{slots.isError && (
 									<div className="flex flex-col items-start gap-3 border border-dashed p-4 text-sm">
-										<p>Free times could not be loaded.</p>
+										<p>Volné termíny se nepodařilo načíst.</p>
 										<Button
 											type="button"
 											variant="outline"
 											size="sm"
 											onClick={() => void slots.refetch()}
 										>
-											Try again
+											Zkusit znovu
 										</Button>
 									</div>
 								)}
 
 								{slots.isSuccess && freeDays.size === 0 && (
 									<div className="flex flex-col items-start gap-3 border border-dashed p-4 text-sm">
-										<p>No free times this month.</p>
+										<p>V tomto měsíci nejsou žádné volné termíny.</p>
 										<Button
 											type="button"
 											variant="outline"
 											size="sm"
 											onClick={() => setMonth(monthRange(toMonthKey(month)).to)}
 										>
-											Next month
+											Další měsíc
 										</Button>
 									</div>
 								)}
 
 								{slots.isSuccess && freeDays.size > 0 && !daySlots && (
 									<p className="text-muted-foreground text-sm">
-										Choose a highlighted day to see free times.
+										Vyberte zvýrazněný den a zobrazí se volné časy.
 									</p>
 								)}
 
@@ -148,7 +148,7 @@ export const SlotPicker = ({
 											</p>
 										</div>
 										<RadioGroup
-											aria-label={`Free times on ${formatDayLong(parseDateKey(day))}`}
+											aria-label={`Volné časy: ${formatDayLong(parseDateKey(day))}`}
 											name={field.name}
 											value={field.value?.toISOString() ?? null}
 											inputRef={field.ref}
@@ -164,7 +164,7 @@ export const SlotPicker = ({
 												>
 													{formatTime(slot.startsAt)}
 													{!slot.available && (
-														<span className="sr-only"> (taken)</span>
+														<span className="sr-only"> (obsazeno)</span>
 													)}
 												</RadioGroupItem>
 											))}
@@ -175,22 +175,22 @@ export const SlotPicker = ({
 								<ul className="text-muted-foreground flex flex-wrap gap-4 text-sm">
 									<li className="flex items-center gap-2">
 										<span className="bg-primary/10 size-4" />
-										Free
+										Volné
 									</li>
 									<li className="flex items-center gap-2">
 										<span className="bg-primary size-4" />
-										Selected
+										Vybrané
 									</li>
 									<li className="flex items-center gap-2">
 										<span className="bg-muted size-4 border" />
-										Taken
+										Obsazené
 									</li>
 								</ul>
 							</div>
 						</div>
 					) : (
 						<p className="text-muted-foreground border border-dashed p-4 text-sm">
-							Choose a session type to see free times.
+							Vyberte typ sezení a zobrazí se volné termíny.
 						</p>
 					)}
 

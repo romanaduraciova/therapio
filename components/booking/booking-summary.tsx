@@ -22,10 +22,10 @@ export const BookingSummary = ({ bookingTypes }: BookingSummaryProps) => {
 
 	const bookingType = bookingTypes.find(type => type.id === typeId);
 	const rows = [
-		['Session type', bookingType?.name ?? '—'],
-		['Format', formatLabels[format]],
-		['Date and time', startsAt ? formatDateTime(startsAt) : '—'],
-		['Duration', bookingType ? `${bookingType.durationMin} min` : '—']
+		['Typ sezení', bookingType?.name ?? '—'],
+		['Forma', formatLabels[format]],
+		['Datum a čas', startsAt ? formatDateTime(startsAt) : '—'],
+		['Délka', bookingType ? `${bookingType.durationMin} min` : '—']
 	] as const;
 
 	return (
@@ -34,7 +34,7 @@ export const BookingSummary = ({ bookingTypes }: BookingSummaryProps) => {
 			className="bg-card flex flex-col gap-4 border p-6"
 		>
 			<h2 id="booking-summary-title" className="font-heading text-xl font-bold">
-				Your booking
+				Vaše rezervace
 			</h2>
 			<dl className="flex flex-col text-sm">
 				{rows.map(([label, value]) => (
@@ -47,7 +47,7 @@ export const BookingSummary = ({ bookingTypes }: BookingSummaryProps) => {
 					</div>
 				))}
 				<div className="flex items-baseline justify-between gap-4 pt-3">
-					<dt className="font-semibold">Price</dt>
+					<dt className="font-semibold">Cena</dt>
 					<dd className="text-lg font-bold">
 						{bookingType ? formatCzk(bookingType.priceCzk) : '—'}
 					</dd>

@@ -34,39 +34,39 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 
 		switch (code) {
 			case 'SLOT_UNAVAILABLE':
-				toast.error('This time is no longer available', {
-					description: 'Someone was faster. Please choose another time.'
+				toast.error('Tento termín už není volný', {
+					description: 'Někdo byl rychlejší. Vyberte si prosím jiný termín.'
 				});
 				form.resetField('startsAt');
 				break;
 			case 'SESSION_TYPE_NOT_FOUND':
-				toast.error('This session type is no longer available', {
-					description: 'Please choose another session type.'
+				toast.error('Tento typ sezení už není dostupný', {
+					description: 'Vyberte si prosím jiný typ sezení.'
 				});
 				form.resetField('typeId');
 				form.resetField('startsAt');
 				router.refresh();
 				break;
 			case 'TRY_AGAIN':
-				toast.error('The booking system is busy right now', {
-					action: { label: 'Try again', onClick: () => onSubmit(values) }
+				toast.error('Rezervační systém je právě vytížený', {
+					action: { label: 'Zkusit znovu', onClick: () => onSubmit(values) }
 				});
 				break;
 			case 'UNAUTHORIZED':
-				toast.error('You are signed out', {
-					description: 'Please sign in again to book a session.',
+				toast.error('Byli jste odhlášeni', {
+					description: 'Pro rezervaci sezení se prosím znovu přihlaste.',
 					action: {
-						label: 'Sign in',
+						label: 'Přihlásit se',
 						onClick: () => router.push('/prihlaseni?navrat=%2Frezervace')
 					}
 				});
 				break;
 			case 'FORBIDDEN':
-				toast.error('Only clients can book sessions');
+				toast.error('Sezení si mohou rezervovat pouze klienti');
 				break;
 			default:
-				toast.error('Booking failed', {
-					description: 'Something went wrong. Please try again.'
+				toast.error('Rezervace se nezdařila', {
+					description: 'Něco se pokazilo. Zkuste to prosím znovu.'
 				});
 		}
 	};
@@ -74,8 +74,8 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 	const onSubmit = (values: BookingFormValues) =>
 		createBooking.mutate(values, {
 			onSuccess: () => {
-				toast.success('Booking requested, awaiting confirmation', {
-					description: 'Your therapist will confirm the booking soon.'
+				toast.success('Rezervace odeslána, čeká na potvrzení', {
+					description: 'Terapeutka vám rezervaci brzy potvrdí.'
 				});
 				router.push('/moje-rezervace');
 			},
@@ -102,12 +102,11 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 						disabled={createBooking.isPending || createBooking.isSuccess}
 					>
 						{createBooking.isPending && <Spinner />}
-						Book session
+						Rezervovat sezení
 					</Button>
 					<p className="text-muted-foreground text-sm">
-						Your booking stays pending until the therapist confirms it. You can
-						cancel it up to {CLIENT_CANCEL_DEADLINE_HOURS} hours before the
-						session.
+						Rezervace čeká na potvrzení terapeutkou. Zrušit ji můžete nejpozději{' '}
+						{CLIENT_CANCEL_DEADLINE_HOURS} hodin před začátkem sezení.
 					</p>
 				</div>
 			</form>

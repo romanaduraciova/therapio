@@ -16,13 +16,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'My bookings' };
+export const metadata: Metadata = { title: 'Moje rezervace' };
 
 const statusBadges: Record<Status, { label: string; className: string }> = {
-	pending: { label: 'Pending confirmation', className: 'text-warning' },
-	confirmed: { label: 'Confirmed', className: 'text-success' },
-	completed: { label: 'Completed', className: 'text-primary' },
-	cancelled: { label: 'Cancelled', className: 'text-destructive' }
+	pending: { label: 'Čeká na potvrzení', className: 'text-warning' },
+	confirmed: { label: 'Potvrzeno', className: 'text-success' },
+	completed: { label: 'Proběhlo', className: 'text-primary' },
+	cancelled: { label: 'Zrušeno', className: 'text-destructive' }
 };
 
 const BookingList = async ({
@@ -47,14 +47,14 @@ const BookingList = async ({
 
 	return (
 		<>
-			<nav aria-label="Booking period" className="flex flex-wrap gap-2">
+			<nav aria-label="Období rezervací" className="flex flex-wrap gap-2">
 				<Button
 					size="sm"
 					variant={showPast ? 'outline' : 'default'}
 					nativeButton={false}
 					render={<Link href="/moje-rezervace" />}
 				>
-					Upcoming
+					Nadcházející
 				</Button>
 				<Button
 					size="sm"
@@ -62,13 +62,15 @@ const BookingList = async ({
 					nativeButton={false}
 					render={<Link href="/moje-rezervace?obdobi=minule" />}
 				>
-					Past
+					Minulé
 				</Button>
 			</nav>
 
 			{shown.length === 0 ? (
 				<p className="text-muted-foreground border border-dashed px-4 py-12 text-center">
-					{showPast ? 'No past bookings.' : 'No upcoming bookings.'}
+					{showPast
+						? 'Nemáte žádné minulé rezervace.'
+						: 'Nemáte žádné nadcházející rezervace.'}
 				</p>
 			) : (
 				<ul className="flex flex-col gap-4">
@@ -128,28 +130,26 @@ const BookingList = async ({
 											render={<Link href={booking.videoUrl} target="_blank" />}
 										>
 											<VideoIcon data-icon="inline-start" />
-											Join video call
+											Připojit se k videohovoru
 										</Button>
 									)}
 
 								{!showPast && payment && booking.priceCzk > 0 && (
 									<details className="border-t pt-4">
 										<summary className="cursor-pointer text-sm font-semibold">
-											Payment details
+											Platební údaje
 										</summary>
 										<div className="flex flex-col gap-4 pt-4 sm:flex-row sm:items-start sm:justify-between">
 											<dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-												<dt className="text-muted-foreground">
-													Account holder
-												</dt>
+												<dt className="text-muted-foreground">Majitel účtu</dt>
 												<dd>{payment.accountHolder}</dd>
-												<dt className="text-muted-foreground">Bank</dt>
+												<dt className="text-muted-foreground">Banka</dt>
 												<dd>{payment.bankName}</dd>
 												<dt className="text-muted-foreground">IBAN</dt>
 												<dd className="font-mono">
 													{formatIban(payment.iban)}
 												</dd>
-												<dt className="text-muted-foreground">Amount</dt>
+												<dt className="text-muted-foreground">Částka</dt>
 												<dd>{formatCzk(booking.priceCzk)}</dd>
 											</dl>
 											<PaymentQrCode
@@ -173,10 +173,10 @@ const BookingList = async ({
 const BookingsPage = ({ searchParams }: PageProps<'/moje-rezervace'>) => (
 	<div className="flex flex-col gap-6 py-8">
 		<div className="flex flex-wrap items-center justify-between gap-4">
-			<h1 className="font-heading text-4xl font-bold">My bookings</h1>
+			<h1 className="font-heading text-4xl font-bold">Moje rezervace</h1>
 			<Button nativeButton={false} render={<Link href="/rezervace" />}>
 				<PlusIcon />
-				New booking
+				Nová rezervace
 			</Button>
 		</div>
 		<Suspense

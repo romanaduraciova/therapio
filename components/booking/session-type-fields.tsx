@@ -36,7 +36,7 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 					<FieldSet data-invalid={fieldState.invalid}>
 						<FieldLegend>
 							<h2 className="font-heading text-xl font-bold normal-case">
-								Session type
+								Typ sezení
 							</h2>
 						</FieldLegend>
 						<RadioGroup
@@ -81,7 +81,7 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 					<FieldSet>
 						<FieldLegend>
 							<h2 className="font-heading text-xl font-bold normal-case">
-								Format
+								Forma
 							</h2>
 						</FieldLegend>
 						<RadioGroup
@@ -99,7 +99,7 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 						</RadioGroup>
 						{field.value === 'online' && (
 							<FieldDescription>
-								You will get the video call link after confirmation.
+								Odkaz na videohovor dostanete po potvrzení rezervace.
 							</FieldDescription>
 						)}
 					</FieldSet>
