@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { type Status } from '@/db/schema/booking';
 import { formatDate, formatDateTime } from '@/lib/datetime';
+import { formatCzk } from '@/lib/format';
 import { CLIENT_CANCEL_DEADLINE_HOURS } from '@/modules/booking/constants';
 import { formatIban } from '@/modules/settings/iban';
 import { getMyBookings } from '@/server/bookings/queries';
@@ -101,7 +102,9 @@ const BookingList = async ({
 									</div>
 									<div className="flex flex-wrap items-center gap-6">
 										<Badge className={status.className}>{status.label}</Badge>
-										<p className="text-lg font-bold">{booking.priceCzk} CZK</p>
+										<p className="text-lg font-bold">
+											{formatCzk(booking.priceCzk)}
+										</p>
 										{!showPast && (
 											<CancelBookingButton
 												bookingId={booking.id}
@@ -147,7 +150,7 @@ const BookingList = async ({
 													{formatIban(payment.iban)}
 												</dd>
 												<dt className="text-muted-foreground">Amount</dt>
-												<dd>{booking.priceCzk} CZK</dd>
+												<dd>{formatCzk(booking.priceCzk)}</dd>
 											</dl>
 											<PaymentQrCode
 												iban={payment.iban}

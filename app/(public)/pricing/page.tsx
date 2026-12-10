@@ -7,6 +7,7 @@ import {
 	TableHeader,
 	TableRow
 } from '@/components/ui/table';
+import { formatCzk } from '@/lib/format';
 import { getActiveBookingTypes } from '@/server/bookings/queries';
 import { Info } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -40,7 +41,7 @@ const PricingPage = async () => {
 								</TableCell>
 								<TableCell className="py-5">{type.durationMin} min</TableCell>
 								<TableCell className="py-5 text-right font-semibold">
-									{type.priceCzk} CZK
+									{formatCzk(type.priceCzk)}
 								</TableCell>
 							</TableRow>
 						))}

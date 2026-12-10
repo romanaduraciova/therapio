@@ -18,6 +18,7 @@ import {
 	dateKeySchema
 } from '@/modules/booking/schema';
 import { format } from 'date-fns';
+import { cs } from 'date-fns/locale';
 
 export const CALENDAR_START_HOUR = BLOCK_START_HOUR;
 export const CALENDAR_END_HOUR = BLOCK_END_HOUR;
@@ -78,17 +79,20 @@ export const formatWeekLabel = (weekStart: string) => {
 	const last = toZoned(parseDateKey(addDaysToKey(weekStart, 6)));
 
 	if (first.getFullYear() !== last.getFullYear()) {
-		return `${format(first, 'd MMM yyyy')} – ${format(last, 'd MMM yyyy')}`;
+		return `${format(first, 'd. M. yyyy')} – ${format(last, 'd. M. yyyy')}`;
 	}
 
 	if (first.getMonth() !== last.getMonth()) {
-		return `${format(first, 'd MMM')} – ${format(last, 'd MMM yyyy')}`;
+		return `${format(first, 'd. M.')} – ${format(last, 'd. M. yyyy')}`;
 	}
 
-	return `${format(first, 'd')} – ${format(last, 'd MMM yyyy')}`;
+	return `${format(first, 'd.')}–${format(last, 'd. M. yyyy')}`;
 };
 
 export const formatDayHeader = (dateKey: string) => {
 	const date = toZoned(parseDateKey(dateKey));
-	return { weekday: format(date, 'EEE'), day: format(date, 'd') };
+	return {
+		weekday: format(date, 'EEEEEE', { locale: cs }),
+		day: format(date, 'd')
+	};
 };

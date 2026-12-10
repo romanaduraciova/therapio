@@ -42,12 +42,12 @@ const timeFormatter = new Intl.DateTimeFormat('cs-CZ', {
 
 export const formatTime = (date: Date) => timeFormatter.format(date);
 
-const weekdayLongFormatter = new Intl.DateTimeFormat('en-GB', {
+const weekdayLongFormatter = new Intl.DateTimeFormat('cs-CZ', {
 	weekday: 'long',
 	timeZone: APP_TIME_ZONE
 });
 
-const weekdayShortFormatter = new Intl.DateTimeFormat('en-GB', {
+const weekdayShortFormatter = new Intl.DateTimeFormat('cs-CZ', {
 	weekday: 'short',
 	timeZone: APP_TIME_ZONE
 });

@@ -6,6 +6,7 @@ import {
 	formatLabels
 } from '@/components/booking/types';
 import { formatDateTime } from '@/lib/datetime';
+import { formatCzk } from '@/lib/format';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 type BookingSummaryProps = {
@@ -48,7 +49,7 @@ export const BookingSummary = ({ bookingTypes }: BookingSummaryProps) => {
 				<div className="flex items-baseline justify-between gap-4 pt-3">
 					<dt className="font-semibold">Price</dt>
 					<dd className="text-lg font-bold">
-						{bookingType ? `${bookingType.priceCzk} CZK` : '—'}
+						{bookingType ? formatCzk(bookingType.priceCzk) : '—'}
 					</dd>
 				</div>
 			</dl>

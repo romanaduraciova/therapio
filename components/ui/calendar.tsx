@@ -14,6 +14,7 @@ import {
 	type DayButton,
 	type Locale
 } from 'react-day-picker';
+import { cs } from 'react-day-picker/locale';
 
 function Calendar({
 	className,
@@ -21,7 +22,7 @@ function Calendar({
 	showOutsideDays = true,
 	captionLayout = 'label',
 	buttonVariant = 'ghost',
-	locale,
+	locale = cs,
 	formatters,
 	components,
 	...props

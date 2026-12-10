@@ -22,13 +22,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	title: { template: '%s | Therapio', default: 'Therapio' },
-	description: 'A therapist booking system.'
+	description: 'Rezervace terapeutických sezení.'
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
 	return (
 		<html
-			lang="en"
+			lang="cs"
 			suppressHydrationWarning
 			className={cn(
 				'h-full',

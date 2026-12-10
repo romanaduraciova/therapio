@@ -16,6 +16,7 @@ import {
 	FieldTitle
 } from '@/components/ui/field';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { formatCzk } from '@/lib/format';
 import { format as formats } from '@/modules/booking/constants';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -61,7 +62,9 @@ export const SessionTypeFields = ({ bookingTypes }: SessionTypeFieldsProps) => {
 												{type.durationMin} min
 											</FieldDescription>
 										</FieldContent>
-										<span className="font-bold">{type.priceCzk} CZK</span>
+										<span className="font-bold">
+											{formatCzk(type.priceCzk)}
+										</span>
 									</Field>
 								</FieldLabel>
 							))}
