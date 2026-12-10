@@ -31,18 +31,18 @@ export const DeleteNoteDialog = ({ noteId }: DeleteNoteDialogProps) => {
 			const result = await deleteClientNoteAction({ noteId });
 
 			if (result.ok) {
-				toast.success('Note deleted');
+				toast.success('Poznámka byla smazána');
 				setOpen(false);
 				return;
 			}
 
 			if (result.error === 'NOTE_NOT_FOUND') {
-				toast.error('This note no longer exists.');
+				toast.error('Tato poznámka už neexistuje.');
 				setOpen(false);
 				return;
 			}
 
-			toast.error('Could not delete the note. Please try again.');
+			toast.error('Poznámku se nepodařilo smazat. Zkuste to prosím znovu.');
 		});
 
 	return (
@@ -58,20 +58,20 @@ export const DeleteNoteDialog = ({ noteId }: DeleteNoteDialogProps) => {
 				render={
 					<Button variant="destructive" size="sm">
 						<Trash2 data-icon="inline-start" />
-						Delete
+						Smazat
 					</Button>
 				}
 			/>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Delete note?</AlertDialogTitle>
+					<AlertDialogTitle>Smazat poznámku?</AlertDialogTitle>
 					<AlertDialogDescription>
-						This note will be deleted permanently. This cannot be undone.
+						Poznámka bude trvale smazána. Tuto akci nelze vrátit zpět.
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel size="sm" disabled={isDeleting}>
-						Cancel
+						Zrušit
 					</AlertDialogCancel>
 					<AlertDialogAction
 						size="sm"
@@ -80,7 +80,7 @@ export const DeleteNoteDialog = ({ noteId }: DeleteNoteDialogProps) => {
 						onClick={handleDelete}
 					>
 						{isDeleting && <Spinner />}
-						Delete
+						Smazat
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

@@ -25,11 +25,11 @@ export const PublishSwitch = ({ postId, published }: PublishSwitchProps) => {
 			});
 
 			if (!result.ok) {
-				toast.error('Could not update the post. Please try again.');
+				toast.error('Článek se nepodařilo upravit. Zkuste to prosím znovu.');
 				return;
 			}
 
-			toast.success(checked ? 'Post published' : 'Post unpublished');
+			toast.success(checked ? 'Článek byl zveřejněn' : 'Článek byl skryt');
 		});
 
 	return (
@@ -37,7 +37,7 @@ export const PublishSwitch = ({ postId, published }: PublishSwitchProps) => {
 			checked={optimisticPublished}
 			onCheckedChange={onCheckedChange}
 			disabled={isPending}
-			aria-label="Public"
+			aria-label="Veřejný"
 		/>
 	);
 };

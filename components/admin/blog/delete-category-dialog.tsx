@@ -37,18 +37,18 @@ export const DeleteCategoryDialog = ({
 			const result = await deleteCategoryAction({ categoryId });
 
 			if (result.ok) {
-				toast.success('Category deleted');
+				toast.success('Kategorie byla smazána');
 				setOpen(false);
 				return;
 			}
 
 			if (result.error === 'CATEGORY_NOT_FOUND') {
-				toast.error('This category no longer exists.');
+				toast.error('Tato kategorie už neexistuje.');
 				setOpen(false);
 				return;
 			}
 
-			toast.error('Could not delete the category. Please try again.');
+			toast.error('Kategorii se nepodařilo smazat. Zkuste to prosím znovu.');
 		});
 
 	return (
@@ -62,7 +62,7 @@ export const DeleteCategoryDialog = ({
 		>
 			<AlertDialogTrigger
 				render={
-					<Button variant="destructive" size="icon-sm" aria-label="Delete">
+					<Button variant="destructive" size="icon-sm" aria-label="Smazat">
 						<Trash2 />
 					</Button>
 				}
@@ -71,15 +71,15 @@ export const DeleteCategoryDialog = ({
 				<AlertDialogOverlay forceRender />
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Delete category?</AlertDialogTitle>
+						<AlertDialogTitle>Smazat kategorii?</AlertDialogTitle>
 						<AlertDialogDescription>
-							<strong>{name}</strong> will be deleted permanently. Its posts
-							will stay, but without a category. This cannot be undone.
+							<strong>{name}</strong> bude trvale smazána. Její články zůstanou,
+							ale bez kategorie. Tuto akci nelze vrátit zpět.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel size="sm" disabled={isDeleting}>
-							Cancel
+							Zrušit
 						</AlertDialogCancel>
 						<AlertDialogAction
 							size="sm"
@@ -88,7 +88,7 @@ export const DeleteCategoryDialog = ({
 							onClick={handleDelete}
 						>
 							{isDeleting && <Spinner />}
-							Delete
+							Smazat
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

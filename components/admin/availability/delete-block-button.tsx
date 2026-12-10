@@ -30,7 +30,7 @@ export const DeleteBlockButton = ({
 				return;
 			}
 
-			toast.success('Block deleted');
+			toast.success('Blok byl smazán');
 			onDeleted();
 		});
 
@@ -43,7 +43,7 @@ export const DeleteBlockButton = ({
 			onClick={onClick}
 		>
 			{isPending ? <Spinner /> : <Trash2 />}
-			Delete
+			Smazat
 		</Button>
 	);
 };

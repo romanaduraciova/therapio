@@ -68,12 +68,14 @@ export const PaymentSettingsForm = ({
 		const result = await savePaymentSettingsAction(values);
 
 		if (!result.ok) {
-			toast.error('Could not save the payment details. Please try again.');
+			toast.error(
+				'Platební údaje se nepodařilo uložit. Zkuste to prosím znovu.'
+			);
 			return;
 		}
 
 		form.reset({ ...values, iban: formatIban(values.iban) });
-		toast.success('Payment details saved');
+		toast.success('Platební údaje byly uloženy');
 	};
 
 	return (
@@ -83,7 +85,7 @@ export const PaymentSettingsForm = ({
 				aria-labelledby="payment-details"
 			>
 				<h2 id="payment-details" className="font-heading text-2xl font-bold">
-					Payment details
+					Platební údaje
 				</h2>
 				<Card>
 					<CardContent>
@@ -93,7 +95,7 @@ export const PaymentSettingsForm = ({
 								onSubmit={form.handleSubmit(onSubmit)}
 								className="flex flex-col gap-6"
 							>
-								<FormField name="accountHolder" label="Account holder">
+								<FormField name="accountHolder" label="Majitel účtu">
 									<Input
 										id="accountHolder"
 										autoComplete="name"
@@ -101,7 +103,7 @@ export const PaymentSettingsForm = ({
 										{...form.register('accountHolder')}
 									/>
 								</FormField>
-								<FormField name="bankName" label="Bank name">
+								<FormField name="bankName" label="Název banky">
 									<Input
 										id="bankName"
 										autoComplete="off"
@@ -126,7 +128,7 @@ export const PaymentSettingsForm = ({
 									disabled={isSubmitting}
 								>
 									{isSubmitting && <Spinner />}
-									Save
+									Uložit
 								</Button>
 							</form>
 						</FormProvider>
@@ -135,23 +137,23 @@ export const PaymentSettingsForm = ({
 			</section>
 			<section className="flex flex-col gap-3" aria-labelledby="client-preview">
 				<h2 id="client-preview" className="font-heading text-2xl font-bold">
-					Client preview
+					Náhled pro klienta
 				</h2>
 				<Card>
 					<CardHeader>
-						<CardTitle>Payment by bank transfer</CardTitle>
+						<CardTitle>Platba bankovním převodem</CardTitle>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-6 sm:flex-row sm:items-start">
 						<dl className="min-w-0 flex-1">
 							<PreviewRow
-								label="Recipient"
+								label="Příjemce"
 								value={accountHolder.trim()}
-								placeholder="[Account holder]"
+								placeholder="[Majitel účtu]"
 							/>
 							<PreviewRow
-								label="Bank"
+								label="Banka"
 								value={bankName.trim()}
-								placeholder="[Bank name]"
+								placeholder="[Název banky]"
 							/>
 							<PreviewRow
 								label="IBAN"
@@ -159,11 +161,11 @@ export const PaymentSettingsForm = ({
 								placeholder="[IBAN]"
 							/>
 							<PreviewRow
-								label="Amount"
+								label="Částka"
 								value={
 									sampleAmountCzk === null ? '' : formatCzk(sampleAmountCzk)
 								}
-								placeholder="[Amount]"
+								placeholder="[Částka]"
 							/>
 						</dl>
 						<div className="flex shrink-0 flex-col items-center gap-3">

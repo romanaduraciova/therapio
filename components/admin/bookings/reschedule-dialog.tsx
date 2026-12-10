@@ -60,7 +60,7 @@ export const RescheduleDialog = ({
 			return;
 		}
 
-		toast.success('Booking rescheduled');
+		toast.success('Termín rezervace byl přesunut');
 		await queryClient.invalidateQueries({ queryKey: bookingKeys.freeSlotsAll });
 		onOpenChange(false);
 	};
@@ -76,9 +76,9 @@ export const RescheduleDialog = ({
 		>
 			<DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
 				<DialogHeader>
-					<DialogTitle>Reschedule booking</DialogTitle>
+					<DialogTitle>Přesunout termín rezervace</DialogTitle>
 					<DialogDescription>
-						{booking.bookingType.name} with {booking.client.name}, currently{' '}
+						{booking.bookingType.name} – {booking.client.name}, aktuálně{' '}
 						{formatDateTime(booking.startsAt)}.
 					</DialogDescription>
 				</DialogHeader>
@@ -94,11 +94,11 @@ export const RescheduleDialog = ({
 								render={<Button type="button" variant="outline" size="sm" />}
 								disabled={isSubmitting}
 							>
-								Back
+								Zpět
 							</DialogClose>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Reschedule
+								Přesunout
 							</Button>
 						</DialogFooter>
 					</form>

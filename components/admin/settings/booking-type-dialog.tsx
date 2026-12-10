@@ -70,7 +70,7 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 			: await createBookingTypeAction(values);
 
 		if (result.ok) {
-			toast.success(isEdit ? 'Session type saved' : 'Session type added');
+			toast.success(isEdit ? 'Typ sezení byl uložen' : 'Typ sezení byl přidán');
 			setOpen(false);
 			return;
 		}
@@ -78,15 +78,15 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 		switch (result.error) {
 			case 'NAME_TAKEN':
 				form.setError('name', {
-					message: 'A session type with this name already exists'
+					message: 'Typ sezení s tímto názvem už existuje'
 				});
 				return;
 			case 'BOOKING_TYPE_NOT_FOUND':
-				toast.error('This session type no longer exists.');
+				toast.error('Tento typ sezení už neexistuje.');
 				setOpen(false);
 				return;
 			default:
-				toast.error('Could not save the session type. Please try again.');
+				toast.error('Typ sezení se nepodařilo uložit. Zkuste to prosím znovu.');
 		}
 	};
 
@@ -102,12 +102,12 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 					isEdit ? (
 						<Button variant="outline" size="sm">
 							<Pencil data-icon="inline-start" />
-							Edit
+							Upravit
 						</Button>
 					) : (
 						<Button size="sm">
 							<Plus data-icon="inline-start" />
-							Add session type
+							Přidat typ sezení
 						</Button>
 					)
 				}
@@ -121,16 +121,16 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 					>
 						<AlertDialogHeader>
 							<AlertDialogTitle>
-								{isEdit ? 'Edit session type' : 'Add session type'}
+								{isEdit ? 'Upravit typ sezení' : 'Přidat typ sezení'}
 							</AlertDialogTitle>
 							{isEdit && (
 								<AlertDialogDescription className="flex items-center gap-2">
 									<Info className="size-4 shrink-0" />
-									A price change does not affect existing bookings.
+									Změna ceny neovlivní existující rezervace.
 								</AlertDialogDescription>
 							)}
 						</AlertDialogHeader>
-						<FormField name="name" id={nameId} label="Name">
+						<FormField name="name" id={nameId} label="Název">
 							<Input
 								id={nameId}
 								autoComplete="off"
@@ -139,11 +139,7 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 							/>
 						</FormField>
 						<div className="grid gap-6 sm:grid-cols-2">
-							<FormField
-								name="durationMin"
-								id={durationId}
-								label="Duration (min)"
-							>
+							<FormField name="durationMin" id={durationId} label="Délka (min)">
 								<Input
 									id={durationId}
 									type="number"
@@ -154,7 +150,7 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 									{...form.register('durationMin', { valueAsNumber: true })}
 								/>
 							</FormField>
-							<FormField name="priceCzk" id={priceId} label="Price (CZK)">
+							<FormField name="priceCzk" id={priceId} label="Cena (Kč)">
 								<Input
 									id={priceId}
 									type="number"
@@ -168,11 +164,11 @@ export const BookingTypeDialog = ({ bookingType }: BookingTypeDialogProps) => {
 						</div>
 						<AlertDialogFooter>
 							<AlertDialogCancel size="sm" disabled={isSubmitting}>
-								Cancel
+								Zrušit
 							</AlertDialogCancel>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Save
+								Uložit
 							</Button>
 						</AlertDialogFooter>
 					</form>

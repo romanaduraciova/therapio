@@ -20,7 +20,7 @@ export const PaymentQrCode = ({
 	if (!isValidIban(iban)) {
 		return (
 			<div className="text-muted-foreground flex aspect-square w-40 items-center justify-center border border-dashed p-4 text-center text-xs">
-				Enter a valid IBAN to see the QR code
+				Zadejte platný IBAN a zobrazí se QR kód
 			</div>
 		);
 	}
@@ -31,7 +31,7 @@ export const PaymentQrCode = ({
 				value={buildSpayd({ iban, amountCzk, recipientName, message })}
 				size={144}
 				level="M"
-				title="QR payment code"
+				title="QR kód pro platbu"
 				className="h-auto w-full"
 			/>
 		</div>

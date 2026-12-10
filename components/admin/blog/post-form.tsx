@@ -79,7 +79,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 	const content = useWatch({ control: form.control, name: 'content' });
 
 	const categoryItems = [
-		{ value: null, label: 'No category' },
+		{ value: null, label: 'Bez kategorie' },
 		...categories.map(category => ({
 			value: category.id,
 			label: category.name
@@ -95,30 +95,30 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 			switch (result.error) {
 				case 'TITLE_TAKEN':
 					form.setError('title', {
-						message: 'An article with this title already exists'
+						message: 'Článek s tímto názvem už existuje'
 					});
 					return;
 				case 'SLUG_TAKEN':
 					form.setError('title', {
-						message: 'This title is too similar to an existing article'
+						message: 'Tento název je příliš podobný existujícímu článku'
 					});
 					return;
 				case 'CATEGORY_NOT_FOUND':
 					form.setError('categoryId', {
-						message: 'This category no longer exists'
+						message: 'Tato kategorie už neexistuje'
 					});
 					return;
 				case 'POST_NOT_FOUND':
-					toast.error('This article no longer exists.');
+					toast.error('Tento článek už neexistuje.');
 					router.push('/admin/blog');
 					return;
 				default:
-					toast.error('Could not save the article. Please try again.');
+					toast.error('Článek se nepodařilo uložit. Zkuste to prosím znovu.');
 					return;
 			}
 		}
 
-		toast.success('Article saved');
+		toast.success('Článek byl uložen');
 		form.reset(post ? values : undefined);
 		router.push('/admin/blog');
 	};
@@ -167,7 +167,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 				>
 					<div className="flex flex-row items-center justify-between gap-4">
 						<h1 className="font-heading text-4xl font-bold">
-							{post ? 'Edit article' : 'New article'}
+							{post ? 'Upravit článek' : 'Nový článek'}
 						</h1>
 						<div className="flex gap-2">
 							<Button
@@ -176,17 +176,17 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 								nativeButton={false}
 								render={<Link href="/admin/blog" onClick={onLeave} />}
 							>
-								Cancel
+								Zrušit
 							</Button>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Save
+								Uložit
 							</Button>
 						</div>
 					</div>
 					<div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
 						<FieldGroup className="gap-6">
-							<FormField name="title" label="Title">
+							<FormField name="title" label="Název">
 								<Input
 									id="title"
 									autoComplete="off"
@@ -204,10 +204,10 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 							<Field data-invalid={!!errors.content}>
 								<Tabs defaultValue="edit" className="flex-col">
 									<div className="flex items-center justify-between">
-										<FieldLabel htmlFor="content">Content</FieldLabel>
+										<FieldLabel htmlFor="content">Obsah</FieldLabel>
 										<TabsList>
-											<TabsTrigger value="edit">Edit</TabsTrigger>
-											<TabsTrigger value="preview">Preview</TabsTrigger>
+											<TabsTrigger value="edit">Upravit</TabsTrigger>
+											<TabsTrigger value="preview">Náhled</TabsTrigger>
 										</TabsList>
 									</div>
 									<TabsContent value="edit" keepMounted>
@@ -225,7 +225,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 											</p>
 										) : (
 											<p className="text-muted-foreground min-h-96 py-3">
-												Nothing to preview yet.
+												Zatím není co zobrazit.
 											</p>
 										)}
 									</TabsContent>
@@ -236,7 +236,7 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 						<Card size="sm">
 							<CardContent>
 								<FieldGroup className="gap-6">
-									<FormField name="categoryId" label="Category">
+									<FormField name="categoryId" label="Kategorie">
 										<Controller
 											control={form.control}
 											name="categoryId"
@@ -276,10 +276,10 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 											<Field orientation="horizontal">
 												<FieldContent>
 													<FieldLabel htmlFor="published">
-														Public article
+														Veřejný článek
 													</FieldLabel>
 													<FieldDescription>
-														Non-public articles are visible only to you
+														Neveřejné články vidíte jen vy
 													</FieldDescription>
 												</FieldContent>
 												<Switch
@@ -303,20 +303,22 @@ export const PostForm = ({ categories, post }: PostFormProps) => {
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Discard changes?</AlertDialogTitle>
+						<AlertDialogTitle>Zahodit změny?</AlertDialogTitle>
 						<AlertDialogDescription>
-							Your unsaved changes to this article will be lost. This cannot be
-							undone.
+							Neuložené změny tohoto článku budou ztraceny. Tuto akci nelze
+							vrátit zpět.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel size="sm">Keep editing</AlertDialogCancel>
+						<AlertDialogCancel size="sm">
+							Pokračovat v úpravách
+						</AlertDialogCancel>
 						<AlertDialogAction
 							size="sm"
 							variant="destructive"
 							onClick={onDiscard}
 						>
-							Discard
+							Zahodit
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

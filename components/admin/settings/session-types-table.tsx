@@ -17,7 +17,7 @@ export const SessionTypesTable = ({
 		columns={sessionTypeColumns}
 		data={bookingTypes}
 		isLoading={isLoading}
-		empty="No session types yet"
-		searchLabel="Search session types"
+		empty="Zatím žádné typy sezení"
+		searchLabel="Hledat typy sezení"
 	/>
 );

@@ -6,6 +6,7 @@ import {
 	availabilityStyle,
 	bookingStyles
 } from '@/components/admin/overview/schedule-day-column';
+import { statusBadges } from '@/components/booking/status-badge';
 import { formatLabels } from '@/components/booking/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import {
 	toDateKey
 } from '@/lib/datetime';
 import { resolveWeekStart } from '@/modules/booking/availability';
+import type { BookingStatus } from '@/modules/booking/status';
 import {
 	getActiveBookingTypes,
 	getPendingBookings,
@@ -32,7 +34,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'Overview' };
+export const metadata: Metadata = { title: 'Přehled' };
 
 const Overview = async ({
 	searchParams
@@ -74,17 +76,17 @@ const Overview = async ({
 		<div className="flex flex-col gap-10">
 			<div className="flex flex-wrap items-start justify-between gap-4">
 				<div className="flex flex-col gap-2">
-					<h1 className="font-heading text-4xl font-bold">Overview</h1>
+					<h1 className="font-heading text-4xl font-bold">Přehled</h1>
 					<p className="text-muted-foreground">{formatDayLong(now)}</p>
 				</div>
 				<NewBookingDialog clients={clients} bookingTypes={bookingTypes} />
 			</div>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="font-heading text-xl font-bold">Today</h2>
+				<h2 className="font-heading text-xl font-bold">Dnes</h2>
 				{today.length === 0 && (
 					<p className="text-muted-foreground border-t py-4 text-sm">
-						No sessions today.
+						Dnes nemáte žádná sezení.
 					</p>
 				)}
 				<ul className="flex flex-col">
@@ -98,7 +100,7 @@ const Overview = async ({
 									{formatTime(booking.startsAt)} – {formatTime(booking.endsAt)}
 								</span>
 								{booking.startsAt <= now && now < booking.endsAt && (
-									<Badge className="text-primary">Now</Badge>
+									<Badge className="text-primary">Právě probíhá</Badge>
 								)}
 							</div>
 							<div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -120,14 +122,14 @@ const Overview = async ({
 									render={<Link href={booking.videoUrl} target="_blank" />}
 								>
 									<VideoIcon data-icon="inline-start" />
-									Video call
+									Videohovor
 								</Button>
 							)}
 							{booking.status === 'pending' && (
-								<Badge className="text-warning">Pending</Badge>
+								<Badge className="text-warning">Čeká</Badge>
 							)}
 							{booking.status === 'completed' && (
-								<Badge className="text-success">Completed</Badge>
+								<Badge className="text-success">Proběhlo</Badge>
 							)}
 						</li>
 					))}
@@ -135,12 +137,10 @@ const Overview = async ({
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="font-heading text-xl font-bold">
-					Waiting for confirmation
-				</h2>
+				<h2 className="font-heading text-xl font-bold">Čeká na potvrzení</h2>
 				{pending.length === 0 && (
 					<p className="text-muted-foreground border-t py-4 text-sm">
-						Nothing is waiting for confirmation.
+						Nic nečeká na potvrzení.
 					</p>
 				)}
 				<ul className="flex flex-col">
@@ -175,7 +175,7 @@ const Overview = async ({
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="font-heading text-xl font-bold">This week</h2>
+				<h2 className="font-heading text-xl font-bold">Tento týden</h2>
 				<WeekCalendar
 					weekStart={weekStart}
 					todayKey={todayKey}
@@ -196,7 +196,7 @@ const Overview = async ({
 							}
 						>
 							<CalendarIcon data-icon="inline-start" />
-							Add to calendar
+							Přidat do kalendáře
 						</Button>
 					}
 					renderDay={day => (
@@ -209,16 +209,16 @@ const Overview = async ({
 				/>
 				<ul className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-2 text-sm">
 					{Object.entries(bookingStyles).map(([status, className]) => (
-						<li key={status} className="flex items-center gap-2 capitalize">
+						<li key={status} className="flex items-center gap-2">
 							<span className={cn('size-3 rounded-sm border', className)} />
-							{status}
+							{statusBadges[status as BookingStatus].label}
 						</li>
 					))}
 					<li className="flex items-center gap-2">
 						<span
 							className={cn('size-3 rounded-sm border', availabilityStyle)}
 						/>
-						Available
+						Dostupné
 					</li>
 				</ul>
 			</section>

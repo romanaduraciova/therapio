@@ -52,18 +52,18 @@ export const EditNoteDialog = ({ noteId, text }: EditNoteDialogProps) => {
 		const result = await updateClientNoteAction({ noteId, ...values });
 
 		if (result.ok) {
-			toast.success('Note saved');
+			toast.success('Poznámka byla uložena');
 			setOpen(false);
 			return;
 		}
 
 		if (result.error === 'NOTE_NOT_FOUND') {
-			toast.error('This note no longer exists.');
+			toast.error('Tato poznámka už neexistuje.');
 			setOpen(false);
 			return;
 		}
 
-		toast.error('Could not save the note. Please try again.');
+		toast.error('Poznámku se nepodařilo uložit. Zkuste to prosím znovu.');
 	};
 
 	return (
@@ -72,7 +72,7 @@ export const EditNoteDialog = ({ noteId, text }: EditNoteDialogProps) => {
 				render={
 					<Button variant="outline" size="sm">
 						<Pencil data-icon="inline-start" />
-						Edit
+						Upravit
 					</Button>
 				}
 			/>
@@ -84,7 +84,7 @@ export const EditNoteDialog = ({ noteId, text }: EditNoteDialogProps) => {
 						className="flex min-w-0 flex-col gap-6"
 					>
 						<AlertDialogHeader>
-							<AlertDialogTitle>Edit note</AlertDialogTitle>
+							<AlertDialogTitle>Upravit poznámku</AlertDialogTitle>
 						</AlertDialogHeader>
 						<FormField name="text" id={`note-${noteId}`} label="Text">
 							<ScrollArea className="group flex max-h-80 flex-col **:data-[slot=scroll-area-content]:min-w-0!">
@@ -98,11 +98,11 @@ export const EditNoteDialog = ({ noteId, text }: EditNoteDialogProps) => {
 						</FormField>
 						<AlertDialogFooter>
 							<AlertDialogCancel size="sm" disabled={isSubmitting}>
-								Cancel
+								Zrušit
 							</AlertDialogCancel>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Save
+								Uložit
 							</Button>
 						</AlertDialogFooter>
 					</form>

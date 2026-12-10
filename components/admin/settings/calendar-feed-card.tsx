@@ -43,13 +43,13 @@ const useRegenerate = (onDone?: () => void) => {
 			if (!result.ok) {
 				toast.error(
 					result.error === 'PAYMENT_SETTINGS_MISSING'
-						? 'Save your payment details first'
-						: 'Could not create the feed URL, please try again'
+						? 'Nejprve uložte platební údaje'
+						: 'Adresu odběru se nepodařilo vytvořit, zkuste to prosím znovu'
 				);
 				return;
 			}
 
-			toast.success('New feed URL created');
+			toast.success('Nová adresa odběru byla vytvořena');
 			onDone?.();
 		});
 
@@ -72,7 +72,7 @@ const RegenerateButton = () => {
 			<AlertDialogTrigger
 				render={
 					<Button variant="outline" size="sm">
-						<RefreshCw /> Regenerate URL
+						<RefreshCw /> Vygenerovat novou adresu
 					</Button>
 				}
 			/>
@@ -80,15 +80,18 @@ const RegenerateButton = () => {
 				<AlertDialogOverlay forceRender />
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Regenerate feed URL?</AlertDialogTitle>
+						<AlertDialogTitle>
+							Vygenerovat novou adresu odběru?
+						</AlertDialogTitle>
 						<AlertDialogDescription>
-							The current URL stops working immediately. Calendars subscribed to
-							it will stop updating until you subscribe again with the new URL.
+							Současná adresa okamžitě přestane fungovat. Kalendáře, které ji
+							odebírají, se přestanou aktualizovat, dokud je znovu nepřihlásíte
+							k odběru nové adresy.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel size="sm" disabled={isPending}>
-							Cancel
+							Zrušit
 						</AlertDialogCancel>
 						<AlertDialogAction
 							size="sm"
@@ -97,7 +100,7 @@ const RegenerateButton = () => {
 							onClick={regenerate}
 						>
 							{isPending && <Spinner />}
-							Regenerate
+							Vygenerovat
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
@@ -112,7 +115,7 @@ const GenerateButton = () => {
 	return (
 		<Button size="sm" disabled={isPending} onClick={regenerate}>
 			{isPending && <Spinner />}
-			Create feed URL
+			Vytvořit adresu odběru
 		</Button>
 	);
 };
@@ -120,7 +123,7 @@ const GenerateButton = () => {
 const FeedUrl = ({ feedUrl }: { feedUrl: string }) => {
 	const onCopy = async () => {
 		await navigator.clipboard.writeText(feedUrl);
-		toast.success('Feed URL copied');
+		toast.success('Adresa odběru byla zkopírována');
 	};
 
 	return (
@@ -129,18 +132,18 @@ const FeedUrl = ({ feedUrl }: { feedUrl: string }) => {
 				<Input
 					readOnly
 					value={feedUrl}
-					aria-label="Calendar feed URL"
+					aria-label="Adresa odběru kalendáře"
 					className="font-mono text-xs"
 					onFocus={event => event.currentTarget.select()}
 				/>
 				<Button variant="outline" size="sm" onClick={onCopy}>
-					<Copy /> Copy
+					<Copy /> Kopírovat
 				</Button>
 			</div>
 
 			<p className="text-muted-foreground text-sm">
-				Google Calendar: Other calendars → + → From URL, then paste the URL.
-				Keep it private, anyone with the URL can see your sessions.
+				Google Kalendář: Další kalendáře → + → Z adresy URL, pak vložte adresu.
+				Adresu nikomu nesdílejte, kdokoli ji zná, uvidí vaše sezení.
 			</p>
 
 			<div className="flex flex-wrap gap-2">
@@ -148,7 +151,7 @@ const FeedUrl = ({ feedUrl }: { feedUrl: string }) => {
 					href={feedUrl.replace(/^https?:/, 'webcal:')}
 					className={buttonVariants({ size: 'sm' })}
 				>
-					<CalendarPlus /> Subscribe in Apple Calendar
+					<CalendarPlus /> Odebírat v Kalendáři Apple
 				</a>
 				<RegenerateButton />
 			</div>
@@ -162,17 +165,17 @@ export const CalendarFeedCard = ({
 }: CalendarFeedCardProps) => (
 	<Card>
 		<CardHeader>
-			<CardTitle>Calendar feed</CardTitle>
+			<CardTitle>Odběr kalendáře</CardTitle>
 			<CardDescription>
-				Subscribe to your confirmed sessions in Google or Apple Calendar. The
-				calendar app checks for changes about once an hour.
+				Odebírejte svá potvrzená sezení v Google Kalendáři nebo Kalendáři Apple.
+				Aplikace kalendáře kontroluje změny přibližně jednou za hodinu.
 			</CardDescription>
 		</CardHeader>
 		<CardContent>
 			{!hasPaymentSettings && (
 				<p className="text-muted-foreground text-sm">
-					Save your payment details first, then come back to create the feed
-					URL.
+					Nejprve uložte platební údaje a pak se sem vraťte vytvořit adresu
+					odběru.
 				</p>
 			)}
 			{hasPaymentSettings && feedUrl && <FeedUrl feedUrl={feedUrl} />}

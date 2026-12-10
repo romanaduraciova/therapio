@@ -45,7 +45,7 @@ export const EditBlockDialog = ({
 			return;
 		}
 
-		toast.success('Block updated');
+		toast.success('Blok byl upraven');
 		setOpen(false);
 	};
 
@@ -54,18 +54,18 @@ export const EditBlockDialog = ({
 			<DialogTrigger render={trigger} />
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Edit block</DialogTitle>
+					<DialogTitle>Upravit blok</DialogTitle>
 					{hasBookings && (
 						<DialogDescription>
-							This block has bookings. It can be resized around them, but not
-							deleted.
+							Tento blok má rezervace. Můžete změnit jeho rozsah kolem nich, ale
+							nelze ho smazat.
 						</DialogDescription>
 					)}
 				</DialogHeader>
 
 				<BlockForm
 					defaultValues={values}
-					submitLabel="Save"
+					submitLabel="Uložit"
 					onSubmit={onSubmit}
 				>
 					<DeleteBlockButton

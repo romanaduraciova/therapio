@@ -16,10 +16,10 @@ export const clientSessionColumns: ColumnDef<
 	{
 		accessorKey: 'startsAt',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Date and time" />
+			<DataTableColumnHeader column={column} title="Datum a čas" />
 		),
 		meta: {
-			displayName: 'Date and time'
+			displayName: 'Datum a čas'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -37,10 +37,10 @@ export const clientSessionColumns: ColumnDef<
 		id: 'type',
 		accessorFn: booking => booking.bookingType.name,
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Session type" />
+			<DataTableColumnHeader column={column} title="Typ sezení" />
 		),
 		meta: {
-			displayName: 'Session type'
+			displayName: 'Typ sezení'
 		},
 		enableGlobalFilter: true
 	},
@@ -48,10 +48,10 @@ export const clientSessionColumns: ColumnDef<
 		id: 'format',
 		accessorFn: booking => formatLabels[booking.format],
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Format" />
+			<DataTableColumnHeader column={column} title="Forma" />
 		),
 		meta: {
-			displayName: 'Format'
+			displayName: 'Forma'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => <FormatLabel format={row.original.format} />
@@ -60,19 +60,19 @@ export const clientSessionColumns: ColumnDef<
 		id: 'status',
 		accessorFn: booking => statusBadges[booking.status].label,
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Status" />
+			<DataTableColumnHeader column={column} title="Stav" />
 		),
 		meta: {
-			displayName: 'Status'
+			displayName: 'Stav'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => <StatusBadge status={row.original.status} />
 	},
 	{
 		accessorKey: 'priceCzk',
-		header: () => <div className="text-right">Price</div>,
+		header: () => <div className="text-right">Cena</div>,
 		meta: {
-			displayName: 'Price'
+			displayName: 'Cena'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (

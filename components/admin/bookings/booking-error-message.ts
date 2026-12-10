@@ -3,20 +3,20 @@ import type { BookingActionErrorCode } from '@/modules/booking/schema';
 export const bookingErrorMessage = (error: BookingActionErrorCode) => {
 	switch (error) {
 		case 'SLOT_UNAVAILABLE':
-			return 'This time is no longer available, choose another one';
+			return 'Tento termín už není volný, vyberte jiný';
 		case 'SESSION_TYPE_NOT_FOUND':
-			return 'This session type is no longer available';
+			return 'Tento typ sezení už není dostupný';
 		case 'BOOKING_NOT_FOUND':
-			return 'This booking no longer exists';
+			return 'Tato rezervace už neexistuje';
 		case 'INVALID_STATUS':
-			return 'This booking can no longer be changed';
+			return 'Tuto rezervaci už nelze změnit';
 		case 'CLIENT_NOT_FOUND':
-			return 'This client no longer exists';
+			return 'Tento klient už neexistuje';
 		case 'EMAIL_TAKEN':
-			return 'This e-mail belongs to an account that is not a client';
+			return 'Tento e-mail patří účtu, který není klientský';
 		case 'TRY_AGAIN':
-			return 'The booking system is busy, please try again';
+			return 'Rezervační systém je vytížený, zkuste to prosím znovu';
 		default:
-			return 'Something went wrong, please try again';
+			return 'Něco se pokazilo, zkuste to prosím znovu';
 	}
 };

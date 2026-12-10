@@ -23,13 +23,13 @@ export const noteTextSchema = z.object({
 	text: z
 		.string()
 		.trim()
-		.min(1, 'Note cannot be empty')
-		.max(10_000, 'Note must be at most 10,000 characters')
+		.min(1, 'Poznámka nesmí být prázdná')
+		.max(10_000, 'Poznámka může mít nejvýše 10 000 znaků')
 });
 export type NoteTextInput = z.infer<typeof noteTextSchema>;
 
 export const newNoteFormSchema = noteTextSchema.extend({
-	noteDate: z.iso.date('Pick a date')
+	noteDate: z.iso.date('Vyberte datum')
 });
 export type NewNoteFormInput = z.infer<typeof newNoteFormSchema>;
 

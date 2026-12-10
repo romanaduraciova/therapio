@@ -17,7 +17,7 @@ export const BlogPostsTable = ({
 		columns={blogPostColumns}
 		data={posts}
 		isLoading={isLoading}
-		empty="No posts yet"
-		searchLabel="Search posts"
+		empty="Zatím žádné články"
+		searchLabel="Hledat články"
 	/>
 );

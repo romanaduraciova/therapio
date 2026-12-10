@@ -19,10 +19,10 @@ export const bookingColumns: ColumnDef<
 	{
 		accessorKey: 'startsAt',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Date and time" />
+			<DataTableColumnHeader column={column} title="Datum a čas" />
 		),
 		meta: {
-			displayName: 'Date and time'
+			displayName: 'Datum a čas'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -40,10 +40,10 @@ export const bookingColumns: ColumnDef<
 		id: 'client',
 		accessorFn: booking => booking.client.name,
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Client" />
+			<DataTableColumnHeader column={column} title="Klient" />
 		),
 		meta: {
-			displayName: 'Client'
+			displayName: 'Klient'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => (
@@ -55,7 +55,7 @@ export const bookingColumns: ColumnDef<
 					{row.original.client.name}
 				</Link>
 				{!row.original.client.hasAccount && (
-					<Badge className="translate-y-[0.5px]">No account</Badge>
+					<Badge className="translate-y-[0.5px]">Bez účtu</Badge>
 				)}
 			</div>
 		)
@@ -64,10 +64,10 @@ export const bookingColumns: ColumnDef<
 		id: 'type',
 		accessorFn: booking => booking.bookingType.name,
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Session type" />
+			<DataTableColumnHeader column={column} title="Typ sezení" />
 		),
 		meta: {
-			displayName: 'Session type'
+			displayName: 'Typ sezení'
 		},
 		enableGlobalFilter: false
 	},
@@ -75,10 +75,10 @@ export const bookingColumns: ColumnDef<
 		id: 'format',
 		accessorFn: booking => formatLabels[booking.format],
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Format" />
+			<DataTableColumnHeader column={column} title="Forma" />
 		),
 		meta: {
-			displayName: 'Format'
+			displayName: 'Forma'
 		},
 		enableGlobalFilter: false,
 		enableSorting: false,
@@ -87,10 +87,10 @@ export const bookingColumns: ColumnDef<
 	{
 		accessorKey: 'priceCzk',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Price" />
+			<DataTableColumnHeader column={column} title="Cena" />
 		),
 		meta: {
-			displayName: 'Price'
+			displayName: 'Cena'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => formatCzk(row.original.priceCzk)
@@ -99,10 +99,10 @@ export const bookingColumns: ColumnDef<
 		id: 'status',
 		accessorFn: booking => statusBadges[booking.status].label,
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Status" />
+			<DataTableColumnHeader column={column} title="Stav" />
 		),
 		meta: {
-			displayName: 'Status'
+			displayName: 'Stav'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => <StatusBadge status={row.original.status} />

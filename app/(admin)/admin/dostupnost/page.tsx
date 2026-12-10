@@ -8,7 +8,7 @@ import { forbidden } from 'next/navigation';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'Availability' };
+export const metadata: Metadata = { title: 'Dostupnost' };
 
 const AvailabilityWeek = async ({
 	searchParams
@@ -41,9 +41,9 @@ const AvailabilityWeek = async ({
 const AvailabilityPage = ({ searchParams }: PageProps<'/admin/dostupnost'>) => (
 	<div className="flex flex-col gap-8">
 		<div className="flex flex-col gap-2">
-			<h1 className="font-heading text-4xl font-bold">Availability</h1>
+			<h1 className="font-heading text-4xl font-bold">Dostupnost</h1>
 			<p className="text-muted-foreground">
-				Publish blocks of free time. Clients pick their slots inside them.
+				Zveřejněte bloky volného času. Klienti si v nich vybírají termíny.
 			</p>
 		</div>
 		<Suspense

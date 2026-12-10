@@ -33,7 +33,7 @@ export const AvailabilityCalendar = ({
 
 		{blocks.length === 0 && (
 			<p className="text-muted-foreground text-center text-sm">
-				No availability this week.
+				Tento týden nemáte vypsanou žádnou dostupnost.
 			</p>
 		)}
 	</div>

@@ -29,12 +29,14 @@ export const BookingTypeActiveSwitch = ({
 			});
 
 			if (!result.ok) {
-				toast.error('Could not update the session type. Please try again.');
+				toast.error(
+					'Typ sezení se nepodařilo upravit. Zkuste to prosím znovu.'
+				);
 				return;
 			}
 
 			toast.success(
-				checked ? 'Session type activated' : 'Session type deactivated'
+				checked ? 'Typ sezení byl aktivován' : 'Typ sezení byl deaktivován'
 			);
 		});
 
@@ -43,7 +45,7 @@ export const BookingTypeActiveSwitch = ({
 			checked={optimisticActive}
 			onCheckedChange={onCheckedChange}
 			disabled={isPending}
-			aria-label={`${name} active`}
+			aria-label={`${name} – aktivní`}
 		/>
 	);
 };

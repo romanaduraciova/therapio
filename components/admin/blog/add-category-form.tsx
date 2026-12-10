@@ -25,7 +25,7 @@ export const AddCategoryForm = () => {
 		const result = await createCategoryAction(values);
 
 		if (result.ok) {
-			toast.success('Category added');
+			toast.success('Kategorie byla přidána');
 			form.reset(undefined, { keepFieldsRef: true });
 			return;
 		}
@@ -33,27 +33,27 @@ export const AddCategoryForm = () => {
 		switch (result.error) {
 			case 'NAME_TAKEN':
 				form.setError('name', {
-					message: 'A category with this name already exists'
+					message: 'Kategorie s tímto názvem už existuje'
 				});
 				return;
 			case 'SLUG_TAKEN':
 				form.setError('name', {
-					message: 'This name is too similar to an existing category'
+					message: 'Tento název je příliš podobný existující kategorii'
 				});
 				return;
 			default:
-				toast.error('Could not add the category. Please try again.');
+				toast.error('Kategorii se nepodařilo přidat. Zkuste to prosím znovu.');
 		}
 	};
 
 	return (
 		<FormProvider {...form}>
 			<form noValidate onSubmit={form.handleSubmit(onSubmit)}>
-				<FormField name="name" id="new-category-name" label="New category">
+				<FormField name="name" id="new-category-name" label="Nová kategorie">
 					<div className="flex gap-2">
 						<Input
 							id="new-category-name"
-							placeholder="Category name"
+							placeholder="Název kategorie"
 							autoComplete="off"
 							aria-invalid={!!errors.name}
 							{...form.register('name')}
@@ -65,7 +65,7 @@ export const AddCategoryForm = () => {
 							className="shrink-0"
 						>
 							{isSubmitting ? <Spinner /> : <Plus />}
-							Add
+							Přidat
 						</Button>
 					</div>
 				</FormField>

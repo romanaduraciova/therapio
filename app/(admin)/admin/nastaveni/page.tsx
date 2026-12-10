@@ -13,7 +13,7 @@ import {
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'Settings' };
+export const metadata: Metadata = { title: 'Nastavení' };
 
 const SessionTypes = async () => (
 	<SessionTypesTable bookingTypes={await getAllBookingTypes()} />
@@ -58,11 +58,11 @@ const AdminSettingsPage = () => (
 				className="min-h-0 flex-1 flex-col gap-6"
 			>
 				<div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-					<h1 className="font-heading text-4xl font-bold">Settings</h1>
+					<h1 className="font-heading text-4xl font-bold">Nastavení</h1>
 					<TabsList>
-						<TabsTrigger value="session-types">Session types</TabsTrigger>
-						<TabsTrigger value="payment-details">Payment details</TabsTrigger>
-						<TabsTrigger value="calendar">Calendar</TabsTrigger>
+						<TabsTrigger value="session-types">Typy sezení</TabsTrigger>
+						<TabsTrigger value="payment-details">Platební údaje</TabsTrigger>
+						<TabsTrigger value="calendar">Kalendář</TabsTrigger>
 					</TabsList>
 				</div>
 				<TabsContent
@@ -70,7 +70,7 @@ const AdminSettingsPage = () => (
 					className="flex min-h-0 flex-col gap-4"
 				>
 					<div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-						<h2 className="font-heading text-2xl font-bold">Session types</h2>
+						<h2 className="font-heading text-2xl font-bold">Typy sezení</h2>
 						<BookingTypeDialog />
 					</div>
 					<div className="min-h-0 flex-1">

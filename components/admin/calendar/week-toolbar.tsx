@@ -24,7 +24,7 @@ export const WeekToolbar = ({
 				<Button
 					variant="outline"
 					size="icon-sm"
-					aria-label="Previous week"
+					aria-label="Předchozí týden"
 					nativeButton={false}
 					render={
 						<Link href={weekHref(addDaysToKey(weekStart, -7))} scroll={false} />
@@ -35,7 +35,7 @@ export const WeekToolbar = ({
 				<Button
 					variant="outline"
 					size="icon-sm"
-					aria-label="Next week"
+					aria-label="Další týden"
 					nativeButton={false}
 					render={
 						<Link href={weekHref(addDaysToKey(weekStart, 7))} scroll={false} />
@@ -49,7 +49,7 @@ export const WeekToolbar = ({
 					nativeButton={false}
 					render={<Link href={basePath} scroll={false} />}
 				>
-					Today
+					Dnes
 				</Button>
 				<h2 className="ml-2 text-lg font-semibold">
 					{formatWeekLabel(weekStart)}

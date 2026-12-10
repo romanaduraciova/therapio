@@ -14,10 +14,10 @@ export const clientColumns: ColumnDef<
 	{
 		accessorKey: 'name',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Name" />
+			<DataTableColumnHeader column={column} title="Jméno" />
 		),
 		meta: {
-			displayName: 'Name'
+			displayName: 'Jméno'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => (
@@ -34,7 +34,7 @@ export const clientColumns: ColumnDef<
 						row.original.hasAccount && 'invisible'
 					)}
 				>
-					No account
+					Bez účtu
 				</Badge>
 			</div>
 		)
@@ -42,10 +42,10 @@ export const clientColumns: ColumnDef<
 	{
 		accessorKey: 'email',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Email" />
+			<DataTableColumnHeader column={column} title="E-mail" />
 		),
 		meta: {
-			displayName: 'Email'
+			displayName: 'E-mail'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => row.original.email
@@ -53,10 +53,10 @@ export const clientColumns: ColumnDef<
 	{
 		accessorKey: 'phone',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Phone" />
+			<DataTableColumnHeader column={column} title="Telefon" />
 		),
 		meta: {
-			displayName: 'Phone'
+			displayName: 'Telefon'
 		},
 		enableGlobalFilter: false,
 		enableSorting: false,
@@ -65,17 +65,17 @@ export const clientColumns: ColumnDef<
 			return phone ? (
 				<span>{phone}</span>
 			) : (
-				<span className="text-muted-foreground">Without phone</span>
+				<span className="text-muted-foreground">Bez telefonu</span>
 			);
 		}
 	},
 	{
 		accessorKey: 'bookingCount',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Sessions" />
+			<DataTableColumnHeader column={column} title="Sezení" />
 		),
 		meta: {
-			displayName: 'Sessions'
+			displayName: 'Sezení'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => row.original.bookingCount
@@ -83,10 +83,10 @@ export const clientColumns: ColumnDef<
 	{
 		accessorKey: 'lastBooking',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Last session" />
+			<DataTableColumnHeader column={column} title="Poslední sezení" />
 		),
 		meta: {
-			displayName: 'Last session'
+			displayName: 'Poslední sezení'
 		},
 		enableGlobalFilter: false,
 		enableSorting: true,
@@ -95,7 +95,7 @@ export const clientColumns: ColumnDef<
 			return lastBooking ? (
 				formatDate(lastBooking)
 			) : (
-				<span className="text-muted-foreground">No sessions</span>
+				<span className="text-muted-foreground">Žádná sezení</span>
 			);
 		}
 	}

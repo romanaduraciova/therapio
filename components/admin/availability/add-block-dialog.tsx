@@ -32,7 +32,7 @@ export const AddBlockDialog = ({ todayKey }: { todayKey: string }) => {
 			return;
 		}
 
-		toast.success('Block added');
+		toast.success('Blok byl přidán');
 		setOpen(false);
 	};
 
@@ -41,13 +41,13 @@ export const AddBlockDialog = ({ todayKey }: { todayKey: string }) => {
 			<DialogTrigger
 				render={
 					<Button size="sm">
-						<Plus /> Add block
+						<Plus /> Přidat blok
 					</Button>
 				}
 			/>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Add block</DialogTitle>
+					<DialogTitle>Přidat blok</DialogTitle>
 				</DialogHeader>
 
 				<BlockForm
@@ -56,7 +56,7 @@ export const AddBlockDialog = ({ todayKey }: { todayKey: string }) => {
 						startTime: '09:00',
 						endTime: '13:00'
 					}}
-					submitLabel="Add block"
+					submitLabel="Přidat blok"
 					onSubmit={onSubmit}
 				/>
 			</DialogContent>

@@ -13,7 +13,7 @@ export const ClientSessionsTable = ({ bookings }: ClientSessionsTableProps) => (
 		columns={clientSessionColumns}
 		data={bookings}
 		isLoading={false}
-		empty="No sessions yet"
-		searchLabel="Search sessions"
+		empty="Zatím žádná sezení"
+		searchLabel="Hledat sezení"
 	/>
 );

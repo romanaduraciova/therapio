@@ -19,7 +19,7 @@ export const generateMetadata = async ({
 	const { id } = await params;
 	const client = await getClientDetails(id);
 
-	return { title: client?.name ?? 'Client' };
+	return { title: client?.name ?? 'Klient' };
 };
 
 const ClientDetail = async ({
@@ -49,13 +49,13 @@ const ClientDetail = async ({
 					</div>
 				</div>
 				<TabsList>
-					<TabsTrigger value="sessions">Sessions</TabsTrigger>
-					<TabsTrigger value="notes">Notes</TabsTrigger>
+					<TabsTrigger value="sessions">Sezení</TabsTrigger>
+					<TabsTrigger value="notes">Poznámky</TabsTrigger>
 				</TabsList>
 			</div>
 			<TabsContent value="sessions" className="flex min-h-0 flex-col gap-4">
 				<h2 className="font-heading shrink-0 text-2xl font-bold">
-					Session history
+					Historie sezení
 				</h2>
 				<div className="min-h-0 flex-1">
 					<ClientSessionsTable bookings={client.bookings} />
@@ -67,12 +67,12 @@ const ClientDetail = async ({
 				className="flex flex-col gap-4 pb-1"
 			>
 				<div className="flex items-center justify-between gap-4">
-					<h2 className="font-heading text-2xl font-bold">Notes</h2>
+					<h2 className="font-heading text-2xl font-bold">Poznámky</h2>
 					<NewNoteDialog clientId={client.id} today={toDateKey(new Date())} />
 				</div>
 				{client.clientNotes.length === 0 ? (
 					<p className="text-muted-foreground py-6 text-center text-sm">
-						No notes yet.
+						Zatím žádné poznámky.
 					</p>
 				) : (
 					client.clientNotes.map(note => (
@@ -99,7 +99,7 @@ const AdminClientPage = ({ params }: PageProps<'/admin/klienti/[id]'>) => (
 				render={<Link href="/admin/klienti" />}
 			>
 				<ArrowLeft data-icon="inline-start" />
-				Clients
+				Klienti
 			</Button>
 			<Suspense
 				fallback={

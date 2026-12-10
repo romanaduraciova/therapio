@@ -5,11 +5,11 @@ const sluggableText = (max: number) =>
 	z
 		.string()
 		.trim()
-		.min(1, 'Cannot be empty')
-		.max(max, `Must be at most ${max} characters`)
+		.min(1, 'Pole nesmí být prázdné')
+		.max(max, `Může mít nejvýše ${max} znaků`)
 		.refine(
 			value => slugify(value).length > 0,
-			'Must contain at least one letter or number'
+			'Musí obsahovat alespoň jedno písmeno nebo číslici'
 		);
 
 export const postIdSchema = z.object({ postId: z.uuid() });
@@ -17,7 +17,7 @@ export type PostIdInput = z.infer<typeof postIdSchema>;
 
 const postFieldsSchema = z.object({
 	title: sluggableText(200),
-	content: z.string().trim().min(1, 'Content cannot be empty').max(100_000),
+	content: z.string().trim().min(1, 'Obsah nesmí být prázdný').max(100_000),
 	categoryId: z.uuid().nullable(),
 	published: z.boolean()
 });

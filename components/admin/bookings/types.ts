@@ -6,7 +6,7 @@ export const NEW_CLIENT = 'new';
 
 export const newBookingFormSchema = bookingFormSchema
 	.extend({
-		clientId: z.string().min(1, 'Choose a client'),
+		clientId: z.string().min(1, 'Vyberte klienta'),
 		name: z.string().trim().max(100),
 		email: z.string().trim(),
 		phone: z.string().trim().max(30)
@@ -20,7 +20,7 @@ export const newBookingFormSchema = bookingFormSchema
 			ctx.addIssue({
 				code: 'custom',
 				path: ['name'],
-				message: 'Enter the client name'
+				message: 'Zadejte jméno klienta'
 			});
 		}
 
@@ -28,7 +28,7 @@ export const newBookingFormSchema = bookingFormSchema
 			ctx.addIssue({
 				code: 'custom',
 				path: ['email'],
-				message: 'Enter a valid e-mail'
+				message: 'Zadejte platný e-mail'
 			});
 		}
 	});

@@ -21,8 +21,8 @@ export const ClientsTable = ({
 			columns={clientColumns}
 			data={clients}
 			isLoading={isLoading}
-			empty="No clients yet"
-			searchLabel="Search clients"
+			empty="Zatím žádní klienti"
+			searchLabel="Hledat klienty"
 			onRowClick={client => router.push(`/admin/klienti/${client.id}`)}
 		/>
 	);

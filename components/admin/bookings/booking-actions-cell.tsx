@@ -100,7 +100,7 @@ const BookingActionDialog = ({
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel size="sm" disabled={isPending}>
-						Back
+						Zpět
 					</AlertDialogCancel>
 					<AlertDialogAction
 						size="sm"
@@ -121,7 +121,7 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 	const [dialog, setDialog] = useState<'confirm' | 'cancel' | 'reschedule'>();
 	const isActive =
 		booking.status === 'pending' || booking.status === 'confirmed';
-	const session = `${booking.bookingType.name} with ${booking.client.name} on ${formatDateTime(booking.startsAt)}`;
+	const session = `${booking.bookingType.name} – ${booking.client.name}, ${formatDateTime(booking.startsAt)}`;
 
 	const onOpenChange = (open: boolean) => {
 		if (!open) {
@@ -134,7 +134,7 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 			<DropdownMenu>
 				<DropdownMenuTrigger
 					render={
-						<Button variant="ghost" size="icon-sm" aria-label="Booking actions">
+						<Button variant="ghost" size="icon-sm" aria-label="Akce rezervace">
 							<Ellipsis />
 						</Button>
 					}
@@ -143,13 +143,13 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 					{booking.status === 'pending' && (
 						<DropdownMenuItem onClick={() => setDialog('confirm')}>
 							<Check />
-							Confirm
+							Potvrdit
 						</DropdownMenuItem>
 					)}
 					{isActive && (
 						<DropdownMenuItem onClick={() => setDialog('reschedule')}>
 							<CalendarClock />
-							Reschedule
+							Přesunout termín
 						</DropdownMenuItem>
 					)}
 					{isActive && (
@@ -158,7 +158,7 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 							onClick={() => setDialog('cancel')}
 						>
 							<X />
-							Cancel booking
+							Zrušit rezervaci
 						</DropdownMenuItem>
 					)}
 					{isActive && <DropdownMenuSeparator />}
@@ -167,14 +167,14 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 							render={<Link href={booking.videoUrl} target="_blank" />}
 						>
 							<Video />
-							Video call
+							Videohovor
 						</DropdownMenuItem>
 					)}
 					<DropdownMenuItem
 						render={<Link href={`/admin/klienti/${booking.client.id}`} />}
 					>
 						<SquareArrowOutUpRight />
-						View client
+						Zobrazit klienta
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
@@ -182,19 +182,19 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 			<BookingActionDialog
 				open={dialog === 'confirm'}
 				onOpenChange={onOpenChange}
-				title="Confirm booking?"
+				title="Potvrdit rezervaci?"
 				description={`${session}.`}
-				actionLabel="Confirm"
-				successMessage="Booking confirmed"
+				actionLabel="Potvrdit"
+				successMessage="Rezervace potvrzena"
 				onAction={() => confirmBookingAction({ bookingId: booking.id })}
 			/>
 			<BookingActionDialog
 				open={dialog === 'cancel'}
 				onOpenChange={onOpenChange}
-				title="Cancel booking?"
-				description={`${session}. This cannot be undone.`}
-				actionLabel="Cancel booking"
-				successMessage="Booking cancelled"
+				title="Zrušit rezervaci?"
+				description={`${session}. Tuto akci nelze vrátit zpět.`}
+				actionLabel="Zrušit rezervaci"
+				successMessage="Rezervace zrušena"
 				destructive
 				onAction={() => cancelBookingAction({ bookingId: booking.id })}
 			/>

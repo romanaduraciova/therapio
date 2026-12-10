@@ -34,10 +34,10 @@ type DateRange = { from?: string; to?: string };
 const ALL = 'all';
 
 const statusItems = [
-	{ value: ALL, label: 'Status: All' },
+	{ value: ALL, label: 'Stav: Vše' },
 	...statuses.map(status => ({
 		value: status,
-		label: `Status: ${statusBadges[status].label}`
+		label: `Stav: ${statusBadges[status].label}`
 	}))
 ];
 
@@ -45,13 +45,13 @@ const fromToday = (): DateRange => ({ from: toDateKey(new Date()) });
 
 const formatRange = ({ from, to }: DateRange) => {
 	if (!from) {
-		return 'All dates';
+		return 'Všechna data';
 	}
 
 	const start = formatDate(parseDateKey(from));
 
 	if (!to) {
-		return `From ${start}`;
+		return `Od ${start}`;
 	}
 
 	return to === from ? start : `${start} – ${formatDate(parseDateKey(to))}`;
@@ -100,10 +100,10 @@ const DateRangeFilter = ({
 			/>
 			<div className="flex justify-end gap-2 border-t p-2">
 				<Button variant="ghost" size="sm" onClick={() => onChange(fromToday())}>
-					From today
+					Od dneška
 				</Button>
 				<Button variant="ghost" size="sm" onClick={() => onChange({})}>
-					All dates
+					Všechna data
 				</Button>
 			</div>
 		</PopoverContent>
@@ -133,8 +133,8 @@ export const BookingsTable = ({
 			columns={bookingColumns}
 			data={filtered}
 			isLoading={isLoading}
-			empty="No bookings match the filters"
-			searchLabel="Search by client name"
+			empty="Filtrům neodpovídají žádné rezervace"
+			searchLabel="Hledat podle jména klienta"
 			toolbar={
 				<>
 					<Select
@@ -142,7 +142,7 @@ export const BookingsTable = ({
 						value={status}
 						onValueChange={value => setStatus(value ?? ALL)}
 					>
-						<SelectTrigger aria-label="Filter by status" className="w-56">
+						<SelectTrigger aria-label="Filtrovat podle stavu" className="w-56">
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>

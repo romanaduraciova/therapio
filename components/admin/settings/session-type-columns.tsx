@@ -13,10 +13,10 @@ export const sessionTypeColumns: ColumnDef<
 	{
 		accessorKey: 'name',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Name" />
+			<DataTableColumnHeader column={column} title="Název" />
 		),
 		meta: {
-			displayName: 'Name'
+			displayName: 'Název'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => <span className="font-medium">{row.original.name}</span>
@@ -26,12 +26,12 @@ export const sessionTypeColumns: ColumnDef<
 		header: ({ column }) => (
 			<DataTableColumnHeader
 				column={column}
-				title="Duration (min)"
+				title="Délka (min)"
 				className="justify-end"
 			/>
 		),
 		meta: {
-			displayName: 'Duration'
+			displayName: 'Délka'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -43,12 +43,12 @@ export const sessionTypeColumns: ColumnDef<
 		header: ({ column }) => (
 			<DataTableColumnHeader
 				column={column}
-				title="Price (CZK)"
+				title="Cena (Kč)"
 				className="justify-end"
 			/>
 		),
 		meta: {
-			displayName: 'Price'
+			displayName: 'Cena'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -60,10 +60,10 @@ export const sessionTypeColumns: ColumnDef<
 	{
 		accessorKey: 'active',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Active" className="pl-8" />
+			<DataTableColumnHeader column={column} title="Aktivní" className="pl-8" />
 		),
 		meta: {
-			displayName: 'Active'
+			displayName: 'Aktivní'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -81,7 +81,7 @@ export const sessionTypeColumns: ColumnDef<
 		header: ({ column }) => (
 			<DataTableColumnHeader
 				column={column}
-				title="Actions"
+				title="Akce"
 				className="text-right"
 			/>
 		),

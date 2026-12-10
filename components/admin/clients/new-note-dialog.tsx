@@ -61,15 +61,15 @@ export const NewNoteDialog = ({ clientId, today }: NewNoteDialogProps) => {
 		});
 
 		if (result.ok) {
-			toast.success('Note added');
+			toast.success('Poznámka byla přidána');
 			setOpen(false);
 			return;
 		}
 
 		toast.error(
 			result.error === 'CLIENT_NOT_FOUND'
-				? 'This client no longer exists.'
-				: 'Could not add the note. Please try again.'
+				? 'Tento klient už neexistuje.'
+				: 'Poznámku se nepodařilo přidat. Zkuste to prosím znovu.'
 		);
 	};
 
@@ -78,7 +78,7 @@ export const NewNoteDialog = ({ clientId, today }: NewNoteDialogProps) => {
 			<AlertDialogTrigger
 				render={
 					<Button size="sm">
-						<Plus /> New note
+						<Plus /> Nová poznámka
 					</Button>
 				}
 			/>
@@ -90,9 +90,9 @@ export const NewNoteDialog = ({ clientId, today }: NewNoteDialogProps) => {
 						className="flex min-w-0 flex-col gap-6"
 					>
 						<AlertDialogHeader>
-							<AlertDialogTitle>New note</AlertDialogTitle>
+							<AlertDialogTitle>Nová poznámka</AlertDialogTitle>
 						</AlertDialogHeader>
-						<FormField name="noteDate" label="Date">
+						<FormField name="noteDate" label="Datum">
 							<Controller
 								control={form.control}
 								name="noteDate"
@@ -110,7 +110,7 @@ export const NewNoteDialog = ({ clientId, today }: NewNoteDialogProps) => {
 							<ScrollArea className="group flex max-h-80 flex-col **:data-[slot=scroll-area-content]:min-w-0!">
 								<Textarea
 									id="text"
-									placeholder="Write a note..."
+									placeholder="Napište poznámku…"
 									className="min-h-40 group-data-has-overflow-y:pr-4"
 									aria-invalid={!!errors.text}
 									{...form.register('text')}
@@ -119,11 +119,11 @@ export const NewNoteDialog = ({ clientId, today }: NewNoteDialogProps) => {
 						</FormField>
 						<AlertDialogFooter>
 							<AlertDialogCancel size="sm" disabled={isSubmitting}>
-								Cancel
+								Zrušit
 							</AlertDialogCancel>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Add note
+								Přidat poznámku
 							</Button>
 						</AlertDialogFooter>
 					</form>

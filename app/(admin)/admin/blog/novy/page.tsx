@@ -4,7 +4,7 @@ import { getCategories } from '@/server/blog/queries';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'New article' };
+export const metadata: Metadata = { title: 'Nový článek' };
 
 const NewPost = async () => <PostForm categories={await getCategories()} />;
 

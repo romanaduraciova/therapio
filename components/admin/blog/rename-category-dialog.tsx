@@ -58,7 +58,7 @@ export const RenameCategoryDialog = ({
 		const result = await renameCategoryAction({ categoryId, ...values });
 
 		if (result.ok) {
-			toast.success('Category renamed');
+			toast.success('Kategorie byla přejmenována');
 			setOpen(false);
 			return;
 		}
@@ -66,20 +66,22 @@ export const RenameCategoryDialog = ({
 		switch (result.error) {
 			case 'NAME_TAKEN':
 				form.setError('name', {
-					message: 'A category with this name already exists'
+					message: 'Kategorie s tímto názvem už existuje'
 				});
 				return;
 			case 'SLUG_TAKEN':
 				form.setError('name', {
-					message: 'This name is too similar to an existing category'
+					message: 'Tento název je příliš podobný existující kategorii'
 				});
 				return;
 			case 'CATEGORY_NOT_FOUND':
-				toast.error('This category no longer exists.');
+				toast.error('Tato kategorie už neexistuje.');
 				setOpen(false);
 				return;
 			default:
-				toast.error('Could not rename the category. Please try again.');
+				toast.error(
+					'Kategorii se nepodařilo přejmenovat. Zkuste to prosím znovu.'
+				);
 		}
 	};
 
@@ -88,7 +90,7 @@ export const RenameCategoryDialog = ({
 			<AlertDialogTrigger
 				render={
 					<Button variant="outline" size="sm">
-						Rename
+						Přejmenovat
 					</Button>
 				}
 			/>
@@ -102,9 +104,9 @@ export const RenameCategoryDialog = ({
 							className="contents"
 						>
 							<AlertDialogHeader>
-								<AlertDialogTitle>Rename category</AlertDialogTitle>
+								<AlertDialogTitle>Přejmenovat kategorii</AlertDialogTitle>
 							</AlertDialogHeader>
-							<FormField name="name" label="Name">
+							<FormField name="name" label="Název">
 								<Input
 									id="name"
 									autoComplete="off"
@@ -114,11 +116,11 @@ export const RenameCategoryDialog = ({
 							</FormField>
 							<AlertDialogFooter>
 								<AlertDialogCancel size="sm" disabled={isSubmitting}>
-									Cancel
+									Zrušit
 								</AlertDialogCancel>
 								<Button type="submit" size="sm" disabled={isSubmitting}>
 									{isSubmitting && <Spinner />}
-									Save
+									Uložit
 								</Button>
 							</AlertDialogFooter>
 						</form>

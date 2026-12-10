@@ -34,7 +34,7 @@ const BookingChip = ({
 			}
 			title={`${booking.client.name} · ${booking.bookingType.name}`}
 		>
-			{formatTime(booking.startsAt)} booked
+			{formatTime(booking.startsAt)} rezervováno
 		</span>
 	);
 };
@@ -48,7 +48,7 @@ const BlockCard = ({ block, now }: { block: Block; now: number }) => {
 		<button
 			type="button"
 			disabled={isPast}
-			aria-label={`Availability ${formatDate(block.startsAt)}, ${formatTime(block.startsAt)} – ${formatTime(block.endsAt)}`}
+			aria-label={`Dostupnost ${formatDate(block.startsAt)}, ${formatTime(block.startsAt)} – ${formatTime(block.endsAt)}`}
 			className={cn(
 				'absolute inset-x-1 rounded-lg border border-green-300 bg-green-100 dark:border-green-800 dark:bg-green-950',
 				isPast

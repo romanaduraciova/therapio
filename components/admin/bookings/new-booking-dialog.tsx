@@ -71,7 +71,7 @@ export const NewBookingDialog = ({
 			value: client.id,
 			label: `${client.name} (${client.email})`
 		})),
-		{ value: NEW_CLIENT, label: 'New client' }
+		{ value: NEW_CLIENT, label: 'Nový klient' }
 	];
 
 	const onSubmit = async (values: NewBookingFormValues) => {
@@ -93,7 +93,7 @@ export const NewBookingDialog = ({
 			return;
 		}
 
-		toast.success('Booking created');
+		toast.success('Rezervace vytvořena');
 		setOpen(false);
 		form.reset(defaultValues);
 	};
@@ -117,13 +117,13 @@ export const NewBookingDialog = ({
 				render={
 					<Button>
 						<Plus />
-						New booking
+						Nová rezervace
 					</Button>
 				}
 			/>
 			<DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
 				<DialogHeader>
-					<DialogTitle>New booking</DialogTitle>
+					<DialogTitle>Nová rezervace</DialogTitle>
 				</DialogHeader>
 				<FormProvider {...form}>
 					<form
@@ -132,7 +132,7 @@ export const NewBookingDialog = ({
 						className="flex flex-col gap-8"
 					>
 						<div className="flex flex-col gap-4">
-							<FormField name="clientId" label="Client">
+							<FormField name="clientId" label="Klient">
 								<Controller
 									control={form.control}
 									name="clientId"
@@ -148,7 +148,7 @@ export const NewBookingDialog = ({
 												aria-invalid={fieldState.invalid}
 												onBlur={field.onBlur}
 											>
-												<SelectValue placeholder="Choose a client" />
+												<SelectValue placeholder="Vyberte klienta" />
 											</SelectTrigger>
 											<SelectContent>
 												{clientItems.map(item => (
@@ -164,7 +164,7 @@ export const NewBookingDialog = ({
 
 							{clientId === NEW_CLIENT && (
 								<div className="grid gap-4 sm:grid-cols-3">
-									<FormField name="name" label="Name">
+									<FormField name="name" label="Jméno">
 										<Input
 											id="name"
 											aria-invalid={!!errors.name}
@@ -179,7 +179,7 @@ export const NewBookingDialog = ({
 											{...form.register('email')}
 										/>
 									</FormField>
-									<FormField name="phone" label="Phone (optional)">
+									<FormField name="phone" label="Telefon (nepovinné)">
 										<Input
 											id="phone"
 											type="tel"
@@ -199,11 +199,11 @@ export const NewBookingDialog = ({
 								render={<Button type="button" variant="outline" size="sm" />}
 								disabled={isSubmitting}
 							>
-								Cancel
+								Zrušit
 							</DialogClose>
 							<Button type="submit" size="sm" disabled={isSubmitting}>
 								{isSubmitting && <Spinner />}
-								Create booking
+								Vytvořit rezervaci
 							</Button>
 						</DialogFooter>
 					</form>

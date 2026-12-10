@@ -5,15 +5,15 @@ const requiredText = (max: number) =>
 	z
 		.string()
 		.trim()
-		.min(1, 'Cannot be empty')
-		.max(max, `Must be at most ${max} characters`);
+		.min(1, 'Pole nesmí být prázdné')
+		.max(max, `Může mít nejvýše ${max} znaků`);
 
 const wholeNumber = (min: number, max: number) =>
 	z
-		.number({ error: 'Enter a whole number' })
-		.int('Enter a whole number')
-		.min(min, `Must be at least ${min}`)
-		.max(max, `Must be at most ${max}`);
+		.number({ error: 'Zadejte celé číslo' })
+		.int('Zadejte celé číslo')
+		.min(min, `Musí být alespoň ${min}`)
+		.max(max, `Může být nejvýše ${max}`);
 
 export const bookingTypeIdSchema = z.object({ bookingTypeId: z.uuid() });
 
@@ -45,8 +45,8 @@ export const paymentSettingsSchema = z.object({
 	iban: z
 		.string()
 		.trim()
-		.min(1, 'Cannot be empty')
-		.refine(isValidIban, 'Enter a valid IBAN')
+		.min(1, 'Pole nesmí být prázdné')
+		.refine(isValidIban, 'Zadejte platný IBAN')
 		.transform(normalizeIban)
 });
 export type PaymentSettingsFormInput = z.input<typeof paymentSettingsSchema>;

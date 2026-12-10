@@ -30,7 +30,7 @@ const CategoryList = async () => {
 	if (categories.length === 0) {
 		return (
 			<p className="text-muted-foreground py-6 text-center text-sm">
-				No categories yet.
+				Zatím žádné kategorie.
 			</p>
 		);
 	}
@@ -57,15 +57,15 @@ const AdminBlogPage = () => (
 					<DialogTrigger
 						render={
 							<Button variant="outline" size="sm">
-								Manage categories
+								Spravovat kategorie
 							</Button>
 						}
 					/>
 					<DialogContent>
 						<DialogHeader>
-							<DialogTitle>Manage categories</DialogTitle>
+							<DialogTitle>Spravovat kategorie</DialogTitle>
 							<DialogDescription>
-								Rename, delete or add categories for your articles.
+								Přejmenujte, smažte nebo přidejte kategorie článků.
 							</DialogDescription>
 						</DialogHeader>
 						<ScrollArea className="group flex max-h-80 min-w-0 flex-col **:data-[slot=scroll-area-content]:min-w-0!">
@@ -84,7 +84,7 @@ const AdminBlogPage = () => (
 						</ScrollArea>
 						<AddCategoryForm />
 						<DialogFooter>
-							<DialogClose render={<Button size="sm" />}>Done</DialogClose>
+							<DialogClose render={<Button size="sm" />}>Hotovo</DialogClose>
 						</DialogFooter>
 					</DialogContent>
 				</Dialog>
@@ -93,7 +93,7 @@ const AdminBlogPage = () => (
 					nativeButton={false}
 					render={<Link href="/admin/blog/novy" />}
 				>
-					<Plus /> New article
+					<Plus /> Nový článek
 				</Button>
 			</div>
 		</div>

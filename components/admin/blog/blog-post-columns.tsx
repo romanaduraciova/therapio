@@ -16,10 +16,10 @@ export const blogPostColumns: ColumnDef<
 	{
 		accessorKey: 'title',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Title" />
+			<DataTableColumnHeader column={column} title="Název" />
 		),
 		meta: {
-			displayName: 'Title'
+			displayName: 'Název'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => (
@@ -40,10 +40,10 @@ export const blogPostColumns: ColumnDef<
 		id: 'category',
 		accessorFn: post => post.category?.name ?? '',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Category" />
+			<DataTableColumnHeader column={column} title="Kategorie" />
 		),
 		meta: {
-			displayName: 'Category'
+			displayName: 'Kategorie'
 		},
 		enableGlobalFilter: true,
 		cell: ({ row }) => {
@@ -51,17 +51,17 @@ export const blogPostColumns: ColumnDef<
 			return name ? (
 				<span>{name}</span>
 			) : (
-				<span className="text-muted-foreground">Without category</span>
+				<span className="text-muted-foreground">Bez kategorie</span>
 			);
 		}
 	},
 	{
 		accessorKey: 'published',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Public" />
+			<DataTableColumnHeader column={column} title="Veřejný" />
 		),
 		meta: {
-			displayName: 'Public'
+			displayName: 'Veřejný'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => (
@@ -74,10 +74,10 @@ export const blogPostColumns: ColumnDef<
 	{
 		accessorKey: 'publishedAt',
 		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title="Date" />
+			<DataTableColumnHeader column={column} title="Datum" />
 		),
 		meta: {
-			displayName: 'Date'
+			displayName: 'Datum'
 		},
 		enableGlobalFilter: false,
 		cell: ({ row }) => {
@@ -88,7 +88,7 @@ export const blogPostColumns: ColumnDef<
 				</span>
 			) : (
 				<span className="text-muted-foreground inline-block min-w-28">
-					Not published
+					Nepublikováno
 				</span>
 			);
 		}
@@ -98,7 +98,7 @@ export const blogPostColumns: ColumnDef<
 		header: ({ column }) => (
 			<DataTableColumnHeader
 				column={column}
-				title="Actions"
+				title="Akce"
 				className="text-right"
 			/>
 		),
@@ -107,15 +107,15 @@ export const blogPostColumns: ColumnDef<
 			<ActionsCell
 				editHref={`/admin/blog/${row.original.id}`}
 				onDelete={() => deletePostAction({ postId: row.original.id })}
-				deleteTitle="Delete post?"
+				deleteTitle="Smazat článek?"
 				deleteDescription={
 					<>
-						<strong>{row.original.title}</strong> will be deleted permanently.
-						This cannot be undone.
+						<strong>{row.original.title}</strong> bude trvale smazán. Tuto akci
+						nelze vrátit zpět.
 					</>
 				}
-				deleteSuccessMessage="Post deleted"
-				deleteFailMessage="Could not delete the post. Please try again."
+				deleteSuccessMessage="Článek byl smazán"
+				deleteFailMessage="Článek se nepodařilo smazat. Zkuste to prosím znovu."
 			/>
 		)
 	}

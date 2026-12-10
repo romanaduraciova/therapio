@@ -28,7 +28,7 @@ export const PendingBookingActions = ({ bookingId }: { bookingId: string }) => {
 		startSaving(async () => {
 			const result = await confirmBookingAction({ bookingId });
 			if (result.ok) {
-				toast.success('Booking confirmed');
+				toast.success('Rezervace potvrzena');
 			} else {
 				toast.error(bookingErrorMessage(result.error));
 			}
@@ -38,7 +38,7 @@ export const PendingBookingActions = ({ bookingId }: { bookingId: string }) => {
 		startSaving(async () => {
 			const result = await cancelBookingAction({ bookingId });
 			if (result.ok) {
-				toast.success('Booking declined');
+				toast.success('Rezervace zamítnuta');
 			} else {
 				toast.error(bookingErrorMessage(result.error));
 			}
@@ -50,33 +50,33 @@ export const PendingBookingActions = ({ bookingId }: { bookingId: string }) => {
 				<AlertDialogTrigger
 					render={
 						<Button variant="outline" size="sm" disabled={isSaving}>
-							Decline
+							Zamítnout
 						</Button>
 					}
 				/>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Decline this booking?</AlertDialogTitle>
+						<AlertDialogTitle>Zamítnout tuto rezervaci?</AlertDialogTitle>
 						<AlertDialogDescription>
-							The booking will be cancelled. This cannot be undone.
+							Rezervace bude zrušena. Tuto akci nelze vrátit zpět.
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel size="sm">Keep booking</AlertDialogCancel>
+						<AlertDialogCancel size="sm">Ponechat rezervaci</AlertDialogCancel>
 						<AlertDialogAction
 							size="sm"
 							variant="destructive"
 							disabled={isSaving}
 							onClick={decline}
 						>
-							Decline
+							Zamítnout
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
 			</AlertDialog>
 			<Button size="sm" disabled={isSaving} onClick={confirm}>
 				<CheckIcon data-icon="inline-start" />
-				Confirm
+				Potvrdit
 			</Button>
 		</div>
 	);

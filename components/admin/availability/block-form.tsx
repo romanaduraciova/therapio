@@ -25,17 +25,17 @@ import { Controller, FormProvider, useForm } from 'react-hook-form';
 export const blockErrorMessage = (error: BookingActionErrorCode) => {
 	switch (error) {
 		case 'BLOCK_OVERLAP':
-			return 'This block overlaps another block';
+			return 'Tento blok se překrývá s jiným blokem';
 		case 'BOOKINGS_OUTSIDE_BLOCK':
-			return 'Some bookings would fall outside the block';
+			return 'Některé rezervace by byly mimo blok';
 		case 'BLOCK_HAS_BOOKINGS':
-			return 'A block with bookings cannot be deleted';
+			return 'Blok s rezervacemi nelze smazat';
 		case 'BLOCK_NOT_FOUND':
-			return 'This block no longer exists';
+			return 'Tento blok už neexistuje';
 		case 'INVALID_INPUT':
-			return 'The block must be in the future, between 7:00 and 20:00';
+			return 'Blok musí být v budoucnosti, mezi 7:00 a 20:00';
 		default:
-			return 'Something went wrong, please try again';
+			return 'Něco se pokazilo, zkuste to prosím znovu';
 	}
 };
 
@@ -95,7 +95,7 @@ export const BlockForm = ({
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="contents"
 			>
-				<FormField name="date" label="Date">
+				<FormField name="date" label="Datum">
 					<Controller
 						control={form.control}
 						name="date"
@@ -111,10 +111,10 @@ export const BlockForm = ({
 				</FormField>
 
 				<div className="grid grid-cols-2 gap-4">
-					<FormField name="startTime" label="From">
+					<FormField name="startTime" label="Od">
 						<TimeSelect name="startTime" />
 					</FormField>
-					<FormField name="endTime" label="To">
+					<FormField name="endTime" label="Do">
 						<TimeSelect name="endTime" />
 					</FormField>
 				</div>
@@ -125,7 +125,7 @@ export const BlockForm = ({
 						<DialogClose
 							render={<Button type="button" variant="outline" size="sm" />}
 						>
-							Cancel
+							Zrušit
 						</DialogClose>
 						<Button type="submit" size="sm" disabled={isSubmitting}>
 							{isSubmitting && <Spinner />}

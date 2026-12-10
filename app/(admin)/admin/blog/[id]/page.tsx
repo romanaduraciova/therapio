@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'Edit article' };
+export const metadata: Metadata = { title: 'Upravit článek' };
 
 const EditPost = async ({
 	params

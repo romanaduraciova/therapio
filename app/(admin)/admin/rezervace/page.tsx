@@ -10,7 +10,7 @@ import { Plus } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-export const metadata: Metadata = { title: 'Bookings' };
+export const metadata: Metadata = { title: 'Rezervace' };
 
 const Bookings = async () => (
 	<BookingsTable bookings={await getAdminBookings()} />
@@ -28,12 +28,12 @@ const NewBooking = async () => {
 const AdminBookingsPage = () => (
 	<div className="flex h-[calc(100dvh-8rem-1px)] min-h-96 flex-col gap-6">
 		<div className="flex shrink-0 flex-row items-center justify-between">
-			<h1 className="font-heading text-4xl font-bold">Bookings</h1>
+			<h1 className="font-heading text-4xl font-bold">Rezervace</h1>
 			<Suspense
 				fallback={
 					<Button disabled>
 						<Plus />
-						New booking
+						Nová rezervace
 					</Button>
 				}
 			>
