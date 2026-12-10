@@ -13,7 +13,7 @@ import { Info } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = { title: 'Pricing' };
+export const metadata: Metadata = { title: 'Ceník' };
 
 const PricingPage = async () => {
 	const bookingTypes = await getActiveBookingTypes();
@@ -21,16 +21,16 @@ const PricingPage = async () => {
 	return (
 		<div className="flex max-w-3xl flex-col gap-6 py-8">
 			<div className="flex flex-col gap-2">
-				<h1 className="font-heading text-4xl font-bold">Pricing</h1>
+				<h1 className="font-heading text-4xl font-bold">Ceník</h1>
 			</div>
 
 			<div className="border">
 				<Table>
 					<TableHeader className="bg-muted/50">
 						<TableRow>
-							<TableHead>Session</TableHead>
-							<TableHead>Duration</TableHead>
-							<TableHead className="text-right">Price</TableHead>
+							<TableHead>Sezení</TableHead>
+							<TableHead>Délka</TableHead>
+							<TableHead className="text-right">Cena</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
@@ -51,8 +51,8 @@ const PricingPage = async () => {
 
 			<p className="text-muted-foreground flex items-center gap-2">
 				<Info className="size-4 shrink-0" />
-				Payment is by bank transfer, you will find the details with your
-				booking.
+				Platba probíhá bankovním převodem, platební údaje najdete u své
+				rezervace.
 			</p>
 
 			<Button
@@ -60,7 +60,7 @@ const PricingPage = async () => {
 				nativeButton={false}
 				render={<Link href="/kontakt" />}
 			>
-				Get in touch
+				Kontaktujte mě
 			</Button>
 		</div>
 	);

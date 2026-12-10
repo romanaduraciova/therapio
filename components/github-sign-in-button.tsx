@@ -27,7 +27,7 @@ export const GitHubSignInButton = () => {
 			callbackURL: getCallbackPath()
 		});
 		if (error) {
-			toast.error('Sign in failed. Please try again.');
+			toast.error('Přihlášení se nezdařilo. Zkuste to prosím znovu.');
 			setLoading(false);
 		}
 	};
@@ -40,7 +40,7 @@ export const GitHubSignInButton = () => {
 			disabled={loading}
 		>
 			{loading ? <Spinner /> : <GitHubIcon />}
-			Continue with GitHub
+			Pokračovat přes GitHub
 		</Button>
 	);
 };

@@ -10,7 +10,7 @@ export const HeroSection = () => (
 	<section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-8">
 		<div className="md:gap- flex flex-col gap-6">
 			<h1 className="font-heading text-5xl leading-none font-bold tracking-tight sm:text-6xl lg:text-7xl">
-				Therapy that gives you space
+				Terapie, která vám dává prostor
 			</h1>
 
 			<Badge variant="outline" className="mb-4">
@@ -25,7 +25,7 @@ export const HeroSection = () => (
 					render={<Link href="/kontakt" />}
 				>
 					<HeartHandshake className="mr-2 size-4" />
-					Get in touch
+					Kontaktujte mě
 				</Button>
 				<Button
 					variant="outline"
@@ -33,7 +33,7 @@ export const HeroSection = () => (
 					nativeButton={false}
 					render={<Link href="/cenik" />}
 				>
-					Pricing
+					Ceník
 				</Button>
 			</div>
 		</div>
@@ -41,7 +41,7 @@ export const HeroSection = () => (
 			<BlobShape className="text-muted" />
 			<Image
 				src="/meditation.svg"
-				alt="Person meditating in a calm pose"
+				alt="Člověk meditující v klidné pozici"
 				width={959}
 				height={703}
 				preload

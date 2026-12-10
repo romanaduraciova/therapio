@@ -60,7 +60,7 @@ const BlogPostPage = ({ params }: PageProps<'/blog/[slug]'>) => (
 			render={<Link href="/blog" />}
 		>
 			<ArrowLeft data-icon="inline-start" />
-			All articles
+			Všechny články
 		</Button>
 		<Suspense
 			fallback={

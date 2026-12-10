@@ -2,7 +2,7 @@ import { ContactForm } from '@/components/contact-form';
 import { Mail, MapPin, Smartphone } from 'lucide-react';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = { title: 'Contact' };
+export const metadata: Metadata = { title: 'Kontakt' };
 
 const contactDetails = {
 	name: 'Mgr. Jana Nováková',
@@ -15,11 +15,11 @@ const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(contactDetai
 
 const ContactPage = () => (
 	<div className="flex flex-col gap-6 py-8">
-		<h1 className="font-heading text-4xl font-bold">Contact</h1>
+		<h1 className="font-heading text-4xl font-bold">Kontakt</h1>
 
 		<div className="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
 			<section className="bg-card flex flex-col gap-6 border p-8">
-				<h2 className="font-heading text-3xl font-bold">Send a message</h2>
+				<h2 className="font-heading text-3xl font-bold">Napište mi</h2>
 				<ContactForm />
 			</section>
 
@@ -53,7 +53,7 @@ const ContactPage = () => (
 				</ul>
 				<iframe
 					src={mapSrc}
-					title={`Map: ${contactDetails.address}`}
+					title={`Mapa: ${contactDetails.address}`}
 					loading="lazy"
 					referrerPolicy="no-referrer-when-downgrade"
 					className="aspect-4/3 w-full border"

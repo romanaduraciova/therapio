@@ -44,14 +44,14 @@ const BlogPosts = async ({
 
 	return (
 		<>
-			<nav aria-label="Categories" className="flex flex-wrap gap-2">
+			<nav aria-label="Kategorie" className="flex flex-wrap gap-2">
 				<Button
 					size="sm"
 					variant={categorySlug ? 'outline' : 'default'}
 					nativeButton={false}
 					render={<Link href="/blog" />}
 				>
-					All
+					Vše
 				</Button>
 				{categories.map(item => (
 					<Button
@@ -68,7 +68,7 @@ const BlogPosts = async ({
 
 			{posts.length === 0 ? (
 				<p className="text-muted-foreground border border-dashed px-4 py-12 text-center">
-					No articles found.
+					Nenašli jsme žádné články.
 				</p>
 			) : (
 				<div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">

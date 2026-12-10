@@ -25,11 +25,11 @@ export const ContactForm = () => {
 		const result = await sendContactMessageAction(values);
 
 		if (!result.ok) {
-			toast.error('Sending failed. Please try again.');
+			toast.error('Odeslání se nezdařilo. Zkuste to prosím znovu.');
 			return;
 		}
 
-		toast.success('Message sent');
+		toast.success('Zpráva byla odeslána');
 		form.reset();
 	};
 
@@ -40,7 +40,7 @@ export const ContactForm = () => {
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="flex flex-col gap-6"
 			>
-				<FormField name="name" label="Name">
+				<FormField name="name" label="Jméno">
 					<Input
 						id="name"
 						autoComplete="name"
@@ -59,18 +59,18 @@ export const ContactForm = () => {
 						{...form.register('email')}
 					/>
 				</FormField>
-				<FormField name="message" label="Message">
+				<FormField name="message" label="Zpráva">
 					<Textarea
 						id="message"
 						rows={6}
-						placeholder="How can I help you?"
+						placeholder="S čím vám mohu pomoci?"
 						aria-invalid={!!errors.message}
 						className="bg-accent min-h-40 px-3"
 						{...form.register('message')}
 					/>
 				</FormField>
 				<Button type="submit" disabled={isSubmitting} className="self-start">
-					Send
+					Odeslat
 				</Button>
 			</form>
 		</FormProvider>

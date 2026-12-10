@@ -19,16 +19,14 @@ export const BlogSection = async () => {
 	return (
 		<section className="mb-12 flex flex-col gap-6 md:mb-20">
 			<div className="flex flex-wrap items-end justify-between gap-x-4">
-				<h2 className="font-heading text-2xl font-bold md:text-3xl">
-					From the blog
-				</h2>
+				<h2 className="font-heading text-2xl font-bold md:text-3xl">Z blogu</h2>
 				<Button
 					variant="link"
 					className="px-0"
 					nativeButton={false}
 					render={<Link href="/blog" />}
 				>
-					All articles
+					Všechny články
 					<ArrowRight data-icon="inline-end" />
 				</Button>
 			</div>
