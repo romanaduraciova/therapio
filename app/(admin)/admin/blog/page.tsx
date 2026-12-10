@@ -91,7 +91,7 @@ const AdminBlogPage = () => (
 				<Button
 					size="sm"
 					nativeButton={false}
-					render={<Link href="/admin/blog/new" />}
+					render={<Link href="/admin/blog/novy" />}
 				>
 					<Plus /> New article
 				</Button>

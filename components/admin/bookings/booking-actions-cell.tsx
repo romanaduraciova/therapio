@@ -171,7 +171,7 @@ export const BookingActionsCell = ({ booking }: { booking: Booking }) => {
 						</DropdownMenuItem>
 					)}
 					<DropdownMenuItem
-						render={<Link href={`/admin/clients/${booking.client.id}`} />}
+						render={<Link href={`/admin/klienti/${booking.client.id}`} />}
 					>
 						<SquareArrowOutUpRight />
 						View client

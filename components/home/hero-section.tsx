@@ -22,7 +22,7 @@ export const HeroSection = () => (
 				<Button
 					size="lg"
 					nativeButton={false}
-					render={<Link href="/contact" />}
+					render={<Link href="/kontakt" />}
 				>
 					<HeartHandshake className="mr-2 size-4" />
 					Get in touch
@@ -31,7 +31,7 @@ export const HeroSection = () => (
 					variant="outline"
 					size="lg"
 					nativeButton={false}
-					render={<Link href="/pricing" />}
+					render={<Link href="/cenik" />}
 				>
 					Pricing
 				</Button>

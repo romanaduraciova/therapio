@@ -16,7 +16,7 @@ export const WeekToolbar = ({
 	basePath,
 	children
 }: WeekToolbarProps) => {
-	const weekHref = (start: string) => `${basePath}?week=${start}`;
+	const weekHref = (start: string) => `${basePath}?tyden=${start}`;
 
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-4">

@@ -37,11 +37,11 @@ export const metadata: Metadata = { title: 'Overview' };
 const Overview = async ({
 	searchParams
 }: Pick<PageProps<'/admin'>, 'searchParams'>) => {
-	const { week } = await searchParams;
+	const { tyden } = await searchParams;
 	await connection();
 	const now = new Date();
 	const todayKey = toDateKey(now);
-	const weekStart = resolveWeekStart(week, todayKey);
+	const weekStart = resolveWeekStart(tyden, todayKey);
 
 	const [
 		todayBlocks,
@@ -103,7 +103,7 @@ const Overview = async ({
 							</div>
 							<div className="flex min-w-0 flex-1 flex-col gap-1">
 								<Link
-									href={`/admin/clients/${booking.client.id}`}
+									href={`/admin/klienti/${booking.client.id}`}
 									className="truncate font-semibold hover:underline"
 								>
 									{booking.client.name}
@@ -159,7 +159,7 @@ const Overview = async ({
 							</div>
 							<div className="flex min-w-0 flex-1 flex-col gap-1">
 								<Link
-									href={`/admin/clients/${booking.client.id}`}
+									href={`/admin/klienti/${booking.client.id}`}
 									className="truncate font-semibold hover:underline"
 								>
 									{booking.client.name}
@@ -190,7 +190,7 @@ const Overview = async ({
 									href={
 										feedUrl
 											? feedUrl.replace(/^https?:/, 'webcal:')
-											: '/admin/settings'
+											: '/admin/nastaveni'
 									}
 								/>
 							}

@@ -57,7 +57,7 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 					description: 'Please sign in again to book a session.',
 					action: {
 						label: 'Sign in',
-						onClick: () => router.push('/login?callbackUrl=%2Fbook')
+						onClick: () => router.push('/prihlaseni?navrat=%2Frezervace')
 					}
 				});
 				break;
@@ -77,7 +77,7 @@ export const BookingForm = ({ bookingTypes }: BookingFormProps) => {
 				toast.success('Booking requested, awaiting confirmation', {
 					description: 'Your therapist will confirm the booking soon.'
 				});
-				router.push('/bookings');
+				router.push('/moje-rezervace');
 			},
 			onError: error => onError(error, values)
 		});

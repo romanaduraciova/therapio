@@ -15,7 +15,7 @@ import { Suspense } from 'react';
 
 export const generateMetadata = async ({
 	params
-}: PageProps<'/admin/clients/[id]'>): Promise<Metadata> => {
+}: PageProps<'/admin/klienti/[id]'>): Promise<Metadata> => {
 	const { id } = await params;
 	const client = await getClientDetails(id);
 
@@ -24,7 +24,7 @@ export const generateMetadata = async ({
 
 const ClientDetail = async ({
 	params
-}: Pick<PageProps<'/admin/clients/[id]'>, 'params'>) => {
+}: Pick<PageProps<'/admin/klienti/[id]'>, 'params'>) => {
 	const { id } = await params;
 	const client = await getClientDetails(id);
 
@@ -89,14 +89,14 @@ const ClientDetail = async ({
 	);
 };
 
-const AdminClientPage = ({ params }: PageProps<'/admin/clients/[id]'>) => (
+const AdminClientPage = ({ params }: PageProps<'/admin/klienti/[id]'>) => (
 	<ScrollArea className="ml-[calc(50%-50vw)] flex h-[calc(100dvh-8rem-1px)] min-h-96 w-screen flex-col **:data-[slot=scroll-area-content]:h-full **:data-[slot=scroll-area-content]:min-w-0! has-data-notes:**:data-[slot=scroll-area-content]:h-auto">
 		<div className="mx-auto flex h-full max-w-6xl flex-col gap-2 px-4">
 			<Button
 				variant="link"
 				className="shrink-0 self-start px-0"
 				nativeButton={false}
-				render={<Link href="/admin/clients" />}
+				render={<Link href="/admin/klienti" />}
 			>
 				<ArrowLeft data-icon="inline-start" />
 				Clients

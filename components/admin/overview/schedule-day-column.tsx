@@ -50,7 +50,7 @@ export const ScheduleDayColumn = ({
 				return (
 					<Link
 						key={booking.id}
-						href={`/admin/clients/${booking.client.id}`}
+						href={`/admin/klienti/${booking.client.id}`}
 						title={booking.client.name}
 						className={cn(
 							'absolute inset-x-1 flex overflow-hidden rounded-md border px-1.5 text-xs leading-tight hover:opacity-80',

@@ -23,7 +23,7 @@ export const clientColumns: ColumnDef<
 		cell: ({ row }) => (
 			<div className="flex items-center gap-2">
 				<Link
-					href={`/admin/clients/${row.original.id}`}
+					href={`/admin/klienti/${row.original.id}`}
 					className="hover:underline"
 				>
 					{row.original.name}

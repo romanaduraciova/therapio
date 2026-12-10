@@ -58,7 +58,7 @@ const PricingPage = async () => {
 			<Button
 				className="self-start"
 				nativeButton={false}
-				render={<Link href="/contact" />}
+				render={<Link href="/kontakt" />}
 			>
 				Get in touch
 			</Button>

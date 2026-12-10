@@ -16,9 +16,9 @@ export const AuthButton = () => {
 	const handleClick = async () => {
 		if (!session) {
 			const { pathname, search } = window.location;
-			if (pathname !== '/login') {
+			if (pathname !== '/prihlaseni') {
 				const callbackUrl = encodeURIComponent(pathname + search);
-				router.push(`/login?callbackUrl=${callbackUrl}`);
+				router.push(`/prihlaseni?navrat=${callbackUrl}`);
 			}
 			return;
 		}

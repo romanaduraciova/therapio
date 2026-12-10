@@ -27,9 +27,9 @@ const statusBadges: Record<Status, { label: string; className: string }> = {
 
 const BookingList = async ({
 	searchParams
-}: Pick<PageProps<'/bookings'>, 'searchParams'>) => {
-	const { period } = await searchParams;
-	const showPast = period === 'past';
+}: Pick<PageProps<'/moje-rezervace'>, 'searchParams'>) => {
+	const { obdobi } = await searchParams;
+	const showPast = obdobi === 'minule';
 	const [myBookings, payment] = await Promise.all([
 		getMyBookings(),
 		getPaymentSettings()
@@ -52,7 +52,7 @@ const BookingList = async ({
 					size="sm"
 					variant={showPast ? 'outline' : 'default'}
 					nativeButton={false}
-					render={<Link href="/bookings" />}
+					render={<Link href="/moje-rezervace" />}
 				>
 					Upcoming
 				</Button>
@@ -60,7 +60,7 @@ const BookingList = async ({
 					size="sm"
 					variant={showPast ? 'default' : 'outline'}
 					nativeButton={false}
-					render={<Link href="/bookings?period=past" />}
+					render={<Link href="/moje-rezervace?obdobi=minule" />}
 				>
 					Past
 				</Button>
@@ -170,11 +170,11 @@ const BookingList = async ({
 	);
 };
 
-const BookingsPage = ({ searchParams }: PageProps<'/bookings'>) => (
+const BookingsPage = ({ searchParams }: PageProps<'/moje-rezervace'>) => (
 	<div className="flex flex-col gap-6 py-8">
 		<div className="flex flex-wrap items-center justify-between gap-4">
 			<h1 className="font-heading text-4xl font-bold">My bookings</h1>
-			<Button nativeButton={false} render={<Link href="/book" />}>
+			<Button nativeButton={false} render={<Link href="/rezervace" />}>
 				<PlusIcon />
 				New booking
 			</Button>

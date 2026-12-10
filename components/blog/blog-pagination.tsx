@@ -30,8 +30,8 @@ export const BlogPagination = ({
 
 	const pageHref = (page: number) => {
 		const params = new URLSearchParams();
-		if (categorySlug) params.set('category', categorySlug);
-		if (page > 1) params.set('page', String(page));
+		if (categorySlug) params.set('kategorie', categorySlug);
+		if (page > 1) params.set('strana', String(page));
 		return params.size ? `/blog?${params}` : '/blog';
 	};
 

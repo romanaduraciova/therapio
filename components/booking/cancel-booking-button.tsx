@@ -79,7 +79,7 @@ export const CancelBookingButton = ({
 					description: 'Please sign in again to cancel the booking.',
 					action: {
 						label: 'Sign in',
-						onClick: () => router.push('/login?callbackUrl=%2Fbookings')
+						onClick: () => router.push('/prihlaseni?navrat=%2Fmoje-rezervace')
 					}
 				});
 				break;

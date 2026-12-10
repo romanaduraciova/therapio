@@ -23,7 +23,7 @@ export const ClientsTable = ({
 			isLoading={isLoading}
 			empty="No clients yet"
 			searchLabel="Search clients"
-			onRowClick={client => router.push(`/admin/clients/${client.id}`)}
+			onRowClick={client => router.push(`/admin/klienti/${client.id}`)}
 		/>
 	);
 };

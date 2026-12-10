@@ -21,7 +21,7 @@ export const AvailabilityCalendar = ({
 		<WeekCalendar
 			weekStart={weekStart}
 			todayKey={todayKey}
-			basePath="/admin/availability"
+			basePath="/admin/dostupnost"
 			actions={<AddBlockDialog todayKey={todayKey} />}
 			renderDay={day => (
 				<DayColumn

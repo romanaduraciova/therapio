@@ -12,12 +12,12 @@ export const metadata: Metadata = { title: 'Availability' };
 
 const AvailabilityWeek = async ({
 	searchParams
-}: Pick<PageProps<'/admin/availability'>, 'searchParams'>) => {
-	const { week } = await searchParams;
+}: Pick<PageProps<'/admin/dostupnost'>, 'searchParams'>) => {
+	const { tyden } = await searchParams;
 	await connection();
 	const now = new Date();
 	const todayKey = toDateKey(now);
-	const weekStart = resolveWeekStart(week, todayKey);
+	const weekStart = resolveWeekStart(tyden, todayKey);
 
 	const blocks = await getTherapistSchedule({
 		from: weekStart,
@@ -38,9 +38,7 @@ const AvailabilityWeek = async ({
 	);
 };
 
-const AvailabilityPage = ({
-	searchParams
-}: PageProps<'/admin/availability'>) => (
+const AvailabilityPage = ({ searchParams }: PageProps<'/admin/dostupnost'>) => (
 	<div className="flex flex-col gap-8">
 		<div className="flex flex-col gap-2">
 			<h1 className="font-heading text-4xl font-bold">Availability</h1>

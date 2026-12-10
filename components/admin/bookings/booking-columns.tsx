@@ -49,7 +49,7 @@ export const bookingColumns: ColumnDef<
 		cell: ({ row }) => (
 			<div className="flex items-center gap-2">
 				<Link
-					href={`/admin/clients/${row.original.client.id}`}
+					href={`/admin/klienti/${row.original.client.id}`}
 					className="hover:underline"
 				>
 					{row.original.client.name}

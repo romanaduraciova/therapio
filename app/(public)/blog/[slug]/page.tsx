@@ -34,7 +34,7 @@ const BlogPost = async ({
 				{post.category && (
 					<Badge
 						variant="default"
-						render={<Link href={`/blog?category=${post.category.slug}`} />}
+						render={<Link href={`/blog?kategorie=${post.category.slug}`} />}
 					>
 						{post.category.name}
 					</Badge>

@@ -25,8 +25,8 @@ const appUrl = (path: string) =>
 	new URL(path, process.env.BETTER_AUTH_URL).toString();
 
 const links: Links = {
-	client: appUrl('/bookings'),
-	therapist: appUrl('/admin/bookings')
+	client: appUrl('/moje-rezervace'),
+	therapist: appUrl('/admin/rezervace')
 };
 
 const getTherapistEmail = async () => {

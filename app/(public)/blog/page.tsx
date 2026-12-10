@@ -25,9 +25,9 @@ export const metadata: Metadata = { title: 'Blog' };
 const BlogPosts = async ({
 	searchParams
 }: Pick<PageProps<'/blog'>, 'searchParams'>) => {
-	const { category, page } = await searchParams;
-	const categorySlug = typeof category === 'string' ? category : undefined;
-	const currentPage = parsePage(page);
+	const { kategorie, strana } = await searchParams;
+	const categorySlug = typeof kategorie === 'string' ? kategorie : undefined;
+	const currentPage = parsePage(strana);
 
 	const [categories, posts, postCount] = await Promise.all([
 		getCategories(),
@@ -59,7 +59,7 @@ const BlogPosts = async ({
 						size="sm"
 						variant={item.slug === categorySlug ? 'default' : 'outline'}
 						nativeButton={false}
-						render={<Link href={`/blog?category=${item.slug}`} />}
+						render={<Link href={`/blog?kategorie=${item.slug}`} />}
 					>
 						{item.name}
 					</Button>

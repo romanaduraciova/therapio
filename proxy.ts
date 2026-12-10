@@ -1,7 +1,7 @@
 import { getSessionCookie } from 'better-auth/cookies';
 import { type NextRequest, NextResponse } from 'next/server';
 
-const PUBLIC_ROUTES = ['/login', '/pricing', '/contact', '/blog'];
+const PUBLIC_ROUTES = ['/prihlaseni', '/cenik', '/kontakt', '/blog'];
 
 const isPublicRoute = (pathname: string) =>
 	pathname === '/' ||
@@ -13,8 +13,8 @@ export default function proxy(request: NextRequest) {
 	const { pathname, search } = request.nextUrl;
 
 	if (!isPublicRoute(pathname) && !getSessionCookie(request)) {
-		const redirectUrl = new URL('/login', request.url);
-		redirectUrl.searchParams.set('callbackUrl', pathname + search);
+		const redirectUrl = new URL('/prihlaseni', request.url);
+		redirectUrl.searchParams.set('navrat', pathname + search);
 		return NextResponse.redirect(redirectUrl);
 	}
 

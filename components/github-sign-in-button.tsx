@@ -8,9 +8,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 const getCallbackPath = () => {
-	const callbackUrl = new URLSearchParams(window.location.search).get(
-		'callbackUrl'
-	);
+	const callbackUrl = new URLSearchParams(window.location.search).get('navrat');
 	if (!callbackUrl) return '/';
 
 	const url = new URL(callbackUrl, window.location.origin);
