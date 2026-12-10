@@ -77,7 +77,7 @@ export const buildCalendar = ({ name, events, now }: CalendarInput) => {
 	const lines = [
 		'BEGIN:VCALENDAR',
 		'VERSION:2.0',
-		'PRODID:-//Therapio//Calendar feed//EN',
+		'PRODID:-//Therapio//Calendar feed//CS',
 		'CALSCALE:GREGORIAN',
 		'METHOD:PUBLISH',
 		`X-WR-CALNAME:${escapeIcsText(name)}`,

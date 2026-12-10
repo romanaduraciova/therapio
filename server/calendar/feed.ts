@@ -43,7 +43,7 @@ export const getCalendarFeed = async (token: string) => {
 	});
 
 	return buildCalendar({
-		name: 'Therapio sessions',
+		name: 'Therapio – sezení',
 		now: new Date(),
 		events: bookings.map(booking => ({
 			uid: `${booking.id}@therapio`,
@@ -52,9 +52,9 @@ export const getCalendarFeed = async (token: string) => {
 			summary: `${booking.bookingType.name} – ${booking.client.name}`,
 			description:
 				booking.format === 'online'
-					? `Online session${booking.videoUrl ? `\nVideo call: ${booking.videoUrl}` : ''}`
-					: 'In-person session',
-			location: booking.format === 'online' ? 'Online' : 'In person',
+					? `Online sezení${booking.videoUrl ? `\nVideohovor: ${booking.videoUrl}` : ''}`
+					: 'Osobní sezení',
+			location: booking.format === 'online' ? 'Online' : 'Osobně',
 			url: booking.videoUrl ?? undefined
 		}))
 	});

@@ -21,9 +21,9 @@ export type Links = {
 };
 
 const sessionLines = (booking: BookingEmailData) => [
-	`Session: ${booking.typeName}`,
-	`When: ${formatDateTime(booking.startsAt)} – ${formatTime(booking.endsAt)} (Prague time)`,
-	`Format: ${booking.format === 'online' ? 'Online' : 'In person'}`
+	`Sezení: ${booking.typeName}`,
+	`Kdy: ${formatDateTime(booking.startsAt)} – ${formatTime(booking.endsAt)} (pražský čas)`,
+	`Forma: ${booking.format === 'online' ? 'Online' : 'Osobně'}`
 ];
 
 const lines = (...parts: (string | string[])[]) => parts.flat().join('\n');
@@ -32,15 +32,15 @@ export const bookingRequestedClientEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: 'We received your booking request',
+	subject: 'Vaše žádost o rezervaci byla přijata',
 	text: lines(
-		`Hi ${booking.clientName},`,
+		'Dobrý den,',
 		'',
-		'thank you for your booking request. You will get another e-mail once it is confirmed.',
+		'děkujeme za vaši žádost o rezervaci. Jakmile ji terapeutka potvrdí, přijde vám další e-mail.',
 		'',
 		sessionLines(booking),
 		'',
-		`Your bookings: ${links.client}`
+		`Vaše rezervace: ${links.client}`
 	)
 });
 
@@ -48,13 +48,13 @@ export const bookingRequestedTherapistEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: `New booking request from ${booking.clientName}`,
+	subject: `Nová žádost o rezervaci – ${booking.clientName}`,
 	text: lines(
-		`${booking.clientName} (${booking.clientEmail}) requested a session.`,
+		`${booking.clientName} (${booking.clientEmail}) žádá o sezení.`,
 		'',
 		sessionLines(booking),
 		'',
-		`Confirm or decline it here: ${links.therapist}`
+		`Potvrdit nebo zamítnout ji můžete zde: ${links.therapist}`
 	)
 });
 
@@ -62,16 +62,16 @@ export const bookingConfirmedClientEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: `Your session on ${formatDateTime(booking.startsAt)} is confirmed`,
+	subject: `Potvrzení sezení: ${formatDateTime(booking.startsAt)}`,
 	text: lines(
-		`Hi ${booking.clientName},`,
+		'Dobrý den,',
 		'',
-		'your session is confirmed.',
+		'vaše sezení je potvrzeno.',
 		'',
 		sessionLines(booking),
-		booking.videoUrl ? `Video call: ${booking.videoUrl}` : [],
+		booking.videoUrl ? `Videohovor: ${booking.videoUrl}` : [],
 		'',
-		`Your bookings: ${links.client}`
+		`Vaše rezervace: ${links.client}`
 	)
 });
 
@@ -79,14 +79,14 @@ export const bookingCreatedTherapistEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: `Session booked for ${booking.clientName}`,
+	subject: `Nové sezení – ${booking.clientName}`,
 	text: lines(
-		`You booked a session for ${booking.clientName} (${booking.clientEmail}).`,
+		`Rezervace vytvořená v administraci: ${booking.clientName} (${booking.clientEmail}).`,
 		'',
 		sessionLines(booking),
-		booking.videoUrl ? `Video call: ${booking.videoUrl}` : [],
+		booking.videoUrl ? `Videohovor: ${booking.videoUrl}` : [],
 		'',
-		`Bookings: ${links.therapist}`
+		`Rezervace: ${links.therapist}`
 	)
 });
 
@@ -96,24 +96,24 @@ export type PreviousTime = {
 };
 
 const previousTimeLine = (previous: PreviousTime) =>
-	`Previously: ${formatDateTime(previous.startsAt)} – ${formatTime(previous.endsAt)}`;
+	`Původní termín: ${formatDateTime(previous.startsAt)} – ${formatTime(previous.endsAt)}`;
 
 export const bookingRescheduledClientEmail = (
 	booking: BookingEmailData,
 	links: Links,
 	previous: PreviousTime
 ): Email => ({
-	subject: `Your session was moved to ${formatDateTime(booking.startsAt)}`,
+	subject: `Vaše sezení bylo přesunuto na ${formatDateTime(booking.startsAt)}`,
 	text: lines(
-		`Hi ${booking.clientName},`,
+		'Dobrý den,',
 		'',
-		'your session was moved to a new time.',
+		'vaše sezení bylo přesunuto na nový termín.',
 		'',
 		sessionLines(booking),
 		previousTimeLine(previous),
-		booking.videoUrl ? `Video call: ${booking.videoUrl}` : [],
+		booking.videoUrl ? `Videohovor: ${booking.videoUrl}` : [],
 		'',
-		`Your bookings: ${links.client}`
+		`Vaše rezervace: ${links.client}`
 	)
 });
 
@@ -122,14 +122,14 @@ export const bookingRescheduledTherapistEmail = (
 	links: Links,
 	previous: PreviousTime
 ): Email => ({
-	subject: `Session with ${booking.clientName} moved to ${formatDateTime(booking.startsAt)}`,
+	subject: `Přesunuté sezení – ${booking.clientName}, nově ${formatDateTime(booking.startsAt)}`,
 	text: lines(
-		`You moved the session with ${booking.clientName} (${booking.clientEmail}).`,
+		`Sezení bylo přesunuto: ${booking.clientName} (${booking.clientEmail}).`,
 		'',
 		sessionLines(booking),
 		previousTimeLine(previous),
 		'',
-		`Bookings: ${links.therapist}`
+		`Rezervace: ${links.therapist}`
 	)
 });
 
@@ -137,15 +137,15 @@ export const bookingCancelledClientEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: `Your session on ${formatDateTime(booking.startsAt)} was cancelled`,
+	subject: `Zrušení sezení: ${formatDateTime(booking.startsAt)}`,
 	text: lines(
-		`Hi ${booking.clientName},`,
+		'Dobrý den,',
 		'',
-		'unfortunately your therapist had to cancel this session.',
+		'terapeutka bohužel musela toto sezení zrušit.',
 		'',
 		sessionLines(booking),
 		'',
-		`Book another time: ${links.client}`
+		`Rezervovat jiný termín: ${links.client}`
 	)
 });
 
@@ -153,13 +153,13 @@ export const bookingCancelledTherapistEmail = (
 	booking: BookingEmailData,
 	links: Links
 ): Email => ({
-	subject: `${booking.clientName} cancelled a session`,
+	subject: `Zrušené sezení – ${booking.clientName}`,
 	text: lines(
-		`${booking.clientName} (${booking.clientEmail}) cancelled this session.`,
+		`${booking.clientName} (${booking.clientEmail}) toto sezení zrušil(a).`,
 		'',
 		sessionLines(booking),
 		'',
-		`Bookings: ${links.therapist}`
+		`Rezervace: ${links.therapist}`
 	)
 });
 
@@ -168,12 +168,12 @@ export const contactMessageEmail = (message: {
 	email: string;
 	message: string;
 }): Email => ({
-	subject: `New message from ${message.name}`,
+	subject: `Nová zpráva z webu – ${message.name}`,
 	text: lines(
-		`From: ${message.name} <${message.email}>`,
+		`Od: ${message.name} <${message.email}>`,
 		'',
 		message.message,
 		'',
-		'Reply to this e-mail to answer.'
+		'Odpovědět můžete přímo na tento e-mail.'
 	)
 });
