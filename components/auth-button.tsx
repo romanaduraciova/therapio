@@ -27,11 +27,11 @@ export const AuthButton = () => {
 		await signOut({
 			fetchOptions: {
 				onSuccess: () => {
-					toast.success('Signed out');
+					toast.success('Byli jste odhlášeni');
 					router.refresh();
 				},
 				onError: () => {
-					toast.error('Sign out failed. Please try again.');
+					toast.error('Odhlášení se nezdařilo. Zkuste to prosím znovu.');
 				}
 			}
 		});
@@ -48,12 +48,12 @@ export const AuthButton = () => {
 			{session ? (
 				<>
 					<LogOut data-icon="inline-start" />
-					Sign out
+					Odhlásit se
 				</>
 			) : (
 				<>
 					<LogIn data-icon="inline-start" />
-					Sign in
+					Přihlásit se
 				</>
 			)}
 		</Button>

@@ -21,7 +21,7 @@ export const MobileNav = ({ items }: { items: readonly NavItem[] }) => {
 		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger
 				render={
-					<Button variant="ghost" size="icon-sm" aria-label="Open menu" />
+					<Button variant="ghost" size="icon-sm" aria-label="Otevřít menu" />
 				}
 			>
 				<Menu />

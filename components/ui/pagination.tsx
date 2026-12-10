@@ -12,7 +12,7 @@ function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
 	return (
 		<nav
 			role="navigation"
-			aria-label="pagination"
+			aria-label="Stránkování"
 			data-slot="pagination"
 			className={cn('mx-auto flex w-full justify-center', className)}
 			{...props}
@@ -68,12 +68,12 @@ function PaginationLink({
 
 function PaginationPrevious({
 	className,
-	text = 'Previous',
+	text = 'Předchozí',
 	...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
 	return (
 		<PaginationLink
-			aria-label="Go to previous page"
+			aria-label="Přejít na předchozí stránku"
 			size="default"
 			className={cn('pl-2!', className)}
 			{...props}
@@ -86,12 +86,12 @@ function PaginationPrevious({
 
 function PaginationNext({
 	className,
-	text = 'Next',
+	text = 'Další',
 	...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
 	return (
 		<PaginationLink
-			aria-label="Go to next page"
+			aria-label="Přejít na další stránku"
 			size="default"
 			className={cn('pr-2!', className)}
 			{...props}
@@ -117,7 +117,7 @@ function PaginationEllipsis({
 			{...props}
 		>
 			<MoreHorizontalIcon />
-			<span className="sr-only">More pages</span>
+			<span className="sr-only">Další stránky</span>
 		</span>
 	);
 }

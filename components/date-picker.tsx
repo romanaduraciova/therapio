@@ -47,7 +47,7 @@ export const DatePicker = ({
 						{value ? (
 							formatDate(parseDateKey(value))
 						) : (
-							<span className="text-muted-foreground">Select date</span>
+							<span className="text-muted-foreground">Vyberte datum</span>
 						)}
 						<CalendarIcon data-icon="inline-end" className="ml-auto" />
 					</Button>

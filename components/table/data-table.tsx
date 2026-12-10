@@ -42,9 +42,9 @@ export function DataTable<TData extends RowData>({
 	data,
 	onRowClick,
 	isLoading,
-	empty = 'No data',
-	searchLabel = 'Search',
-	searchPlaceholder = 'Search...',
+	empty = 'Žádná data',
+	searchLabel = 'Hledat',
+	searchPlaceholder = 'Hledat…',
 	toolbar,
 	rowClassName
 }: DataTableProps<TData>) {

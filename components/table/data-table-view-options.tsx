@@ -33,7 +33,7 @@ export function DataTableViewOptions<TData extends RowData>({
 						className="max-sm:w-9 max-sm:px-0"
 					>
 						<Settings2 />
-						<span className="max-sm:sr-only">Columns</span>
+						<span className="max-sm:sr-only">Sloupce</span>
 					</Button>
 				}
 			/>

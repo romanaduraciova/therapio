@@ -18,14 +18,14 @@ const ErrorPage = ({ error, retry }: ErrorPageProps) => {
 		<main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-16 text-center">
 			<Image
 				src="/error.svg"
-				alt="error illustration"
+				alt="ilustrace chyby"
 				width={320}
 				height={248}
 				loading="eager"
 				className="h-auto w-80"
 			/>
-			<h1 className="font-heading text-2xl font-bold">Something went wrong</h1>
-			<Button onClick={() => retry()}>Try again</Button>
+			<h1 className="font-heading text-2xl font-bold">Něco se pokazilo</h1>
+			<Button onClick={() => retry()}>Zkusit znovu</Button>
 		</main>
 	);
 };

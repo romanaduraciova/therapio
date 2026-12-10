@@ -318,7 +318,7 @@ export const AnimatedThemeToggler = ({
 	return (
 		<Button type="button" ref={buttonRef} onClick={toggleTheme} {...props}>
 			{isDark ? <Sun /> : <Moon />}
-			<span className="sr-only">Toggle theme</span>
+			<span className="sr-only">Přepnout motiv</span>
 		</Button>
 	);
 };

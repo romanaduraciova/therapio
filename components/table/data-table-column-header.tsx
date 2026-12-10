@@ -45,11 +45,11 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
 				<DropdownMenuContent align="start">
 					<DropdownMenuItem onClick={() => column.toggleSorting(false)}>
 						<ArrowUp className="size-3.5" />
-						Ascending
+						Vzestupně
 					</DropdownMenuItem>
 					<DropdownMenuItem onClick={() => column.toggleSorting(true)}>
 						<ArrowDown className="size-3.5" />
-						Descending
+						Sestupně
 					</DropdownMenuItem>
 					<DropdownMenuSeparator />
 					<DropdownMenuItem
@@ -57,7 +57,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
 						onClick={() => column.toggleVisibility(false)}
 					>
 						<EyeOff className="size-3.5" />
-						Hide
+						Skrýt
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

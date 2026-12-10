@@ -18,7 +18,7 @@ export const NavList = ({
 	onNavigate,
 	className
 }: NavListProps) => (
-	<nav aria-label="Main" className={className}>
+	<nav aria-label="Hlavní navigace" className={className}>
 		<ul
 			className={cn(
 				'flex gap-1',

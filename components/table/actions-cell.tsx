@@ -60,7 +60,7 @@ export const ActionsCell = ({
 				render={<Link href={editHref} />}
 			>
 				<Pencil />
-				Edit
+				Upravit
 			</Button>
 			<AlertDialog
 				open={deleteDialogOpen}
@@ -72,7 +72,7 @@ export const ActionsCell = ({
 			>
 				<AlertDialogTrigger
 					render={
-						<Button variant="destructive" size="icon-sm" aria-label="Delete">
+						<Button variant="destructive" size="icon-sm" aria-label="Smazat">
 							<Trash2 />
 						</Button>
 					}
@@ -84,7 +84,7 @@ export const ActionsCell = ({
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel size="sm" disabled={isDeleting}>
-							Cancel
+							Zrušit
 						</AlertDialogCancel>
 						<AlertDialogAction
 							size="sm"
@@ -93,7 +93,7 @@ export const ActionsCell = ({
 							onClick={handleDelete}
 						>
 							{isDeleting && <Spinner />}
-							Delete
+							Smazat
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>

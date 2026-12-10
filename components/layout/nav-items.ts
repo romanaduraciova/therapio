@@ -8,22 +8,22 @@ export type NavItem = {
 };
 
 export const clientNavItems: readonly NavItem[] = [
-	{ href: '/', label: 'Home', exactPath: true },
-	{ href: '/cenik', label: 'Pricing' },
+	{ href: '/', label: 'Domů', exactPath: true },
+	{ href: '/cenik', label: 'Ceník' },
 	{ href: '/blog', label: 'Blog' },
-	{ href: '/kontakt', label: 'Contact' },
-	{ href: '/moje-rezervace', label: 'My bookings', role: 'client' },
-	{ href: '/rezervace', label: 'Book a session', role: 'client' },
-	{ href: '/admin', label: 'Admin', role: 'therapist' }
+	{ href: '/kontakt', label: 'Kontakt' },
+	{ href: '/moje-rezervace', label: 'Moje rezervace', role: 'client' },
+	{ href: '/rezervace', label: 'Rezervovat sezení', role: 'client' },
+	{ href: '/admin', label: 'Administrace', role: 'therapist' }
 ];
 
 export const adminNavItems: readonly NavItem[] = [
-	{ href: '/admin', label: 'Overview', exactPath: true, role: 'therapist' },
-	{ href: '/admin/rezervace', label: 'Bookings', role: 'therapist' },
-	{ href: '/admin/dostupnost', label: 'Availability', role: 'therapist' },
-	{ href: '/admin/klienti', label: 'Clients', role: 'therapist' },
+	{ href: '/admin', label: 'Přehled', exactPath: true, role: 'therapist' },
+	{ href: '/admin/rezervace', label: 'Rezervace', role: 'therapist' },
+	{ href: '/admin/dostupnost', label: 'Dostupnost', role: 'therapist' },
+	{ href: '/admin/klienti', label: 'Klienti', role: 'therapist' },
 	{ href: '/admin/blog', label: 'Blog', role: 'therapist' },
-	{ href: '/admin/nastaveni', label: 'Settings', role: 'therapist' }
+	{ href: '/admin/nastaveni', label: 'Nastavení', role: 'therapist' }
 ];
 
 export const isActiveItem = (pathname: string, { href, exactPath }: NavItem) =>

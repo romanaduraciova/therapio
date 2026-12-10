@@ -3,7 +3,7 @@ import { Loader2Icon } from 'lucide-react';
 
 function Spinner({ className, ...props }: React.ComponentProps<'svg'>) {
 	return (
-		<output data-slot="spinner" aria-label="Loading" className="inline-flex">
+		<output data-slot="spinner" aria-label="Načítání" className="inline-flex">
 			<Loader2Icon
 				aria-hidden
 				className={cn('size-4 animate-spin', className)}
